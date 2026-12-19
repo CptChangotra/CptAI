@@ -4,13 +4,13 @@
 
 **Predict first** — You can see a tool in the server’s catalog, yet the assistant never calls it. Which components could explain that?
 
-**Need** — Several AI applications need access to the same tools and data.  
+**Need** — Several [AI](https://en.wikipedia.org/wiki/Artificial_intelligence) applications need access to the same tools and data.\
 **Why it helps** — Each application can discover available operations and their input formats through a common protocol.  
-**How it works** — A host uses an MCP client to talk to a server. The server translates requests into backend operations.
+**How it works** — A host uses an [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) [client](https://en.wikipedia.org/wiki/Client-server_model) to talk to a server. The server translates requests into backend operations.
 
 ## Why a function alone stops being enough
 
-You wrote `recent_changes(service, minutes)` for a terminal assistant. Now an IDE assistant and a desktop app need it too. Each application needs to learn the function's name, arguments, result format and error behavior. Adding monitoring and issue tracking multiplies the work.
+You wrote `recent_changes(service, minutes)` for a terminal assistant. Now an [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment) assistant and a desktop app need it too. Each application needs to learn the function's name, arguments, result format and error behavior. Adding monitoring and issue tracking multiplies the work.
 
 With **N applications and M systems**, pairwise integrations can require up to **N × M** adapters. A shared protocol moves much of that work toward **N client implementations + M servers**. You still need each backend's business logic and permissions.
 
@@ -43,7 +43,7 @@ flowchart TD
 
 1. **Discover.** The client asks for `tools/list`. The server advertises `recent_changes` with a description and an input schema requiring a service ID and a time window.
 2. **Choose.** The host presents eligible tools to the model. The model proposes checking the last 30 minutes for `registration`.
-3. **Dispatch.** The host checks the request. The client sends `tools/call`. Here are the method and parameters only, with the JSON-RPC envelope and version metadata omitted.
+3. **Dispatch.** The host checks the request. The client sends `tools/call`. Here are the method and parameters only, with the [JSON-RPC](https://en.wikipedia.org/wiki/JSON-RPC) envelope and version metadata omitted.
 
 ```json
 {
@@ -58,7 +58,7 @@ flowchart TD
 4. **Execute.** The server looks up downstream deployments, perhaps using [a Neo4j traversal](../../02-giving-models-knowledge/06-graphrag-neo4j/README.md). It returns evidence such as `registration → identity → token-store` and `D42 at 09:52 UTC`.
 5. **Observe.** The host passes the result back to the model. The model can answer or propose another lookup.
 
-A model provider's **function calling** format covers how the model proposes an operation. **MCP** covers how the application discovers and communicates with the external provider of that operation. The host can translate between the two.
+A model provider's **[function calling](https://en.wikipedia.org/wiki/Large_language_model#Tool_use)** format covers how the model proposes an operation. **MCP** covers how the application discovers and communicates with the external provider of that operation. The host can translate between the two.
 
 ```mermaid
 sequenceDiagram
@@ -81,16 +81,16 @@ sequenceDiagram
 | Server primitive | Use it for | Example |
 | --- | --- | --- |
 | Tool | Executing an operation, including a read-only query | `recent_changes(...)` |
-| Resource | Reading data addressed by a URI | `catalog://services/registration` |
+| Resource | Reading data addressed by a [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) | `catalog://services/registration` |
 | Prompt | Retrieving a reusable message template | `summarize_incident` |
 
-**Transport** — With `stdio` the host typically launches a subprocess. Keep stdout for protocol messages and send diagnostics to stderr. Streamable HTTP supports a separately running server.
+**Transport** — With `stdio` the host typically launches a [subprocess](https://en.wikipedia.org/wiki/Child_process). Keep [stdout](https://en.wikipedia.org/wiki/Standard_streams) for protocol messages and send diagnostics to stderr. Streamable [HTTP](https://en.wikipedia.org/wiki/HTTP) supports a separately running server.
 
 **Version trap** — The [2025-11-25 lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) uses `initialize` and `notifications/initialized`. The [2026-07-28 architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) describes `server/discover` and per-request metadata. Match examples to the protocol revision your client and server implement.
 
 ## When to skip it
 
-For a single application calling its own Python function, a direct call is easier to debug. MCP earns its keep when you need interoperability, separate deployment or runtime discovery.
+For a single application calling its own [Python](https://en.wikipedia.org/wiki/Python_(programming_language)) function, a direct call is easier to debug. MCP earns its keep when you need interoperability, separate deployment or runtime discovery.
 
 **Common failure** — “No deployments” and “access denied” must reach the host as different outcomes. A valid schema tells you how to form a request. The server still has to decide whether the caller may see the data.
 

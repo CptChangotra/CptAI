@@ -1,6 +1,6 @@
 # Phase 4 · Engineering reliable systems
 
-Take a working prototype and gather enough evidence to decide whether you should release a change. Reuse earlier projects or work from the supplied traces.
+Take a working prototype and gather enough evidence to decide whether you should release a change. Reuse earlier projects or work from the supplied [traces](https://en.wikipedia.org/wiki/Observability_(software)#Traces).
 
 ## Topics in order
 
@@ -18,9 +18,9 @@ Take a working prototype and gather enough evidence to decide whether you should
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Incident eval runner | Regression suites, traces and grading |
-| 2. Trace and optimize a RAG service | Instrumentation, caching and latency |
-| 3. Build your own coding agent | Agentic engineering, harnesses and verification |
+| 1. Incident eval runner | [Regression suites](https://en.wikipedia.org/wiki/Regression_testing), traces and grading |
+| 2. Trace and optimize a [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) service | [Instrumentation](https://en.wikipedia.org/wiki/Observability_(software)#Instrumentation), [caching](https://en.wikipedia.org/wiki/Cache_(computing)) and [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) |
+| 3. Build your own [coding agent](https://en.wikipedia.org/wiki/AI_coding_agent) | Agentic engineering, [harnesses](https://en.wikipedia.org/wiki/Agent_harness) and verification |
 
 **Ready to move on?** Can you reproduce a failure, locate its first cause, measure the fix against a baseline and defend a release decision?
 

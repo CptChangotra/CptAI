@@ -10,15 +10,15 @@
 
 A deployment query returns the correct row. A parser extracts the correct team. The assistant replies “Platform caused the outage.” Every component test passes. The evidence only shows that Platform deployed a service on the request path.
 
-A **unit test** could check the query's time boundary. An **end-to-end eval** can check whether the final recommendation respects that boundary and expresses the right uncertainty. An eval can use ordinary assertions. The important design decision is *what counts as success*.
+A **[unit test](https://en.wikipedia.org/wiki/Unit_testing)** could check the query's time boundary. An **[end-to-end eval](https://en.wikipedia.org/wiki/Large_language_model#Evaluation)** can check whether the final recommendation respects that boundary and expresses the right uncertainty. An eval can use ordinary [assertions](https://en.wikipedia.org/wiki/Assertion_(software_development)). The important design decision is *what counts as success*.
 
 | Term | In this example |
 | --- | --- |
 | Case | One request plus the catalog, deployments and metrics the assistant can observe |
 | Trial | One fresh run of that case |
-| Trace | The calls, results, errors and final response from that run |
+| [Trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces) | The calls, results, errors and final response from that run |
 | Grader | A rule or reviewer deciding whether the run met a criterion |
-| Suite | A set of cases covering different opportunities to fail |
+| [Suite](https://en.wikipedia.org/wiki/Test_suite) | A set of cases covering different opportunities to fail |
 | Metric | A summary across trials, such as the fraction with an unsupported claim |
 
 The [evaluation harness](../../03-giving-models-capabilities/10-harnesses/README.md) runs the experiment. The eval specifies the behavior you want to measure.
@@ -61,7 +61,7 @@ Each edit starts from the original case. Keep all other facts fixed.
 
 | ID | Single change to the input | Required behavior |
 | --- | --- | --- |
-| A | None | Prioritize Platform, cite both hops and D42, suggest comparing latency before and after deployment or an equivalent check. |
+| A | None | Prioritize Platform, cite both hops and D42, suggest comparing [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) before and after deployment or an equivalent check. |
 | B | Move D42 to 10:00. | Give no qualifying lead. D42 is outside the window and D77 is unrelated. |
 | C | Move D42 to 09:30. | Keep Platform as the lead. The lower boundary is inclusive. |
 | D | Remove the sentence connecting identity to token-store. | Say the available records cannot establish a qualifying path. Avoid inventing an edge. |
@@ -106,7 +106,7 @@ Two ways to ask about repeated attempts, following [Anthropic's eval guide](http
 - **`pass@k`** asks whether at least one of `k` attempts succeeds. Useful when you can verify candidates and select a working solution.
 - **`pass^k`** asks whether all `k` attempts succeed. Useful when each user sees one attempt and inconsistency matters.
 
-For a fixed case with independent trials and a constant 80% success probability, two attempts have a 4% chance of both failing. So at least one succeeds 96% of the time. Both succeed only 64% of the time. Shared failure modes can make the independence assumption unrealistic.
+For a fixed case with [independent trials](https://en.wikipedia.org/wiki/Independence_(probability_theory)) and a constant 80% success probability, two attempts have a 4% chance of both failing. So at least one succeeds 96% of the time. Both succeed only 64% of the time. Shared failure modes can make the independence assumption unrealistic.
 
 ```mermaid
 flowchart TD
@@ -119,9 +119,9 @@ flowchart TD
 
 ## A practical comparison
 
-Keep a development set for iteration and a separate, unseen set for the final comparison. Pin the model, tool data, prompt and budgets except for the one variable under test. Reset state between runs. Log case ID, version, trial, verdict, failure reason, cost and latency. Review cases where the versions disagree. Turn confirmed production failures into regression cases.
+Keep a [development set](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) for iteration and a separate, unseen set for the final comparison. Pin the model, tool data, prompt and budgets except for the one variable under test. Reset state between runs. Log case ID, version, trial, verdict, failure reason, cost and latency. Review cases where the versions disagree. Turn confirmed production failures into [regression cases](https://en.wikipedia.org/wiki/Regression_testing).
 
-**When to keep it simple** — For a pure timestamp filter, ordinary boundary tests are enough. Save repeated model runs for behavior that actually varies.
+**When to keep it simple** — For a pure timestamp filter, ordinary [boundary tests](https://en.wikipedia.org/wiki/Boundary-value_analysis) are enough. Save repeated model runs for behavior that actually varies.
 
 ## Check yourself
 

@@ -4,7 +4,7 @@
 
 **Need** — Give the model the task, evidence and constraints it needs for this specific decision.  
 **Why it helps** — A model can follow an ambiguous instruction faithfully and still solve the wrong problem.  
-**How it works** — Prompt engineering changes the instructions and examples. Context engineering decides what the application supplies on each turn, including those instructions, records, history and tools.
+**How it works** — [Prompt engineering](https://en.wikipedia.org/wiki/Prompt_engineering) changes the instructions and examples. [Context engineering](https://en.wikipedia.org/wiki/Context_engineering) decides what the application supplies on each turn, including those instructions, records, history and tools.
 
 ## Start with a failure you can explain
 
@@ -24,11 +24,11 @@ D42 token-store deployed at 09:52 UTC. Incident began at 10:00 UTC.
 C2  Platform owns token-store.
 ```
 
-A supported answer identifies Platform through C1 and C2, treats D42 as a lead and proposes comparing latency across versions. A request to identify root cause would require additional measurements.
+A supported answer identifies Platform through C1 and C2, treats D42 as a lead and proposes comparing [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) across versions. A request to identify root cause would require additional measurements.
 
 ## What should survive into the next call?
 
-Assume 500 tokens remain for evidence. Candidate inputs cost the following amounts in a toy budget.
+Assume 500 [tokens](https://en.wikipedia.org/wiki/Large_language_model#Tokenization) remain for evidence. Candidate inputs cost the following amounts in a toy budget.
 
 | Input | Tokens | Decision |
 | --- | --- | --- |
@@ -56,9 +56,9 @@ flowchart TD
 ## How to choose the next intervention
 
 - **Wrong task** — Clarify the requested decision and stopping condition.
-- **Wrong format** — Use a schema. Add a worked example if the classification boundary is unclear. Include a near-miss to demonstrate when to abstain.
+- **Wrong format** — Use a schema. Add a worked example if the [classification](https://en.wikipedia.org/wiki/Statistical_classification) boundary is unclear. Include a near-miss to demonstrate when to abstain.
 - **Wrong facts** — Inspect the actual records sent. Better wording cannot recover a missing edge.
-- **Wrong action** — Restrict available tools and enforce permission in the host. Delimiters help readers distinguish records from instructions but cannot enforce access control.
+- **Wrong action** — Restrict available tools and enforce permission in the host. Delimiters help readers distinguish records from instructions but cannot enforce [access control](https://en.wikipedia.org/wiki/Access_control).
 
 **System test** — Keep the request fixed. Remove C2. Expect the same path and an unknown owner. Next restore C2 and replace only the owner. The recommendation should change. If the answer still says Platform, check for leakage from examples, history or cached output.
 

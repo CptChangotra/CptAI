@@ -1,16 +1,16 @@
 # Agentic engineering
 
-**Predict first** — A coding agent fixes a time-window bug and reports “all tests pass.” You find that it changed both the implementation and the expected timestamps. What evidence would convince you the fix is correct?
+**Predict first** — A [coding agent](https://en.wikipedia.org/wiki/AI_coding_agent) fixes a time-window [bug](https://en.wikipedia.org/wiki/Software_bug) and reports “all tests pass.” You find that it changed both the implementation and the expected timestamps. What evidence would convince you the fix is correct?
 
-**Need** — A coding agent can turn a vague requirement into a coherent patch that solves a different problem.  
+**Need** — A coding agent can turn a vague requirement into a coherent [patch](https://en.wikipedia.org/wiki/Patch_(computing)) that solves a different problem.\
 **Why it helps** — An independently checkable specification gives the developer and agent a shared way to decide whether the work is done.  
-**How it works** — Specify the outcome, reproduce the failure, delegate a bounded change, then review the diff and verify the behavior.
+**How it works** — Specify the outcome, reproduce the failure, delegate a bounded change, then review the [diff](https://en.wikipedia.org/wiki/Diff) and verify the behavior.
 
 ## Which system are you engineering?
 
 **Building an agent** means designing how a model uses tools, maintains state and decides when to stop. See [agent best practices](../16-agent-best-practices/README.md).
 
-**Agentic engineering** here means developing software with coding agents, following the usage in [Simon Willison's Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/). The software you build could be a compiler, a PDF reader or an AI assistant.
+**[Agentic engineering](https://en.wikipedia.org/wiki/Agentic_engineering)** here means developing software with coding agents, following the usage in [Simon Willison's Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/). The software you build could be a [compiler](https://en.wikipedia.org/wiki/Compiler), a PDF reader or an AI assistant.
 
 There are two feedback loops. Inside a coding session the agent reads code, edits it, runs tests and adapts. Outside that loop, the developer decides what behavior matters, what evidence counts and whether the resulting change is acceptable. A useful way to spot a weak process is to ask **who checks the check?**
 
@@ -50,7 +50,7 @@ The brief defines the externally visible behavior and the adjacent feature at ri
 
 ### 3. Check the failure before trusting the fix
 
-Freeze “now” at 10:45 and set the incident time to 10:00. Put only the 09:52 deployment in the fixture.
+Freeze “now” at 10:45 and set the incident time to 10:00. Put only the 09:52 deployment in the [fixture](https://en.wikipedia.org/wiki/Test_fixture).
 
 ```text
 Expected before the patch     test fails because the lookup returns no rows
@@ -62,7 +62,7 @@ These are illustrative expectations. A test that fails because the database cann
 
 ### 4. Review the diff as a skeptic
 
-Suppose the patch contains this assertion.
+Suppose the patch contains this [assertion](https://en.wikipedia.org/wiki/Assertion_(software_development)).
 
 ```python
 expected = production_window(incident_at)
@@ -98,10 +98,10 @@ flowchart TD
 | Small edit you can make and verify immediately | Do it directly if briefing and reviewing would take longer. |
 | Reproducible bug with a clear contract | Delegate the fix and keep an independent acceptance case. |
 | Unclear product behavior | Use the agent to map callers and consequences. Resolve the product decision before implementing it. |
-| Independent client and server changes | Agree on the interface first. Separate workspaces can isolate edits. Run an integration check after combining them. |
+| Independent client and server changes | Agree on the interface first. Separate workspaces can isolate edits. Run an [integration check](https://en.wikipedia.org/wiki/Integration_testing) after combining them. |
 | Two agents would edit the same helper | Give one ownership of the edit. The other can investigate edge cases or review the diff. |
 
-**System test** — In a disposable copy, deliberately restore the original clock bug. The historical regression test should fail for the expected reason. Restore the fix and check that it passes. This tests whether the test is sensitive to the defect.
+**System test** — In a disposable copy, deliberately restore the original clock bug. The historical [regression test](https://en.wikipedia.org/wiki/Regression_testing) should fail for the expected reason. Restore the fix and check that it passes. This tests whether the test is sensitive to the defect.
 
 [Claude Code best practices (Anthropic)](https://www.youtube.com/watch?v=gv0WHhKelSE)
 

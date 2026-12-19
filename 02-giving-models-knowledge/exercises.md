@@ -21,7 +21,7 @@ B alone suggests yes. B and C establish the exception, and A supplies the ordina
 
 ## 2. Separate recall from ranking
 
-Two passages P2 and P7 together answer a question. Your first stage returns P4, P2, P1, P7, P9. A reranker returns P2, P4 as the final context. Compute evidence recall at both stages and decide what to inspect next.
+Two passages P2 and P7 together answer a question. Your first stage returns P4, P2, P1, P7, P9. A [reranker](https://en.wikipedia.org/wiki/Learning_to_rank) returns P2, P4 as the final context. Compute evidence [recall](https://en.wikipedia.org/wiki/Precision_and_recall) at both stages and decide what to inspect next.
 
 <details>
 <summary>Check your reasoning</summary>
@@ -32,12 +32,12 @@ The first stage found both required passages, giving 2/2. Final context contains
 
 ## 3. Draw the graph before writing Cypher
 
-Draw `registration → identity → token-store → identity` and `library → token-store`. Each arrow means CALLS. The last two identity occurrences refer to the same service. List distinct dependencies of registration within two hops. Reverse the question and list distinct callers of token-store within two hops, excluding itself. Write one Cypher query per direction.
+Draw `registration → identity → token-store → identity` and `library → token-store`. Each arrow means CALLS. The last two identity occurrences refer to the same service. List distinct dependencies of registration within two hops. Reverse the question and list distinct callers of token-store within two hops, excluding itself. Write one [Cypher](https://en.wikipedia.org/wiki/Cypher_(query_language)) query per direction.
 
 <details>
 <summary>Check your reasoning</summary>
 
-Dependencies are identity and token-store. Callers are identity, library and registration. The cycle can bring token-store back to itself. Use bounded paths and explicitly exclude the start when required. Deduplicate IDs while preserving paths for explanations.
+Dependencies are identity and token-store. Callers are identity, library and registration. The [cycle](https://en.wikipedia.org/wiki/Cycle_(graph_theory)) can bring token-store back to itself. Use bounded [paths](https://en.wikipedia.org/wiki/Path_(graph_theory)) and explicitly exclude the start when required. Deduplicate IDs while preserving paths for explanations.
 
 </details>
 

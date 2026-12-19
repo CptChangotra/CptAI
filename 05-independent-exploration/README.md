@@ -16,9 +16,9 @@ Choose a specialization based on a measured limitation. These topics are optiona
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Multi-agent investigation benchmark | Decomposition, handoffs and correlated failures |
-| 2. Small-model adaptation study | Fine-tuning, LoRA and distillation |
-| 3. Local assistant deployment | Quantization, memory and serving |
+| 1. [Multi-agent](https://en.wikipedia.org/wiki/Multi-agent_system) investigation [benchmark](https://en.wikipedia.org/wiki/Benchmark_(computing)) | Decomposition, handoffs and correlated failures |
+| 2. Small-model adaptation study | [Fine-tuning](https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)), [LoRA](https://en.wikipedia.org/wiki/LoRA_(machine_learning)) and [distillation](https://en.wikipedia.org/wiki/Knowledge_distillation) |
+| 3. Local assistant deployment | [Quantization](https://en.wikipedia.org/wiki/Large_language_model#Quantization), memory and serving |
 
 **Ready to move on?** Can you show when the advanced approach beats a simpler baseline and identify a condition under which you would abandon it?
 

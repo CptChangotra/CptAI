@@ -2,10 +2,10 @@
 
 Try these without the notes. Give yourself one point for the decision and one for the explanation. For each missed point, change one assumption and answer again.
 
-1. Is a client required to use an LLM to call an MCP tool?
+1. Is a [client](https://en.wikipedia.org/wiki/Client-server_model) required to use an [LLM](https://en.wikipedia.org/wiki/Large_language_model) to call an [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) tool?
 2. If a model proposes a forbidden action and the host rejects it, which component succeeded?
-3. A finished tool result is in the trace but the model repeats the request. What do you inspect?
-4. Is a stored user preference a current authorization grant?
+3. A finished tool result is in the [trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces) but the model repeats the request. What do you inspect?
+4. Is a stored user preference a current [authorization](https://en.wikipedia.org/wiki/Authorization) grant?
 5. A skill works explicitly but never automatically. Which part do you test first?
 
 <details>

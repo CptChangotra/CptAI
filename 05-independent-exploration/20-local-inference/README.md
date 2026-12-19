@@ -4,17 +4,17 @@
 
 **Predict first** — A four-billion-parameter model uses four-bit weights. Does a machine with two gigabytes of free memory necessarily have enough room to serve it?
 
-**Need** — Decide whether running a model on your hardware meets your latency, privacy, cost and availability goals.  
+**Need** — Decide whether running a model on your hardware meets your [latency](https://en.wikipedia.org/wiki/Latency_(engineering)), privacy, cost and availability goals.\
 **Why it helps** — A local server lets you control the runtime and observe resource use directly.  
-**How it works** — A runtime loads compatible weights, tokenizes inputs, processes the prompt, decodes output tokens and returns them through a local interface.
+**How it works** — A runtime loads compatible weights, [tokenizes](https://en.wikipedia.org/wiki/Large_language_model#Tokenization) inputs, processes the [prompt](https://en.wikipedia.org/wiki/Prompt_engineering), decodes output tokens and returns them through a local interface.
 
 ## Estimate memory before downloading
 
-Four billion weights times four bits gives sixteen billion bits. Divide by eight to get two billion bytes, roughly 2 GB in decimal units. This is a raw weight estimate. Quantization metadata, higher-precision layers, temporary buffers, the runtime and the attention cache require additional memory.
+Four billion weights times four bits gives sixteen billion bits. Divide by eight to get two billion bytes, roughly 2 GB in decimal units. This is a raw weight estimate. [Quantization](https://en.wikipedia.org/wiki/Large_language_model#Quantization) metadata, higher-precision layers, temporary buffers, the runtime and the [attention cache](https://en.wikipedia.org/wiki/Attention_(machine_learning)#KV_cache) require additional memory.
 
 **Quantization** represents values with fewer bits, usually with scaling information. Two models with different quantization settings can behave differently even with the same original weights. Measure quality and speed on your tasks. Smaller storage does not guarantee faster decoding on every backend.
 
-For a conventional transformer with a full attention cache, memory for cached keys and values grows with the number of stored tokens and concurrent sequences. A model that fits a short single-user request may struggle with several long conversations.
+For a conventional [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) with a full attention cache, memory for cached keys and values grows with the number of stored tokens and [concurrent](https://en.wikipedia.org/wiki/Concurrent_computing) sequences. A model that fits a short single-user request may struggle with several long conversations.
 
 [Reverse-engineering GGUF: Post-Training Quantization (Julia Turc)](https://www.youtube.com/watch?v=vW30o4U9BFE)
 
@@ -33,12 +33,12 @@ curl -sS http://localhost:11434/api/chat \
 ollama ps
 ```
 
-If using another tag, change it in the request too. The environment variable also works with the [Topic 02 Python example](../../01-understanding-llms/02-llm-apis/README.md).
+If using another tag, change it in the request too. The [environment variable](https://en.wikipedia.org/wiki/Environment_variable) also works with the [Topic 02 Python example](../../01-understanding-llms/02-llm-apis/README.md).
 
 1. **Load** — A cold request may need to load the model into memory.
 2. **Prefill** — The runtime processes the input and builds attention state.
 3. **Decode** — It generates successive tokens using prior state.
-4. **Serve** — Your application validates the response and handles timeouts, errors and cancellation.
+4. **Serve** — Your application validates the response and handles [timeouts](https://en.wikipedia.org/wiki/Timeout_(computing)), errors and cancellation.
 
 ```mermaid
 sequenceDiagram
@@ -66,9 +66,9 @@ Compare the first and subsequent requests, then increase prompt length while hol
 
 ## From laptop to deployment
 
-Keep the service local for single-user experiments. Before sharing it, plan authentication, request limits, queue capacity, monitoring and a way to restore a previous model version. Record the model revision, quantization, runtime and prompt template alongside evaluation results. Check where tools, logs and external APIs send data even if generation runs locally.
+Keep the service local for single-user experiments. Before sharing it, plan [authentication](https://en.wikipedia.org/wiki/Authentication), request limits, queue capacity, monitoring and a way to restore a previous model version. Record the model revision, quantization, runtime and prompt template alongside evaluation results. Check where tools, logs and external [APIs](https://en.wikipedia.org/wiki/API) send data even if generation runs locally.
 
-**System test** — Use a fixed set of extraction, abstention and tool-selection cases. Compare two configurations under the same budgets. Report valid answers, peak memory, cold and warm latency, and failures under concurrent requests. A throughput win with broken tool calls may fail your use case.
+**System test** — Use a fixed set of extraction, abstention and tool-selection cases. Compare two configurations under the same budgets. Report valid answers, peak memory, cold and warm latency, and failures under concurrent requests. A [throughput](https://en.wikipedia.org/wiki/Computer_performance) win with broken tool calls may fail your use case.
 
 ```mermaid
 flowchart TD

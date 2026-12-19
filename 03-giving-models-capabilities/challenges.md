@@ -2,13 +2,13 @@
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Your own MCP server | Discovery, schemas and tool errors |
-| 2. Bounded research assistant | Agentic loops, evidence and stopping |
-| 3. Incident triage copilot | Skills, permissions and durable state |
+| 1. Your own [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) server | Discovery, schemas and tool errors |
+| 2. Bounded research assistant | [Agentic loops](https://en.wikipedia.org/wiki/AI_agent), evidence and stopping |
+| 3. Incident triage copilot | Skills, permissions and durable [state](https://en.wikipedia.org/wiki/State_(computer_science)) |
 
 ## 1. Your own MCP server
 
-Expose a read-only service catalog over MCP. Use a separate client to discover and call its tools.
+Expose a read-only service catalog over MCP. Use a separate [client](https://en.wikipedia.org/wiki/Client-server_model) to discover and call its tools.
 
 **Acceptance checks**
 
@@ -20,7 +20,7 @@ Expose a read-only service catalog over MCP. Use a separate client to discover a
 
 ## 2. Bounded research assistant
 
-Let an agent investigate a question using your Phase 2 corpus and at most four read calls. Give it a search tool and a source reader.
+Let an agent investigate a question using your Phase 2 [corpus](https://en.wikipedia.org/wiki/Text_corpus) and at most four read calls. Give it a search tool and a source reader.
 
 **Acceptance checks**
 

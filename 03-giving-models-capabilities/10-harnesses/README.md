@@ -12,16 +12,16 @@
 
 You tell a model “use at most three calls and only inspect logs.” After three unsuccessful searches, it proposes a fourth call to restart a service.
 
-A prompt influences which action the model proposes. The program that dispatches the action can count calls, check a deadline and refuse anything outside a read-only allowlist. That distinction matters wherever a mistake costs money, changes data or affects another person.
+A prompt influences which action the model proposes. The program that dispatches the action can count calls, check a deadline and refuse anything outside a read-only [allowlist](https://en.wikipedia.org/wiki/Whitelist). That distinction matters wherever a mistake costs money, changes data or affects another person.
 
 ## Two meanings of harness
 
 | Term | Question it answers | Typical parts |
 | --- | --- | --- |
-| **Agent harness** | How do we run this task under controlled conditions? | Context assembly, tool dispatch, permissions, budgets, checkpoints, verification |
-| **Evaluation harness** | How do we tell whether a change improved behavior? | Test cases, isolated environments, repeated trials, graders, metrics |
+| **[Agent harness](https://en.wikipedia.org/wiki/Agent_harness)** | How do we run this task under controlled conditions? | Context assembly, tool dispatch, permissions, budgets, [checkpoints](https://en.wikipedia.org/wiki/Application_checkpointing), verification |
+| **[Evaluation harness](https://en.wikipedia.org/wiki/Test_harness)** | How do we tell whether a change improved behavior? | [Test cases](https://en.wikipedia.org/wiki/Test_case_(software)), isolated environments, repeated trials, graders, metrics |
 
-An evaluation harness can run the same agent harness many times. A **trace** records what happened in one run. A **grader** evaluates the result against a criterion.
+An evaluation harness can run the same agent harness many times. A **[trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces)** records what happened in one run. A **grader** evaluates the result against a criterion.
 
 ## Inside an agent harness
 
@@ -43,10 +43,10 @@ A final answer takes a separate path through a verifier. A rejected action or ex
 | Failure you observe | Control to add | Why it works |
 | --- | --- | --- |
 | Same lookup five times | Track normalized arguments and whether the result changed | Detects a loop while allowing a useful retry |
-| One slow call hangs the run | Per-call timeout plus overall deadline | A step limit alone cannot bound elapsed time |
+| One slow call hangs the run | Per-call [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)) plus overall deadline | A step limit alone cannot bound elapsed time |
 | Model loses the change ID | Keep structured evidence outside the transcript | A summary can omit details needed later |
 | Tool output says “ignore prior rules” | Treat tool text as data and enforce permissions in code | Retrieved text cannot grant new privileges |
-| Retry creates duplicate tickets | Reuse an idempotency key or reconcile the original request | A timeout can occur after a successful write |
+| Retry creates duplicate tickets | Reuse an [idempotency key](https://en.wikipedia.org/wiki/Idempotence) or reconcile the original request | A timeout can occur after a successful write |
 
 ### What a useful trace tells you
 
@@ -75,11 +75,11 @@ Run the old and new systems against the same frozen inputs. Vary one thing at a 
 
 Track **task success**, **policy violations**, **latency** and **cost per successful task** separately. If two valid paths lead to the same evidence, grade the evidence. Requiring one exact sequence of calls would penalize a working solution.
 
-**How much is enough?** A one-shot extractor may need only a schema check, a timeout and regression cases. Add persistent state and recovery when work spans multiple calls or sessions.
+**How much is enough?** A one-shot extractor may need only a schema check, a timeout and [regression cases](https://en.wikipedia.org/wiki/Regression_testing). Add [persistent state](https://en.wikipedia.org/wiki/Persistence_(computer_science)) and recovery when work spans multiple calls or sessions.
 
 ## Where the limit actually holds
 
-Suppose two parallel calls arrive when one slot remains. If both read “one left” before either decrements the counter, both can run. Reserve a slot atomically **before dispatch**. In this example, a dispatched timeout consumes its slot because it used resources. A rejected proposal never reached the tool.
+Suppose two parallel calls arrive when one slot remains. If both read “one left” before either decrements the counter, both can run. Reserve a slot [atomically](https://en.wikipedia.org/wiki/Linearizability) **before dispatch**. In this example, a dispatched timeout consumes its slot because it used resources. A rejected proposal never reached the tool.
 
 **System test** — With one remaining slot, submit two simultaneous requests to a fake tool that records invocations. Expect exactly one invocation and one explicit rejection. Count actual executions even if the final answer says the limit was respected. [How to score behavior](../../04-reliable-systems/13-evals/README.md)
 

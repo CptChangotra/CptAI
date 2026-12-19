@@ -1,6 +1,6 @@
 # Phase 2 · Giving models knowledge
 
-Give the assistant evidence it could not know from training. Start with a fictional course guide, then use a dependency graph when the answer requires connecting records.
+Give the assistant evidence it could not know from training. Start with a fictional course guide, then use a [dependency graph](https://en.wikipedia.org/wiki/Dependency_graph) when the answer requires connecting records.
 
 ## Topics in order
 
@@ -15,9 +15,9 @@ Give the assistant evidence it could not know from training. Start with a fictio
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Chat with your university notes | RAG, citations and missing evidence |
-| 2. University knowledge graph | Neo4j, dependency traversal and provenance |
-| 3. Hybrid incident search | Keyword search, semantic ranking and graph expansion |
+| 1. Chat with your university notes | [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation), citations and missing evidence |
+| 2. University [knowledge graph](https://en.wikipedia.org/wiki/Knowledge_graph) | [Neo4j](https://en.wikipedia.org/wiki/Neo4j), dependency traversal and [provenance](https://en.wikipedia.org/wiki/Data_provenance) |
+| 3. Hybrid incident search | Keyword search, [semantic ranking](https://en.wikipedia.org/wiki/Semantic_search) and graph expansion |
 
 **Ready to move on?** Can you demonstrate whether a bad answer came from parsing, retrieval, selection or generation?
 

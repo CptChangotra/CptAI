@@ -1,6 +1,6 @@
 # Agents
 
-**Predict first** — A pipeline calls three different LLMs in sequence. A second program calls one model repeatedly and lets it choose which tool to use. Which program has more control delegated to the model?
+**Predict first** — A pipeline calls three different [LLMs](https://en.wikipedia.org/wiki/Large_language_model) in sequence. A second program calls one model repeatedly and lets it choose which tool to use. Which program has more control delegated to the model?
 
 **Need** — The right next action depends on observations you do not have yet.  
 **Why it helps** — A model can choose among tools and revise its plan as evidence arrives.  
@@ -14,9 +14,9 @@ Suppose registration starts timing out. You want to identify the first team to c
 | --- | --- | --- |
 | Single model call | The application supplies all inputs up front. | Summarize an existing incident report. |
 | Workflow | Code defines the branches. | Always fetch deployments, check metrics, then summarize. |
-| Agent | A model chooses actions at runtime within boundaries set by code. | Decide whether to investigate a rollout, credentials or a network issue based on new evidence. |
+| [Agent](https://en.wikipedia.org/wiki/AI_agent) | A model chooses actions at runtime within boundaries set by code. | Decide whether to investigate a rollout, credentials or a network issue based on new evidence. |
 
-A workflow can branch, retry and use several models. The useful distinction is **who controls the next action**. If the branches are few and stable, encode them directly. A model decision adds latency and another opportunity for error.
+A workflow can branch, retry and use several models. The useful distinction is **who controls the next action**. If the branches are few and stable, encode them directly. A model decision adds [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) and another opportunity for error.
 
 [How We Build Effective Agents — Barry Zhang, Anthropic (AI Engineer)](https://www.youtube.com/watch?v=D7_ipDqhtwk)
 
@@ -26,7 +26,7 @@ A workflow can branch, retry and use several models. The useful distinction is *
 
 Imagine asking a model to name a service owner. It proposes `lookup_owner("token-store")`. At this point it has generated a request. Who runs the lookup, gives it the result, and asks it what to do next?
 
-That repeated exchange is the **agentic loop**. The host runs the loop. The model chooses among the actions the host makes available.
+That repeated exchange is the **[agentic loop](https://en.wikipedia.org/wiki/Large_language_model#Agency)**. The host runs the loop. The model chooses among the actions the host makes available.
 
 ```mermaid
 flowchart TD
@@ -40,7 +40,7 @@ flowchart TD
     O --> S
 ```
 
-Think of the model as a **policy** that maps visible state to an action. The environment is only partially observable. A tool call buys information at some cost.
+Think of the model as a **[policy](https://en.wikipedia.org/wiki/Reinforcement_learning)** that maps visible [state](https://en.wikipedia.org/wiki/State_(computer_science)) to an action. The environment is only [partially observable](https://en.wikipedia.org/wiki/Partially_observable_Markov_decision_process). A tool call buys information at some cost.
 
 ```python
 # Pseudocode. The harness owns execution and limits.
@@ -73,9 +73,9 @@ Consider two runs that start with identical context. The agent knows D42 affecte
 | Next model decision | Finish with a supported recommendation | Try a permitted fallback such as the on-call directory |
 | If the fallback also fails | Already finished | Return the evidence and identify the missing owner |
 
-**What closes the loop?** The first result changes the next decision. If the host logs the result but leaves it out of the model's next input, the trace can show success while the model asks the same question again. Inspect the actual context sent on turn two.
+**What closes the loop?** The first result changes the next decision. If the host logs the result but leaves it out of the model's next input, the [trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces) can show success while the model asks the same question again. Inspect the actual context sent on turn two.
 
-**Count the right thing.** The pseudocode allows six model decisions. A finish decision consumes one iteration without calling a tool. Other designs allow several tool calls per decision. Track model turns, tool executions and elapsed time separately. See [where limits are enforced](../10-harnesses/README.md#where-the-limit-actually-holds) and [guardrails](../11-guardrails/README.md).
+**Count the right thing.** The [pseudocode](https://en.wikipedia.org/wiki/Pseudocode) allows six model decisions. A finish decision consumes one iteration without calling a tool. Other designs allow several tool calls per decision. Track model turns, tool executions and elapsed time separately. See [where limits are enforced](../10-harnesses/README.md#where-the-limit-actually-holds) and [guardrails](../11-guardrails/README.md).
 
 ## Watch the decision change
 
@@ -96,7 +96,7 @@ Ask **“What result from this next call could change my answer?”** If every p
 
 ## A small change that changes the design
 
-Consider two ways to react to a timeout.
+Consider two ways to react to a [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)).
 
 ```mermaid
 flowchart TD

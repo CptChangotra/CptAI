@@ -2,13 +2,13 @@
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Incident eval runner | Regression suites, traces and grading |
-| 2. Trace and optimize a RAG service | Instrumentation, caching and latency |
-| 3. Build your own coding agent | Agentic engineering, harnesses and verification |
+| 1. Incident eval runner | [Regression suites](https://en.wikipedia.org/wiki/Regression_testing), [traces](https://en.wikipedia.org/wiki/Observability_(software)#Traces) and grading |
+| 2. Trace and optimize a [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) service | [Instrumentation](https://en.wikipedia.org/wiki/Observability_(software)#Instrumentation), [caching](https://en.wikipedia.org/wiki/Cache_(computing)) and [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) |
+| 3. Build your own [coding agent](https://en.wikipedia.org/wiki/AI_coding_agent) | Agentic engineering, [harnesses](https://en.wikipedia.org/wiki/Agent_harness) and verification |
 
 ## 1. Incident eval runner
 
-Automate the six cases from Topic 13 using fixtures. Store the baseline and candidate results in a comparison report.
+Automate the six cases from Topic 13 using [fixtures](https://en.wikipedia.org/wiki/Test_fixture). Store the baseline and candidate results in a comparison report.
 
 **Acceptance checks**
 
@@ -20,13 +20,13 @@ Automate the six cases from Topic 13 using fixtures. Store the baseline and cand
 
 ## 2. Trace and optimize a RAG service
 
-Instrument retrieval, reranking and generation in the Phase 2 assistant. Compare uncached, cold and warm runs.
+Instrument retrieval, [reranking](https://en.wikipedia.org/wiki/Learning_to_rank) and generation in the Phase 2 assistant. Compare uncached, cold and warm runs.
 
 **Acceptance checks**
 
 - [ ] Trace IDs connect each answer to its stages.
 - [ ] A source update invalidates an outdated result.
-- [ ] Report p95 and cost per solved task with unchanged quality checks.
+- [ ] Report [p95](https://en.wikipedia.org/wiki/Percentile) and cost per solved task with unchanged quality checks.
 
 **Stretch** — Simulate a burst of identical cold requests and measure duplicate retrievals.
 
@@ -38,7 +38,7 @@ Use a disposable local repository with a small failing timestamp test. Give an a
 
 - [ ] Show the original failure and the final passing regression.
 - [ ] The agent cannot modify the independent evaluator or publish changes.
-- [ ] A task it cannot solve stops within budget and preserves a reviewable diff.
+- [ ] A task it cannot solve stops within budget and preserves a reviewable [diff](https://en.wikipedia.org/wiki/Diff).
 
 **Stretch** — Try a second bug in a different module with no changes to the agent.
 

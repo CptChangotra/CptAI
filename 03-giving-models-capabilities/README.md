@@ -1,6 +1,6 @@
 # Phase 3 · Giving models capabilities
 
-Extend the assistant with tools and a bounded decision loop. Test a read-only system before experimenting with state changes. Fake tools make failures repeatable.
+Extend the assistant with tools and a bounded decision loop. Test a read-only system before experimenting with [state](https://en.wikipedia.org/wiki/State_(computer_science)) changes. Fake tools make failures repeatable.
 
 ## Topics in order
 
@@ -19,8 +19,8 @@ Extend the assistant with tools and a bounded decision loop. Test a read-only sy
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Your own MCP server | Discovery, schemas and tool errors |
-| 2. Bounded research assistant | Agentic loops, evidence and stopping |
+| 1. Your own [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) server | Discovery, schemas and tool errors |
+| 2. Bounded research assistant | [Agentic loops](https://en.wikipedia.org/wiki/AI_agent), evidence and stopping |
 | 3. Incident triage copilot | Skills, permissions and durable state |
 
 **Ready to move on?** Can you trace a request from discovery to execution, prevent an unauthorized effect and recover from an uncertain result?

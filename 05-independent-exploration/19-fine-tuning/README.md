@@ -13,17 +13,17 @@
 | Failure | First experiment | Why |
 | --- | --- | --- |
 | Outdated on-call roster | Live lookup | The correct fact changes every shift. |
-| Invalid JSON | Constrained output and validation | A schema can express the structure directly. |
-| Repeated confusion between two incident categories | Improve labels and prompts, then test supervised fine-tuning | The decision rule may be stable but hard to express compactly. |
-| A large model handles the task well but is expensive | Evaluate a smaller model, then consider distillation | A narrower capability might transfer to a cheaper student. |
+| Invalid [JSON](https://en.wikipedia.org/wiki/JSON) | Constrained output and validation | A schema can express the structure directly. |
+| Repeated confusion between two incident categories | Improve labels and prompts, then test [supervised fine-tuning](https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)) | The decision rule may be stable but hard to express compactly. |
+| A large model handles the task well but is expensive | Evaluate a smaller model, then consider [distillation](https://en.wikipedia.org/wiki/Knowledge_distillation) | A narrower capability might transfer to a cheaper student. |
 
 [Is Fine-Tuning Still Needed? LLMs, RAG, & LoRA (IBM Technology)](https://www.youtube.com/watch?v=-W2JdSl1v48)
 
 ## Supervised fine-tuning
 
-Suppose your label set is `timeout`, `no_match` and `permission_denied`. For each training input, provide the desired assistant response. The model predicts target tokens, a loss penalizes low probability on the target, and gradients update trainable parameters. Over repeated examples, the model can learn the distinction.
+Suppose your label set is `timeout`, `no_match` and `permission_denied`. For each training input, provide the desired assistant response. The model predicts target [tokens](https://en.wikipedia.org/wiki/Large_language_model#Tokenization), a [loss](https://en.wikipedia.org/wiki/Loss_function) penalizes low probability on the target, and [gradients](https://en.wikipedia.org/wiki/Gradient_descent) update trainable parameters. Over repeated examples, the model can learn the distinction.
 
-Split data by incident or source **before** generating paraphrases. If nearly identical reports appear in training and evaluation, a high score can reflect memorization. Reserve a validation set for choosing settings and an untouched test set for the final comparison. Check errors per class and whether general capabilities regressed.
+Split data by incident or source **before** generating paraphrases. If nearly identical reports appear in training and evaluation, a high score can reflect memorization. Reserve a [validation set](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) for choosing settings and an untouched test set for the final comparison. Check errors per class and whether general capabilities regressed.
 
 ```mermaid
 flowchart TD
@@ -43,13 +43,13 @@ flowchart TD
 
 ## LoRA by counting parameters
 
-Full fine-tuning updates the original weights. Low-Rank Adaptation freezes a base matrix and learns a change represented by two smaller matrices. Ignoring the usual scaling factor:
+Full fine-tuning updates the original weights. [Low-Rank Adaptation](https://en.wikipedia.org/wiki/LoRA_(machine_learning)) freezes a base [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) and learns a change represented by two smaller matrices. Ignoring the usual scaling factor:
 
 $$
 W' = W + BA
 $$
 
-For one 4,096 by 4,096 weight matrix W, choose rank 8. B has 4,096 rows and 8 columns. A has 8 rows and 4,096 columns. Their product has the original shape. Its rank is at most 8.
+For one 4,096 by 4,096 weight matrix W, choose [rank](https://en.wikipedia.org/wiki/Rank_(linear_algebra)) 8. B has 4,096 rows and 8 columns. A has 8 rows and 4,096 columns. Their product has the original shape. Its rank is at most 8.
 
 | Trainable part | Parameters |
 | --- | --- |
@@ -77,7 +77,7 @@ A teacher model supplies training signals to a student. Classical distillation c
 
 LoRA describes **which parameters change**. Distillation describes **where supervision comes from**. You can train a student's LoRA adapter on teacher examples.
 
-**System test** — Compare a prompt-only baseline, an adapted model and, if available, a smaller student on unseen services. Include rare permission failures. Record per-class errors, latency and cost. Reject a gain in overall accuracy if it comes from silently mapping denied access to no matches.
+**System test** — Compare a prompt-only baseline, an adapted model and, if available, a smaller student on unseen services. Include rare permission failures. Record per-class errors, [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) and cost. Reject a gain in overall accuracy if it comes from silently mapping denied access to no matches.
 
 ```mermaid
 flowchart TD

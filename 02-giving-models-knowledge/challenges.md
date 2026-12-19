@@ -2,9 +2,9 @@
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Chat with your university notes | RAG, citations and missing evidence |
-| 2. University knowledge graph | Neo4j, dependency traversal and provenance |
-| 3. Hybrid incident search | Keyword search, semantic ranking and graph expansion |
+| 1. Chat with your university notes | [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation), citations and missing evidence |
+| 2. University [knowledge graph](https://en.wikipedia.org/wiki/Knowledge_graph) | [Neo4j](https://en.wikipedia.org/wiki/Neo4j), dependency [traversal](https://en.wikipedia.org/wiki/Graph_traversal) and [provenance](https://en.wikipedia.org/wiki/Data_provenance) |
+| 3. Hybrid incident search | Keyword search, [semantic ranking](https://en.wikipedia.org/wiki/Semantic_search) and graph expansion |
 
 ## 1. Chat with your university notes
 
@@ -28,7 +28,7 @@ Build a fictional course catalog with prerequisites, modules and offerings. Answ
 - [ ] A shared prerequisite is counted once.
 - [ ] An unavailable course and an unknown prerequisite are distinguished.
 
-**Stretch** — Introduce a cycle and report the inconsistent catalog entries without infinite traversal.
+**Stretch** — Introduce a [cycle](https://en.wikipedia.org/wiki/Cycle_(graph_theory)) and report the inconsistent catalog entries without infinite traversal.
 
 ## 3. Hybrid incident search
 
@@ -40,6 +40,6 @@ Combine an incident ID lookup, paraphrase search and service graph. Compare the 
 - [ ] A paraphrase retrieves a useful record with different wording.
 - [ ] An unrelated but more recent deployment cannot displace the supported path.
 
-**Stretch** — Measure the effect of deleting one edge on evidence recall.
+**Stretch** — Measure the effect of deleting one edge on evidence [recall](https://en.wikipedia.org/wiki/Precision_and_recall).
 
 [Phase 2](README.md) · [Roadmap](../index.md)

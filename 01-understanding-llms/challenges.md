@@ -2,9 +2,9 @@
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. CLI assistant | API calls, typed responses and tool dispatch |
-| 2. Prompt comparison tool | Prompt design and controlled experiments |
-| 3. Search your lecture notes | Embeddings and retrieval baselines |
+| 1. [CLI](https://en.wikipedia.org/wiki/Command-line_interface) assistant | [API](https://en.wikipedia.org/wiki/API) calls, typed responses and tool dispatch |
+| 2. Prompt comparison tool | [Prompt design](https://en.wikipedia.org/wiki/Prompt_engineering) and [controlled experiments](https://en.wikipedia.org/wiki/Scientific_control) |
+| 3. Search your lecture notes | [Embeddings](https://en.wikipedia.org/wiki/Embedding_(machine_learning)) and retrieval baselines |
 
 ## 1. CLI assistant
 
@@ -14,13 +14,13 @@ Build a command-line assistant that answers ownership questions from a three-ser
 
 - [ ] A known service returns the owner and record ID.
 - [ ] An unknown service returns unknown without inventing a team.
-- [ ] Malformed output and a timeout are distinguishable. An unknown tool triggers zero calls.
+- [ ] Malformed output and a [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)) are distinguishable. An unknown tool triggers zero calls.
 
-**Stretch** — Add streaming and cancel a response halfway through a tool request. Prove no partial action ran.
+**Stretch** — Add [streaming](https://en.wikipedia.org/wiki/Streaming_data) and cancel a response halfway through a tool request. Prove no partial action ran.
 
 ## 2. Prompt comparison tool
 
-Collect ten short issue reports including two ambiguous ones. Compare a vague classification prompt with a version defining each category.
+Collect ten short issue reports including two ambiguous ones. Compare a vague [classification](https://en.wikipedia.org/wiki/Statistical_classification) prompt with a version defining each category.
 
 **Acceptance checks**
 
@@ -37,7 +37,7 @@ Index twenty short passages from one course or a fictional guide. Prepare exact-
 **Acceptance checks**
 
 - [ ] Store the source ID for each result.
-- [ ] Compare lexical and cosine search using the same top three cutoff.
+- [ ] Compare lexical and [cosine](https://en.wikipedia.org/wiki/Cosine_similarity) search using the same top three cutoff.
 - [ ] Explain one query where their rankings differ.
 
 **Stretch** — Repeat with a second embedding model and a separate index.

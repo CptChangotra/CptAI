@@ -10,12 +10,12 @@
 
 | Requirement | Smallest design to try | What could justify more complexity? |
 | --- | --- | --- |
-| Identify a service owner | Catalog lookup | Ambiguous service aliases may need entity resolution. |
-| List deployments before an incident | Parameterized query with explicit time bounds | Different sources may require reconciliation. |
+| Identify a service owner | Catalog lookup | Ambiguous service aliases may need [entity resolution](https://en.wikipedia.org/wiki/Record_linkage). |
+| List deployments before an incident | [Parameterized query](https://en.wikipedia.org/wiki/Prepared_statement) with explicit time bounds | Different sources may require reconciliation. |
 | Explain the returned records | One model call with a small evidence set | Missing evidence may require conditional lookups. |
 | Investigate an unfamiliar failure | Bounded [agentic loop](../../03-giving-models-capabilities/08-agents/README.md#the-agentic-loop) | Separate investigations may need different tools, permissions or context. |
 
-A second agent introduces another handoff. If two independent lookups are known in advance, ordinary parallel calls can do the job. Consider separate agents when each needs its own decisions and context. Compare their results against the single-agent baseline under the same total budget.
+A second [agent](https://en.wikipedia.org/wiki/AI_agent) introduces another handoff. If two independent lookups are known in advance, ordinary [parallel](https://en.wikipedia.org/wiki/Parallel_computing) calls can do the job. Consider separate agents when each needs its own decisions and context. Compare their results against the single-agent baseline under the same total budget.
 
 [How We Build Effective Agents — Barry Zhang, Anthropic (AI Engineer)](https://www.youtube.com/watch?v=D7_ipDqhtwk)
 
@@ -39,7 +39,7 @@ changes_before_incident(
 )
 ```
 
-Have the server compute the interval from the incident timestamp. Document the inclusive start and exclusive end. Return the actual interval, change IDs and supporting paths. Use distinct results for a successful empty search, a timeout and an access denial.
+Have the server compute the interval from the incident timestamp. Document the inclusive start and exclusive end. Return the actual interval, change IDs and supporting paths. Use distinct results for a successful empty search, a [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)) and an access denial.
 
 **Why this matters** — Even a perfect model cannot pass a missing argument through a tool that has no field for it. Inspect the interface before revising the prompt. [Anthropic's tool design guide](https://www.anthropic.com/engineering/writing-tools-for-agents) covers tool descriptions, results and evaluation.
 
@@ -61,7 +61,7 @@ flowchart TD
 | Correct record returned, then forgotten | Exact input to the next model call | Preserve IDs and supporting facts in structured state. Retrieve verbose logs on demand. |
 | Same lookup repeatedly | Error status and whether new information arrived | Retry transient errors within a budget. Stop or change strategy when the same input yields no progress. |
 | Two agents disagree | Evidence and assumptions handed to each | Exchange source IDs and uncertainties. Check the original records before resolving the conflict. |
-| Looks great but costs too much | Calls, tokens and latency per successful task | Remove decisions with a fixed answer. Recheck quality on difficult cases. |
+| Looks great but costs too much | Calls, [tokens](https://en.wikipedia.org/wiki/Large_language_model#Tokenization) and [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) per successful task | Remove decisions with a fixed answer. Recheck quality on difficult cases. |
 | Claims success after a failed action | Tool result and actual external state | Verify the effect before reporting completion. |
 
 ### What belongs in the next model call?
@@ -72,10 +72,10 @@ Discard information only when you can explain why a future decision will not nee
 
 ## Before releasing a change
 
-1. **Replay a baseline.** Keep normal, empty, stale and unavailable cases. Record the model, tool versions, prompt, fixture and budgets.
+1. **Replay a baseline.** Keep normal, empty, stale and unavailable cases. Record the model, tool versions, prompt, [fixture](https://en.wikipedia.org/wiki/Test_fixture) and budgets.
 2. **Inspect disagreements.** Compare per-case outcomes, unauthorized effects, cost per successful task and elapsed time. Include failed attempts in total cost.
 3. **Limit exposure.** For consequential changes, test on recorded inputs or in read-only mode first. Pick a condition for reverting before increasing traffic.
-4. **Keep the failure.** Add a sanitized regression case whenever a real incident reveals a gap. Record only the trace fields needed for diagnosis.
+4. **Keep the failure.** Add a sanitized [regression case](https://en.wikipedia.org/wiki/Regression_testing) whenever a real incident reveals a gap. Record only the trace fields needed for diagnosis.
 
 **System test** — Freeze the incident timestamp and catalog. Run the same request at 10:00 and 10:45. Both must return D42 and exclude a deployment at 10:01. Move D42 to exactly 10:00 and verify both runs exclude it. [More eval cases](../13-evals/README.md)
 

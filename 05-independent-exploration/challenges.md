@@ -2,13 +2,13 @@
 
 | Project | What you’ll learn |
 | --- | --- |
-| 1. Multi-agent investigation benchmark | Decomposition, handoffs and correlated failures |
-| 2. Small-model adaptation study | Fine-tuning, LoRA and distillation |
-| 3. Local assistant deployment | Quantization, memory and serving |
+| 1. [Multi-agent](https://en.wikipedia.org/wiki/Multi-agent_system) investigation [benchmark](https://en.wikipedia.org/wiki/Benchmark_(computing)) | Decomposition, handoffs and correlated failures |
+| 2. Small-model adaptation study | [Fine-tuning](https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)), [LoRA](https://en.wikipedia.org/wiki/LoRA_(machine_learning)) and [distillation](https://en.wikipedia.org/wiki/Knowledge_distillation) |
+| 3. Local assistant deployment | [Quantization](https://en.wikipedia.org/wiki/Large_language_model#Quantization), memory and serving |
 
 ## 1. Multi-agent investigation benchmark
 
-Compare fixed parallel reads, one agent and a coordinator with two workers on conflicting historical records.
+Compare fixed [parallel](https://en.wikipedia.org/wiki/Parallel_computing) reads, one agent and a coordinator with two workers on conflicting historical records.
 
 **Acceptance checks**
 
@@ -20,7 +20,7 @@ Compare fixed parallel reads, one agent and a coordinator with two workers on co
 
 ## 2. Small-model adaptation study
 
-Prepare a labeled support-ticket dataset with fictional services. Compare a prompt baseline against one adaptation strategy. A no-training version can audit teacher labels and estimate adapter size.
+Prepare a labeled support-ticket [dataset](https://en.wikipedia.org/wiki/Data_set) with fictional services. Compare a prompt baseline against one adaptation strategy. A no-training version can audit teacher labels and estimate adapter size.
 
 **Acceptance checks**
 
@@ -32,13 +32,13 @@ Prepare a labeled support-ticket dataset with fictional services. Compare a prom
 
 ## 3. Local assistant deployment
 
-Serve a model locally for the Phase 1 CLI and benchmark two context or quantization configurations. Use a small authorized corpus.
+Serve a model locally for the Phase 1 [CLI](https://en.wikipedia.org/wiki/Command-line_interface) and benchmark two context or quantization configurations. Use a small authorized corpus.
 
 **Acceptance checks**
 
 - [ ] Record exact model settings and cold and warm timings.
 - [ ] Measure peak memory and output quality on the same fixtures.
-- [ ] Demonstrate graceful failure under a request or concurrency limit.
+- [ ] Demonstrate graceful failure under a request or [concurrency](https://en.wikipedia.org/wiki/Concurrent_computing) limit.
 
 **Stretch** — Repeat with a longer context and identify where the bottleneck moves.
 

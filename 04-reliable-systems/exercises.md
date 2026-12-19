@@ -13,7 +13,7 @@ A grader accepts any answer containing “D42” and “Platform”. Write a wro
 
 ## 2. Find the critical path
 
-Planning takes 300 ms. Two reads A and B run concurrently for 800 and 1,200 ms. A reranker needs A only and takes 700 ms immediately after A finishes. Generation needs both the reranker and B and takes 500 ms. Draw the spans. What if B becomes twice as fast?
+Planning takes 300 ms. Two reads A and B run [concurrently](https://en.wikipedia.org/wiki/Concurrent_computing) for 800 and 1,200 ms. A [reranker](https://en.wikipedia.org/wiki/Learning_to_rank) needs A only and takes 700 ms immediately after A finishes. Generation needs both the reranker and B and takes 500 ms. Draw the spans. What if B becomes twice as fast?
 
 <details>
 <summary>Check your reasoning</summary>
@@ -35,7 +35,7 @@ A makes 120 attempts, spends €4.80 and solves 90, about €0.0533 per success.
 
 ## 4. Reject a misleading patch
 
-An agent changes a historical lookup to use “now minus 60 minutes” and passes the 10:45 replay for a 10:00 incident with D42 at 09:52. Supply two independent counterexamples and a regression test for the live dashboard.
+An [agent](https://en.wikipedia.org/wiki/AI_agent) changes a historical lookup to use “now minus 60 minutes” and passes the 10:45 replay for a 10:00 incident with D42 at 09:52. Supply two independent counterexamples and a [regression test](https://en.wikipedia.org/wiki/Regression_testing) for the live dashboard.
 
 <details>
 <summary>Check your reasoning</summary>

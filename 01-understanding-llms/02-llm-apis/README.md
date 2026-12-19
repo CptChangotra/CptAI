@@ -1,6 +1,6 @@
 # LLM APIs, structured outputs and tool calls
 
-**Predict first** — An API returns HTTP 200 and valid JSON saying `{"owner":"Platform"}`. Which of those facts tells you that Platform owns the service?
+**Predict first** — An [API](https://en.wikipedia.org/wiki/API) returns [HTTP 200](https://en.wikipedia.org/wiki/HTTP_200) and valid [JSON](https://en.wikipedia.org/wiki/JSON) saying `{"owner":"Platform"}`. Which of those facts tells you that Platform owns the service?
 
 **Need** — Turn generated text into data a program can use and let a model request fresh facts.  
 **Why it helps** — Explicit interfaces separate transport success, valid structure, factual support and permission to act.  
@@ -38,7 +38,7 @@ record = json.loads(envelope["message"]["content"])
 print(record)
 ```
 
-Why parse twice? The outer JSON carries the provider's response. The assistant's content is itself a string containing JSON. A successful response might produce `{"owner":"Platform"}`. Validate that the decoded value matches the schema and compare the owner with the source record before relying on it.
+Why parse twice? The outer JSON carries the provider's response. The assistant's content is itself a string containing JSON. A successful response might produce `{"owner":"Platform"}`. Validate that the decoded value matches the [schema](https://en.wikipedia.org/wiki/JSON_Schema) and compare the owner with the source record before relying on it.
 
 **Required but nullable** means the key must exist even when its value is unknown. A schema requiring a nonempty team name in every case forces a poor choice when the source has none.
 
@@ -47,7 +47,7 @@ Why parse twice? The outer JSON carries the provider's response. The assistant's
 | Goal | Interface | Who has the missing information? |
 | --- | --- | --- |
 | Extract an owner from supplied text | Structured output | The input already contains it. |
-| Find the current owner from a service ID | Function calling | The live catalog has it. |
+| Find the current owner from a service ID | [Function calling](https://en.wikipedia.org/wiki/Large_language_model#Tool_use) | The live catalog has it. |
 | Look up a known ID by a fixed rule | Direct function call | Your application already knows the operation. |
 
 A tool-capable request can advertise `lookup_owner` with a required string `service_id`. A typical exchange is:
@@ -72,9 +72,9 @@ Preserve the provider's call identifiers when required. For multiple calls, matc
 
 ## Failure paths
 
-Streaming delivers partial updates. Assemble the complete arguments before dispatch. A disconnected stream can leave valid-looking but incomplete text. Keep transport failure, refused or truncated generation, schema failure and a legitimate unknown separate. Retry only when the failure is transient and repeating the operation is safe.
+[Streaming](https://en.wikipedia.org/wiki/Streaming_data) delivers partial updates. Assemble the complete arguments before dispatch. A disconnected stream can leave valid-looking but incomplete text. Keep transport failure, refused or truncated generation, schema failure and a legitimate unknown separate. Retry only when the failure is transient and repeating the operation is safe.
 
-**System test** — Feed a fake client a valid known owner, a null owner, an unknown tool, partial JSON and a timeout. Only a complete, permitted tool request should reach a fake catalog. A final answer needs no tool execution.
+**System test** — Feed a fake client a valid known owner, a null owner, an unknown tool, partial JSON and a [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)). Only a complete, permitted tool request should reach a fake catalog. A final answer needs no tool execution.
 
 ```mermaid
 flowchart TD

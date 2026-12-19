@@ -2,7 +2,7 @@
 
 ## 1. Locate the missing call
 
-A client lists `lookup_owner` and `get_latency`. The host gives the model only `lookup_owner`. The model says latency is unavailable. The server saw zero calls. Draw the message sequence and identify where to investigate first.
+A [client](https://en.wikipedia.org/wiki/Client-server_model) lists `lookup_owner` and `get_latency`. The host gives the model only `lookup_owner`. The model says [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) is unavailable. The server saw zero calls. Draw the [message sequence](https://en.wikipedia.org/wiki/Sequence_diagram) and identify where to investigate first.
 
 <details>
 <summary>Check your reasoning</summary>
@@ -13,7 +13,7 @@ Check host selection, policy and schema translation. The server advertised the t
 
 ## 2. Run the loop on paper
 
-Budget two tool calls. The goal is to find an owner. The first call gets a catalog timeout. You have a permitted directory fallback. Write the next action and final state for each fallback result — known owner, successful empty search and permission denied.
+Budget two tool calls. The goal is to find an owner. The first call gets a catalog [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)). You have a permitted directory fallback. Write the next action and final [state](https://en.wikipedia.org/wiki/State_(computer_science)) for each fallback result — known owner, successful empty search and permission denied.
 
 <details>
 <summary>Check your reasoning</summary>
@@ -35,7 +35,7 @@ Within five minutes reconcile first or safely repeat with K and the same payload
 
 ## 4. Sort the instructions
 
-Place four requirements at the right boundary. Record times in UTC throughout the repository. Follow a triage procedure on outage requests. Read current deployment status. Never send a message for a read-only task.
+Place four requirements at the right boundary. Record times in [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) throughout the repository. Follow a triage procedure on outage requests. Read current deployment status. Never send a message for a read-only task.
 
 <details>
 <summary>Check your reasoning</summary>

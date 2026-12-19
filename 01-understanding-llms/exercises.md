@@ -2,12 +2,12 @@
 
 ## 1. Decode by hand
 
-A toy model assigns next-token probabilities A 0.48, B 0.32, C 0.15 and D 0.05. Compute the retained set for top-p 0.75. Renormalize it. Repeat for 0.95 and explain whether A must be generated.
+A toy model assigns next-token probabilities A 0.48, B 0.32, C 0.15 and D 0.05. Compute the retained set for [top-p](https://en.wikipedia.org/wiki/Top-p_sampling) 0.75. Renormalize it. Repeat for 0.95 and explain whether A must be generated.
 
 <details>
 <summary>Check your reasoning</summary>
 
-At 0.75 retain A and B. Their mass is 0.80, giving 0.60 and 0.40. At 0.95 retain A, B and C. Sampling can choose any retained token with positive probability. Greedy choice would take A.
+At 0.75 retain A and B. Their mass is 0.80, giving 0.60 and 0.40. At 0.95 retain A, B and C. [Sampling](https://en.wikipedia.org/wiki/Categorical_distribution) can choose any retained token with positive probability. [Greedy choice](https://en.wikipedia.org/wiki/Greedy_algorithm) would take A.
 
 </details>
 
@@ -25,13 +25,13 @@ D  transport timeout
 <details>
 <summary>Check your reasoning</summary>
 
-A is supported. B is well formed but unsupported. C needs a parse error. D has no response to parse. A tagged union preserves distinctions that one empty string would erase.
+A is supported. B is well formed but unsupported. C needs a parse error. D has no response to parse. A [tagged union](https://en.wikipedia.org/wiki/Tagged_union) preserves distinctions that one empty string would erase.
 
 </details>
 
 ## 3. Make the prompt fit
 
-The context budget is 4,096 tokens. Reserve 768 for output, 420 for instructions, 508 for tool schemas and 800 for relevant history. Your evidence passages cost 900, 600 and 300 tokens. The first is a rule, the second is an outdated copy and the third is an exception. Choose passages and explain what you would log.
+The context budget is 4,096 [tokens](https://en.wikipedia.org/wiki/Large_language_model#Tokenization). Reserve 768 for output, 420 for instructions, 508 for tool schemas and 800 for relevant history. Your evidence passages cost 900, 600 and 300 tokens. The first is a rule, the second is an outdated copy and the third is an exception. Choose passages and explain what you would log.
 
 <details>
 <summary>Check your reasoning</summary>
@@ -42,7 +42,7 @@ You have 1,600 tokens for evidence. Keep the 900-token rule and 300-token except
 
 ## 4. Implement exact search
 
-Use your preferred language to rank A=[6,8], B=[1,0], C=[-1,0] for q=[1,0] by dot product and cosine. Add D=[0,0]. Decide how to handle D, then write a test that rescales A by a positive constant.
+Use your preferred language to rank A=[6,8], B=[1,0], C=[-1,0] for q=[1,0] by [dot product](https://en.wikipedia.org/wiki/Dot_product) and [cosine](https://en.wikipedia.org/wiki/Cosine_similarity). Add D=[0,0]. Decide how to handle D, then write a test that rescales A by a positive constant.
 
 <details>
 <summary>Check your reasoning</summary>

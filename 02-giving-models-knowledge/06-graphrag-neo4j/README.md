@@ -3,27 +3,27 @@
 **Predict first** — A deployment record contains neither “exam” nor “registration”. What fact would make it the most useful record in the search?
 
 **Need** — Find facts whose relevance depends on how entities are connected.  
-**Why it helps** — A path can join records that share no useful search terms.  
+**Why it helps** — A [path](https://en.wikipedia.org/wiki/Path_(graph_theory)) can join records that share no useful search terms.\
 **How it works** — Resolve the starting entity, follow specific relationships, then give the model the resulting evidence.
 
 ## Why ordinary retrieval can miss the answer
 
-Exam registration starts timing out at 10:00 UTC. You have four records.
+Exam registration starts timing out at 10:00 [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time). You have four records.
 
 | Source | Fact |
 | --- | --- |
 | Service catalog | `registration` calls `identity`. |
-| Request trace | `identity` calls `token-store`. |
+| Request [trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces) | `identity` calls `token-store`. |
 | Deployment log | `token-store` received change `D42` at 09:52. |
 | Ownership registry | `platform` owns `token-store`. |
 
-A search for “exam registration timeout” might rank last semester's registration postmortem first. The crucial deployment record never mentions registration. Even a good embedding model has little reason to rank `D42` highly from that query alone.
+A search for “exam registration timeout” might rank last semester's registration postmortem first. The crucial deployment record never mentions registration. Even a good [embedding model](https://en.wikipedia.org/wiki/Embedding_(machine_learning)) has little reason to rank `D42` highly from that query alone.
 
-In **retrieval-augmented generation (RAG)**, the application looks up evidence and includes it in the model's input before it generates an answer. The retrieval step determines which facts the model gets to see. With a graph, you can select facts by reachability, direction, relationship type and time.
+In **[retrieval-augmented generation (RAG)](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)**, the application looks up evidence and includes it in the model's input before it generates an answer. The retrieval step determines which facts the model gets to see. With a [graph](https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)), you can select facts by [reachability](https://en.wikipedia.org/wiki/Reachability), direction, relationship type and time.
 
 ## How the data becomes an answer
 
-**At ingestion**, map records onto stable IDs. In Neo4j, labels describe node types, relationships carry direction and type, and properties hold values. Preserve source IDs so you can verify each claim. Treat aliases like `auth` and `identity` carefully. Splitting one service into two nodes breaks the path. Merging unrelated services invents a path.
+**At ingestion**, map records onto stable IDs. In [Neo4j](https://en.wikipedia.org/wiki/Neo4j), labels describe node types, relationships carry direction and type, and properties hold values. Preserve source IDs so you can verify each claim. Treat aliases like `auth` and `identity` carefully. Splitting one service into two nodes breaks the path. Merging unrelated services invents a path.
 
 ```mermaid
 flowchart TD
@@ -38,7 +38,7 @@ flowchart TD
 
 ### Cypher lookup
 
-Find deployments on dependencies one or two calls downstream in the 30 minutes preceding the incident. Bind `$service` to `"registration"` and `$at` to an ISO timestamp such as `"2026-10-12T10:00:00Z"`. Store `d.at` as a zoned datetime.
+Find deployments on dependencies one or two calls downstream in the 30 minutes preceding the incident. Bind `$service` to `"registration"` and `$at` to an [ISO timestamp](https://en.wikipedia.org/wiki/ISO_8601) such as `"2026-10-12T10:00:00Z"`. Store `d.at` as a zoned datetime.
 
 ```cypher
 MATCH p = (s:Service {id: $service})-[:CALLS]->{1,2}(dep:Service)
@@ -54,7 +54,7 @@ LIMIT 10
 ```
 
 - `->{1,2}` bounds the number of calls. Reversing the arrow asks which services depend on registration.
-- `dep <> s` excludes a return to the original service through a cycle.
+- `dep <> s` excludes a return to the original service through a [cycle](https://en.wikipedia.org/wiki/Cycle_(graph_theory)).
 - `OPTIONAL MATCH` keeps a deployment visible even if its owner is missing.
 - `LIMIT` bounds returned rows. The database may still explore many paths before sorting.
 
@@ -64,19 +64,19 @@ LIMIT 10
 
 [GraphRAG Explained: Knowledge Graphs & Cypher (IBM Technology)](https://www.youtube.com/watch?v=Za7aG-ooGLQ)
 
-For a guided Neo4j and Cypher walkthrough, see [Knowledge Graphs for RAG on DeepLearning.AI](https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/).
+For a guided Neo4j and [Cypher](https://en.wikipedia.org/wiki/Cypher_(query_language)) walkthrough, see [Knowledge Graphs for RAG on DeepLearning.AI](https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/).
 
 ## When is the graph worth maintaining?
 
 | Typical question | Start with |
 | --- | --- |
-| Who owns this exact service? | Indexed lookup or SQL join |
+| Who owns this exact service? | Indexed lookup or [SQL join](https://en.wikipedia.org/wiki/Join_(SQL)) |
 | Which past reports describe similar symptoms? | Keyword or vector retrieval |
-| Which recently changed dependencies are shared by three failing services? | Bounded traversals and set intersection |
+| Which recently changed dependencies are shared by three failing services? | Bounded [traversals](https://en.wikipedia.org/wiki/Graph_traversal) and [set intersection](https://en.wikipedia.org/wiki/Intersection_(set_theory)) |
 
 **Debugging** — Inspect the rows before reading the generated answer. Missing `D42` suggests a retrieval problem. A row containing `D42` followed by a claim of proven causation points to the generation or verification step. For historical incidents, check that the graph reflects the topology at incident time.
 
-**Terminology** — This note uses GraphRAG in the broad sense of graph-based retrieval for generation. [Microsoft GraphRAG](https://microsoft.github.io/graphrag/) is a specific approach that also builds communities and summaries from text.
+**Terminology** — This note uses [GraphRAG](https://en.wikipedia.org/wiki/GraphRAG) in the broad sense of graph-based retrieval for generation. [Microsoft GraphRAG](https://microsoft.github.io/graphrag/) is a specific approach that also builds communities and summaries from text.
 
 ## Trace one row by hand
 

@@ -4,14 +4,14 @@ Try these without the notes. Give yourself one point for the decision and one fo
 
 1. Why can a new conversation forget a correction from the last conversation?
 2. A provider returns 200 with a truncated tool argument. Should the tool run?
-3. A tool call requests an unknown function. What should the dispatcher do?
-4. A near-identical service ID outranks the requested ID in semantic search. What would you change first?
-5. Why does a lower temperature fail to repair a missing catalog record?
+3. A [tool call](https://en.wikipedia.org/wiki/Large_language_model#Tool_use) requests an unknown function. What should the dispatcher do?
+4. A near-identical service ID outranks the requested ID in [semantic search](https://en.wikipedia.org/wiki/Semantic_search). What would you change first?
+5. Why does a lower [temperature](https://en.wikipedia.org/wiki/Softmax_function#Definition) fail to repair a missing catalog record?
 
 <details>
 <summary>Worked answers · 10 points</summary>
 
-1. Ordinary inference uses the provided context. A new request must include or retrieve the correction.
+1. Ordinary [inference](https://en.wikipedia.org/wiki/Large_language_model#Inference) uses the provided context. A new request must include or retrieve the correction.
 2. No. Transport success cannot establish complete, validated arguments.
 3. Refuse dispatch and surface a structured error. Only registered, permitted operations may execute.
 4. Use an exact lookup or filter for the identifier. Semantic proximity cannot guarantee identity.

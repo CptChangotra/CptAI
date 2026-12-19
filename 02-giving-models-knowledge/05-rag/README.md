@@ -3,8 +3,8 @@
 **Predict first** — A course manual says “Late enrollment is allowed.” The next paragraph says “Only for exchange students.” What happens when search retrieves just the first paragraph?
 
 **Need** — Answer from private, changing or specialized documents and show the evidence.  
-**Why it helps** — Retrieval-augmented generation (RAG) lets an application replace or update the material supplied to a model without retraining it.  
-**How it works** — Prepare an index offline. At query time retrieve candidates, rank them, assemble supporting passages and generate an answer that can be checked against them.
+**Why it helps** — [Retrieval-augmented generation (RAG)](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) lets an application replace or update the material supplied to a model without retraining it.\
+**How it works** — Prepare an [index](https://en.wikipedia.org/wiki/Search_engine_indexing) offline. At query time retrieve candidates, rank them, assemble supporting passages and generate an answer that can be checked against them.
 
 ## Two pipelines, two places to debug
 
@@ -20,7 +20,7 @@ flowchart TD
     Q --> G
 ```
 
-Start by looking at the parsed source. If a PDF table lost its column headings, an embedding cannot restore the relationship between a deadline and its course. Preserve section paths, stable source IDs, effective dates and access scope. Remove superseded chunks when a document changes.
+Start by looking at the parsed source. If a [PDF](https://en.wikipedia.org/wiki/PDF) table lost its column headings, an [embedding](https://en.wikipedia.org/wiki/Embedding_(machine_learning)) cannot restore the relationship between a deadline and its course. Preserve section paths, stable source IDs, effective dates and access scope. Remove superseded chunks when a document changes.
 
 ### Choose a unit of evidence
 
@@ -36,9 +36,9 @@ A one-sentence chunk containing S2 is easy to retrieve and dangerous to quote al
 
 ### Retrieve broadly, read narrowly
 
-For “Can a regular student enroll on Sunday?”, retrieve candidates using keyword and vector search. Apply access scope throughout. Merge duplicate IDs. If the scores use incompatible scales, combine ranks or evaluate a calibrated combination.
+For “Can a regular student enroll on Sunday?”, retrieve candidates using keyword and [vector search](https://en.wikipedia.org/wiki/Nearest_neighbor_search). Apply access scope throughout. Merge duplicate IDs. If the scores use incompatible scales, combine ranks or evaluate a calibrated combination.
 
-A **bi-encoder** embeds the question and each document independently. You can reuse document vectors across queries. A **cross-encoder** reads a query and candidate together and scores that pair. This often makes it useful as a reranker on a short list. It can reorder retrieved material but cannot promote a missing document.
+A **bi-encoder** embeds the question and each document independently. You can reuse document vectors across queries. A **cross-encoder** reads a query and candidate together and scores that pair. This often makes it useful as a [reranker](https://en.wikipedia.org/wiki/Learning_to_rank) on a short list. It can reorder retrieved material but cannot promote a missing document.
 
 | Stage | Example result | Failure to watch |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ flowchart TD
 
 ## Measure the part that failed
 
-- **Retrieval** — For a question requiring S2 and S3, finding just S2 gives evidence recall of one half. A correct answer may require both.
+- **Retrieval** — For a question requiring S2 and S3, finding just S2 gives evidence [recall](https://en.wikipedia.org/wiki/Precision_and_recall) of one half. A correct answer may require both.
 - **Generation** — Hand the model the full correct evidence. A failure here points to interpretation, instructions or answer verification.
 - **Abstention** — Ask for a deadline the sources never specify. Require a clear gap and relevant follow-up rather than an invented date.
 

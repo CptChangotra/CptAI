@@ -19,7 +19,9 @@ for(const [path,source] of Object.entries(course)) {
   let kind=phase?(num?'lesson':sub==='README.md'?'phase':sub.split('.')[0]):path==='index.md'?'reference':path.startsWith('tutor')?'import':'dev';
   const id=kind+(num||phase?'/'+(num||phase):'');
   let title=source.match(/^# (.+)/m)[1].replace('MCP · Model Context Protocol','Model Context Protocol').replace(/^Agents$/,'Agents and the agentic loop');
-  const doc={path,source,phase,num,title,id,kind,minutes:Math.ceil(source.split(/\s+/).length/175)};
+  // Keep the link text in search results without indexing Markdown destinations.
+  const searchText=source.replace(/\[([^\]\n]+)\]\((?:[^()\n]|\([^()\n]*\))*\)/g,'$1');
+  const doc={path,source,searchText,phase,num,title,id,kind,minutes:Math.ceil(source.split(/\s+/).length/175)};
   routes[path]=id;
   pages[id]=doc;
   if(num){lessons[num-1]=doc; phases[phase-1].lessons.push(doc)}
@@ -336,6 +338,7 @@ function quiz(doc){
     <textarea id="response" rows="4" placeholder="Write your answer and explain why…" aria-label="Your answer" ${q.revealed?'readonly':''}>${esc(q.answers[i]||'')}</textarea>
     ${q.revealed?`<div class="predict"><strong>Worked answer</strong><p>${answers[i]}</p></div><p>Score yourself. One point for the decision, one for the explanation.</p>
     <div class="grades">${['0 · Missed','1 · Partial','2 · Correct'].map((l,k)=>`<button class="btn secondary" data-grade="${k}">${l}</button>`).join('')}</div>`:'<button class="btn primary" data-action="reveal">Reveal answer '+icon('arrow-right')+'</button>'}</div></div>${reset}`;
+  convertLinks($('#quiz'),doc);
 }
 function trackSection(){
   const links=$$('.toc a');
@@ -494,14 +497,14 @@ function render(){
 let searchIndex=0;
 function search(query){
   const words=query.trim().toLowerCase().split(/\s+/);
-  const results=Object.values(pages).filter(p=>words.every(w=>(p.title+' '+p.source).toLowerCase().includes(w))).map(p=>{
+  const results=Object.values(pages).filter(p=>words.every(w=>(p.title+' '+p.searchText).toLowerCase().includes(w))).map(p=>{
     const title=p.title.toLowerCase();
     const weight=(p.num?4:0)+words.filter(w=>title.includes(w)).length*5+(title.startsWith(query.toLowerCase())?3:0);
     return {...p,weight};
   }).sort((a,b)=>b.weight-a.weight);
   searchIndex=0;
   $('#results').innerHTML=results.map((p,i)=>{
-    const line=p.source.split('\n').find(l=>l.length>25&&!l.startsWith('#')&&words.every(w=>l.toLowerCase().includes(w)));
+    const line=p.searchText.split('\n').find(l=>l.length>25&&!l.startsWith('#')&&words.every(w=>l.toLowerCase().includes(w)));
     return `<a class="${!i?'selected':''}" href="#${p.id}">${icon(p.num?'book-open':'file-text')}<span>${p.num?pad(p.num)+' · ':''}${p.title}<small>${esc(line?.replace(/[*#|`]/g,'').slice(0,140)||'Course material')}</small></span></a>`;
   }).join('')||'<p>No results. Try a topic or a shorter query.</p>';
   $('#results').scrollTop=0;

@@ -3,12 +3,12 @@
 **Predict first** — Three assistants independently recommend Platform. All three read the same stale catalog. How many independent sources support the answer?
 
 **Need** — Break a task into investigations that require separate decisions, context or capabilities.  
-**Why it helps** — Workers can explore independent branches in parallel and return compact findings.  
+**Why it helps** — Workers can explore independent branches in [parallel](https://en.wikipedia.org/wiki/Parallel_computing) and return compact findings.\
 **How it works** — A coordinator defines scoped tasks, allocates a shared budget, collects evidence and resolves disagreements.
 
 ## When another agent earns its cost
 
-If you already know you need the catalog and deployment log, run two functions concurrently. A separate agent is useful when each branch must decide what to inspect next. For example, a metrics investigator chooses which spans to compare while a deployment investigator follows service aliases through historical records.
+If you already know you need the catalog and deployment log, run two functions [concurrently](https://en.wikipedia.org/wiki/Concurrent_computing). A separate [agent](https://en.wikipedia.org/wiki/AI_agent) is useful when each branch must decide what to inspect next. For example, a metrics investigator chooses which spans to compare while a deployment investigator follows service aliases through historical records.
 
 | Pattern | Where decisions live | Common failure |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Deployment worker  Team A, snapshot C7, effective 09:00 to 10:15
 Coordinator        Team A at onset. Verify current routing separately.
 ```
 
-Preserving effective times resolves the disagreement. If neither source covered 10:00, report that gap. A useful handoff carries the subquestion, scope, source IDs, relevant timestamps, findings and unresolved uncertainty. Leave external side effects with one authorized owner so two workers cannot independently open the same ticket.
+Preserving effective times resolves the disagreement. If neither source covered 10:00, report that gap. A useful handoff carries the subquestion, scope, source IDs, relevant timestamps, findings and unresolved uncertainty. Leave external [side effects](https://en.wikipedia.org/wiki/Side_effect_(computer_science)) with one authorized owner so two workers cannot independently open the same ticket.
 
 ```mermaid
 sequenceDiagram
@@ -61,7 +61,7 @@ Suppose planning takes one second, branches take four and six seconds, and synth
 
 Give the whole task a common deadline and budget. With twelve calls available, reserving two for the coordinator and five per worker accounts for all twelve. Retries consume those same allocations. If a branch fails, the lead should distinguish missing evidence from evidence of absence.
 
-**System test** — Compare a single agent, parallel fixed calls and two investigative agents on the same fixtures, total call limit and scoring rubric. Include conflicting timestamps and an unavailable worker. Inspect duplicate calls, valid citations, end-to-end time and cost. Keep the simplest design that meets the goal.
+**System test** — Compare a single agent, parallel fixed calls and two [investigative agents](https://en.wikipedia.org/wiki/Multi-agent_system) on the same [fixtures](https://en.wikipedia.org/wiki/Test_fixture), total call limit and scoring rubric. Include conflicting timestamps and an unavailable worker. Inspect duplicate calls, valid citations, end-to-end time and cost. Keep the simplest design that meets the goal.
 
 ## Check yourself
 
@@ -74,7 +74,7 @@ Give the whole task a common deadline and budget. With twelve calls available, r
 
 1. No. They provide three readings of one source. Check whether C9 covers the requested time.
 2. The six-second branch determines when synthesis can start. Shortening the four-second branch alone does not help.
-3. When the requirement is mechanically decidable, such as checking timestamps or running an independent regression test.
+3. When the requirement is mechanically decidable, such as checking timestamps or running an independent [regression test](https://en.wikipedia.org/wiki/Regression_testing).
 
 </details>
 

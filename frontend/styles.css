@@ -92,8 +92,6 @@ kbd{font:11px var(--mono);margin-left:auto;border:1px solid var(--line);padding:
 :root:not([data-theme=dark]) .tb .tb-title{color:#8f6504}
 :root:not([data-theme=dark]) .tb .tb-end,:root:not([data-theme=dark]) .tb .yt-ext{color:var(--body)}
 :root:not([data-theme=dark]) .tb button:hover,:root:not([data-theme=dark]) .tb .tb-end:hover,:root:not([data-theme=dark]) .tb .yt-ext:hover{color:#8f6504}
-:root:not([data-theme=dark]) #searchBox .tb{background:#130909;border-bottom-color:#591416;color:#b29a97}
-:root:not([data-theme=dark]) #searchBox .tb .tb-title{color:#d4a937}
 /* Scroll reveal animations */
 .rv{opacity:0;transform:translate3d(0,22px,0);will-change:opacity,transform;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none;will-change:auto}
@@ -276,6 +274,14 @@ dialog input{background:none;border:0;outline:0!important;flex:1;min-width:0;col
 #results a.selected{background:#3d0e11;color:#d4a937}
 #results small{display:block;color:#a69592;font-size:12px;font-weight:400;margin-top:3px;overflow-wrap:anywhere;font-family:DM,system-ui,sans-serif}
 #results p{padding:22px}
+:root:not([data-theme=dark]) dialog{background:var(--paper);border-color:var(--line);box-shadow:10px 10px 0 rgba(200,29,34,.12),0 18px 64px rgba(127,29,31,.18);color:var(--body)}
+:root:not([data-theme=dark]) dialog::backdrop{background:rgba(44,25,26,.28)}
+:root:not([data-theme=dark]) dialog label{border-bottom-color:var(--line);color:var(--muted)}
+:root:not([data-theme=dark]) dialog input{color:var(--ink)}
+:root:not([data-theme=dark]) dialog input::placeholder{color:var(--muted)}
+:root:not([data-theme=dark]) #results a:hover{background:var(--soft)}
+:root:not([data-theme=dark]) #results a.selected{background:var(--lav);color:#8f6504}
+:root:not([data-theme=dark]) #results small{color:var(--muted)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 20px;font-size:14px;box-shadow:var(--shadow);border-radius:12px;transition:opacity .15s,transform .15s;pointer-events:none}
 #toast.visible{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1180px){

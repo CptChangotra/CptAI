@@ -73,7 +73,7 @@ function watchForScroll(){
   const events=['scroll','wheel','touchmove','keydown'];
   const go=e=>{
     if(e.type==='scroll'&&window.scrollY<3)return;
-    if(e.type==='keydown'&&!['ArrowDown','PageDown',' ','End'].includes(e.key))return;
+    if(e.type==='keydown'&&($('#searchBox').open||!['ArrowDown','PageDown',' ','End','j'].includes(e.key)))return;
     skipTyping();
   };
   stopScrollWatch=()=>{events.forEach(n=>window.removeEventListener(n,go));stopScrollWatch=null};
@@ -578,20 +578,92 @@ document.addEventListener('input',e=>{
   }
   if(el.dataset.check){state.checks[el.dataset.check]=el.checked;save()}
 });
+const vimSteps={h:[-80,0],j:[0,160],k:[0,-160],l:[80,0]};
+const scrollBehavior=e=>e.repeat?'auto':'smooth';
+let pendingG=false,pendingGTimer=null;
+function clearPendingG(){pendingG=false;clearTimeout(pendingGTimer);pendingGTimer=null}
+function findScrollTarget(start,dx,dy){
+  let el=start?.nodeType===1?start:start?.parentElement;
+  while(el&&el!==document.body&&el!==document.documentElement){
+    const s=getComputedStyle(el);
+    const canX=dx!==0&&/(auto|scroll)/.test(s.overflowX)&&(dx<0?el.scrollLeft>0:el.scrollLeft+el.clientWidth<el.scrollWidth-1);
+    const canY=dy!==0&&/(auto|scroll)/.test(s.overflowY)&&(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1);
+    if(canX||canY)return el;
+    el=el.parentElement;
+  }
+  return window;
+}
+function navigateLesson(dir){
+  const doc=pages[current()];
+  if(!doc)return false;
+  if(doc.kind==='reference'&&dir===1){location.hash='#lesson/1';return true}
+  if(!doc.num)return false;
+  const target=doc.num+dir;
+  if(dir===-1&&target===0){location.hash='#reference';return true}
+  if(target>=1&&target<=lessons.length){location.hash='#lesson/'+target;return true}
+  return false;
+}
+window.addEventListener('blur',clearPendingG);
 document.addEventListener('keydown',e=>{
-  const input=e.target.matches('input,textarea,select');
-  if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(!input&&e.key==='/')){
+  if(e.isComposing)return;
+  const typing=Boolean(e.target?.isContentEditable||e.target?.closest?.('textarea,select,input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"])'));
+  const mod=e.metaKey||e.ctrlKey||e.altKey;
+  if(((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='k')||(!typing&&!mod&&(e.key==='/'||e.key==='?'))){
+    clearPendingG();
     e.preventDefault();if(!$('#searchBox').open)openSearch();return;
   }
-  if(e.key==='Escape'){$('#nav').classList.remove('open');$('[data-action=menu]').setAttribute('aria-expanded','false')}
-  if(!$('#searchBox').open)return;
+  if(e.key==='Escape'){clearPendingG();$('#nav').classList.remove('open');$('[data-action=menu]').setAttribute('aria-expanded','false')}
+  if(!$('#searchBox').open){
+    if(typing){clearPendingG();return}
+    if(e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey&&(e.key.toLowerCase()==='d'||e.key.toLowerCase()==='u')){
+      clearPendingG();
+      e.preventDefault();
+      const half=Math.round(window.innerHeight/2);
+      if(e.key.toLowerCase()==='d')skipTyping();
+      window.scrollBy({top:e.key.toLowerCase()==='d'?half:-half,behavior:scrollBehavior(e)});
+      return;
+    }
+    if(!mod&&!e.shiftKey&&e.key==='g'){
+      if(pendingG){
+        clearPendingG();
+        e.preventDefault();
+        window.scrollTo({top:0,behavior:scrollBehavior(e)});
+      }else{
+        pendingG=true;
+        clearTimeout(pendingGTimer);
+        pendingGTimer=setTimeout(clearPendingG,600);
+      }
+      return;
+    }
+    clearPendingG();
+    if(!mod&&e.key==='G'){
+      e.preventDefault();
+      skipTyping();
+      window.scrollTo({top:document.documentElement.scrollHeight,behavior:scrollBehavior(e)});
+      return;
+    }
+    if(!mod&&(e.key==='['||e.key===']')){
+      if(navigateLesson(e.key===']'?1:-1))e.preventDefault();
+      return;
+    }
+    const delta=!mod&&!e.shiftKey&&vimSteps[e.key];
+    if(delta){
+      e.preventDefault();
+      const [dx,dy]=delta;
+      findScrollTarget(e.target,dx,dy).scrollBy({left:dx,top:dy,behavior:scrollBehavior(e)});
+    }
+    return;
+  }
+  clearPendingG();
   if(e.key==='Escape'){e.preventDefault();$('#searchBox').close();return}
   const list=$$('#results a');
   if(!list.length)return;
-  if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();list[searchIndex].click()}
-  if(['ArrowDown','ArrowUp'].includes(e.key)){
+  if(e.key==='Enter'&&e.target?.matches?.('input')){e.preventDefault();list[searchIndex].click()}
+  const move=e.key==='ArrowDown'||(!typing&&!mod&&!e.shiftKey&&e.key==='j')?1
+    :e.key==='ArrowUp'||(!typing&&!mod&&!e.shiftKey&&e.key==='k')?-1:0;
+  if(move){
     e.preventDefault();list[searchIndex].classList.remove('selected');
-    searchIndex=(searchIndex+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;
+    searchIndex=(searchIndex+move+list.length)%list.length;
     list[searchIndex].classList.add('selected');list[searchIndex].scrollIntoView({block:'nearest'});
   }
 });

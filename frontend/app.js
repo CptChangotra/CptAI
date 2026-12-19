@@ -477,6 +477,8 @@ function render(){
   if($('.diagram-graph'))renderDiagrams();
   if(!$('.home')||$('.home.intro-done'))initReveals();
   $$('.hero-char').forEach(char=>char.addEventListener('animationend',()=>char.classList.add('is-typed'),{once:true}));
+  const lastTitleChar=$$('.hero h1 .hero-char').at(-1);
+  if(lastTitleChar)lastTitleChar.addEventListener('animationend',()=>$('.hero h1 .cur')?.classList.add('is-typed'),{once:true});
   if($('.home.is-typing'))watchForScroll();
   const finalChar=$('.hero-char-last');
   if(finalChar)finalChar.addEventListener('animationend',()=>{

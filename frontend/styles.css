@@ -87,6 +87,13 @@ kbd{font:11px var(--mono);margin-left:auto;border:1px solid var(--line);padding:
 .tb .tb-end{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#c9b5b2;font:12px var(--mono);flex-shrink:0}
 .tb button:hover,.tb .tb-end:hover,.tb .yt-ext:hover{color:#d4a937}
 .tb .yt-ext{color:#d9c8c5;text-decoration:none!important}
+:root:not([data-theme=dark]) .tb{background:var(--soft);border-bottom-color:var(--line);color:var(--muted)}
+:root:not([data-theme=dark]) .tb i:nth-child(3){background:var(--red-d)}
+:root:not([data-theme=dark]) .tb .tb-title{color:#8f6504}
+:root:not([data-theme=dark]) .tb .tb-end,:root:not([data-theme=dark]) .tb .yt-ext{color:var(--body)}
+:root:not([data-theme=dark]) .tb button:hover,:root:not([data-theme=dark]) .tb .tb-end:hover,:root:not([data-theme=dark]) .tb .yt-ext:hover{color:#8f6504}
+:root:not([data-theme=dark]) #searchBox .tb{background:#130909;border-bottom-color:#591416;color:#b29a97}
+:root:not([data-theme=dark]) #searchBox .tb .tb-title{color:#d4a937}
 /* Scroll reveal animations */
 .rv{opacity:0;transform:translate3d(0,22px,0);will-change:opacity,transform;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none;will-change:auto}
@@ -206,6 +213,10 @@ article code{font: .85em/1.65 var(--mono);border-radius:4px;padding:.13em .3em;b
 .codehead button,.quiet{gap:6px}
 article pre{margin:0 0 26px;overflow:auto;background:#0a0a0a;border:1px solid #7f1d1f;border-top:0;padding:18px 21px;border-radius:0 0 6px 6px;line-height:1.45}
 article pre code{font-size:13px;padding:0;color:#e2dcd8;background:none}
+:root:not([data-theme=dark]) .codehead{background:var(--soft);border-color:var(--line);color:#8f6504}
+:root:not([data-theme=dark]) .codehead .dots i:nth-child(3){background:var(--red-d)}
+:root:not([data-theme=dark]) article pre{background:var(--paper);border-color:var(--line)}
+:root:not([data-theme=dark]) article pre code{color:var(--body)}
 .table-wrap{overflow:auto;margin:22px 0;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
 table{border-collapse:collapse;font-size:15px;text-align:left;width:100%;line-height:1.55}
 th,td{padding:12px 14px;min-width:124px;vertical-align:top}

@@ -2,6 +2,8 @@
 
 A hands-on AI engineering course for programmers who want to build AI systems and explain why they work. Start with a single model call, build a command-line assistant, then give it access to evidence and tools. By the end, you’ll have tests for what happens when the evidence is missing, a tool fails, or the model makes a convincing mistake.
 
+![CptAI](frontend/assets/cptaib.png)
+
 **[Course index](index.md) · [First lesson](01-understanding-llms/01-llm-fundamentals/README.md) · [Runnable starters](starters/README.md) · [Tutor setup](tutor/README.md) · [Project challenges](01-understanding-llms/challenges.md)**
 
 ## Study with a live AI tutor

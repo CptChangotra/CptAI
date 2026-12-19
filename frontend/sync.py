@@ -15,3 +15,6 @@ if len(docs) != 43:
 (site / "course.js").write_text("const course = " + json.dumps(docs, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 for name in ["AI-Engineering-Tutor.md", "ai-engineering-tutor.zip", "phase-uploads.zip", "instructions.md"]:
     shutil.copyfile(root / "tutor" / name, site / "downloads" / name)
+for name in ["AI-Engineering-Tutor.md", "instructions.md"]:
+    if (root / "tutor" / name).read_bytes() != (site / "downloads" / name).read_bytes():
+        raise ValueError(f"{name} drifted between tutor/ and frontend/downloads/")

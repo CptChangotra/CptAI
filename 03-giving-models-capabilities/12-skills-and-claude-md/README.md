@@ -1,5 +1,7 @@
 # SKILL.md and CLAUDE.md
 
+*Last reviewed December 2026. This area changes quickly, so check current vendor docs for version-specific details.*
+
 **Predict first** — A skill works perfectly when invoked by name but never activates for natural-language requests. Which lines would you inspect first?
 
 **Need** — New sessions forget project conventions, and recurring tasks need the same detailed instructions.  

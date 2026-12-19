@@ -1,5 +1,7 @@
 # Harnesses
 
+*Last reviewed December 2026. This area changes quickly, so check current vendor docs for version-specific details.*
+
 **Predict first** — A model proposes call four after being told it has a budget of three. Has the system actually exceeded its tool budget yet?
 
 **Need** — A model can propose a plausible action, repeat it indefinitely, or report success after it failed.  

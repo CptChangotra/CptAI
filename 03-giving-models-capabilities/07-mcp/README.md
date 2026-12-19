@@ -1,5 +1,7 @@
 # MCP · Model Context Protocol
 
+*Last reviewed December 2026. This area changes quickly, so check current vendor docs for version-specific details.*
+
 **Predict first** — You can see a tool in the server’s catalog, yet the assistant never calls it. Which components could explain that?
 
 **Need** — Several AI applications need access to the same tools and data.  

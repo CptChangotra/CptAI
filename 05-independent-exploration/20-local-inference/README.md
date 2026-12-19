@@ -1,5 +1,7 @@
 # Local inference and deployment
 
+*Last reviewed December 2026. This area changes quickly, so check current vendor docs for version-specific details.*
+
 **Predict first** — A four-billion-parameter model uses four-bit weights. Does a machine with two gigabytes of free memory necessarily have enough room to serve it?
 
 **Need** — Decide whether running a model on your hardware meets your latency, privacy, cost and availability goals.  

@@ -1,5 +1,7 @@
 # Fine-tuning, LoRA and distillation
 
+*Last reviewed December 2026. This area changes quickly, so check current vendor docs for version-specific details.*
+
 **Predict first** — The assistant keeps naming yesterday's on-call engineer. Should you train it on every new roster?
 
 **Need** — Change a repeated behavior that good instructions and examples still fail to produce reliably.  

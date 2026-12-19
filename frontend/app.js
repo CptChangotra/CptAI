@@ -57,47 +57,90 @@ function header(id){
   $('footer').innerHTML=`<div class="wrap foot"><span><i class="prompt-glyph">❯</i> exit · © 2026 <a href="https://cptchangotra.github.io" target="_blank" rel="noopener noreferrer">Vaasu Changotra</a></span><a href="#reference">Course index</a><a href="#tutor">Tutor kit</a><button data-action="top">Back to top ↑</button></div>`;
 }
 const termBar=(title,end='')=>`<div class="tb"><i></i><i></i><i></i><span class="tb-title">${title}</span>${end?`<span class="tb-end">${end}</span>`:''}</div>`;
-let rvObserver;
+let rvObserver,animSpeed=1,rvPending=[];
+function applySpeed(){if(animSpeed>1)document.getAnimations().forEach(a=>a.updatePlaybackRate(a.animationName==='blink-cur'?1:animSpeed))}
+function boostAnimations(){
+  if(animSpeed>1)return;
+  animSpeed=8;applySpeed();
+  const now=performance.now();
+  rvPending.splice(0).forEach(r=>{clearTimeout(r.id);r.id=setTimeout(r.fire,Math.max(0,r.due-now)/animSpeed);rvPending.push(r)});
+}
+function watchForScroll(){
+  const events=['scroll','wheel','touchmove','keydown'];
+  const go=e=>{if(e.type==='scroll'&&window.scrollY<3)return;if(e.type==='keydown'&&!['ArrowDown','PageDown',' ','End'].includes(e.key))return;events.forEach(n=>window.removeEventListener(n,go));boostAnimations()};
+  events.forEach(n=>window.addEventListener(n,go,{passive:true}));
+}
+function revealAt(target,delay){
+  const r={due:performance.now()+delay/animSpeed};
+  r.fire=()=>{target.classList.add('in');rvPending=rvPending.filter(x=>x!==r);requestAnimationFrame(applySpeed)};
+  r.id=setTimeout(r.fire,delay/animSpeed);rvPending.push(r);
+}
 function initReveals(){
   rvObserver?.disconnect();
-  const items=$$('.rv');
+  const late=$$('.rv.late');
+  const items=$$('.rv:not(.late)');
+  if(late.length&&items[0]){
+    const first=items[0],open=()=>late.forEach(el=>el.classList.add('in'));
+    let done=false;const once=()=>{if(!done){done=true;requestAnimationFrame(()=>{open();applySpeed()})}};
+    first.addEventListener('transitionend',once,{once:true});
+  }
   if(!items.length)return;
-  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if(['lessons','practice','projects'].includes(current())){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>items.forEach(el=>el.classList.add('in'))));
+    return;
+  }
   const vh=window.innerHeight||800;
-  if(reduced||!('IntersectionObserver' in window)){
+  if(!('IntersectionObserver' in window)){
     items.forEach(el=>el.classList.add('in'));return;
   }
+  const home=Boolean($('.home')||$('#startTopic'));
+  const step=$('.home')?150:130;
+  let nextAt=0;
   rvObserver=new IntersectionObserver(entries=>{
+    if(home){
+      entries.filter(e=>e.isIntersecting).sort((a,b)=>a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1).forEach(({target})=>{
+        rvObserver.unobserve(target);
+        const now=performance.now(),at=Math.max(now,nextAt);nextAt=at+step/animSpeed;
+        revealAt(target,(at-now)*animSpeed);
+      });
+      return;
+    }
     let batch=0;
     for(const entry of entries){
       if(entry.isIntersecting){
         const el=entry.target;
-        el.style.transitionDelay=Math.min(batch*65,455)+'ms';
+        el.style.transitionDelay=Math.min(batch*65,1200)+'ms';el.addEventListener('transitionend',()=>{el.style.transitionDelay=''},{once:true});
         el.classList.add('in');
         rvObserver.unobserve(el);
         batch++;
       }
     }
-  },{threshold:0.01,rootMargin:'0px 0px 120px 0px'});
+  },{threshold:0.2,rootMargin:'0px 0px -80px 0px'});
   items.forEach(el=>{
     const top=el.getBoundingClientRect().top;
-    if(top<vh*0.98){
+    if(top<vh*0.98&&!home){
       el.style.transitionDelay='0ms';
       el.classList.add('in');
     }else rvObserver.observe(el);
   });
 }
 const progress=()=>`<div class="progress"><span>${state.done.length} of 20 lessons complete</span><progress max="20" value="${state.done.length}" aria-label="Lessons completed"></progress></div>`;
+let introPlayed=false;
 function overview(){
   const fresh=!state.last&&!state.done.length&&!state.seenIntro;
   let next=state.last&&!state.done.includes(state.last)?state.last:lessons.find(d=>!state.done.includes(d.num))?.num;
   const heroTarget=fresh?'reference':(next?'lesson/'+next:'lessons');
-  return `<div class="wrap home">
+  const letters=(text,start=0)=>Array.from(text,(char,index)=>`<span class="hero-char" style="--char-delay:${((start+index)*.07).toFixed(2)}s">${char}</span>`).join('');
+  const subText='Learn how language models work, build your own agents, and test them against real engineering problems.';
+  const subChars=Array.from(subText,(char,index)=>`<span class="hero-char${index===subText.length-1?' hero-char-last':''}" style="--char-delay:${(.7+index*.012).toFixed(3)}s">${char}</span>`).join('');
+  const replay=introPlayed;introPlayed=true;
+  const rvc=replay?'':' rv';
+  return `<div class="wrap home ${replay?'is-ready intro-done':'is-typing'}">
     <section class="hero"><div class="hero-copy">
       <div class="pr"><i>❯</i> whoami</div>
-      <h1>Captain<em>AI</em><span class="cur" aria-hidden="true"></span></h1>
-      <p class="hero-sub">Learn how language models work, build your own agents, and test them against real engineering problems.</p>
-      <div class="hero-controls">${btn(!next?'Review lessons':state.last||state.done.length||state.seenIntro?'Continue learning':'Start learning',heroTarget)}${btn('Browse lessons','lessons','secondary','book-open')}</div>
+      <h1 aria-label="CaptainAI"><span class="hero-word hero-word-first" aria-hidden="true">${letters('Captain')}</span><em class="hero-word hero-word-last" aria-hidden="true">${letters('AI',7)}</em><span class="cur" aria-hidden="true"></span></h1>
+      <p class="hero-sub" aria-label="${subText}"><span aria-hidden="true">${subChars}</span></p>
+      <div class="hero-controls">${btn(!next?'Review lessons':state.last||state.done.length||state.seenIntro?'Continue learning':'Start learning',heroTarget,'primary'+rvc)}${btn('Browse lessons','lessons','secondary'+rvc,'book-open')}</div>
     </div>${heroArt()}</section>
     <section class="roadmap"><div class="roadmap-head pr rv"><i>❯</i> cat roadmap.md</div><div class="section-title rv"><h2><b>01</b>course_roadmap</h2>${progress()}</div>
     <div class="cards">${phases.map(p=>`<a class="phase-card rv tone-${p.n}" href="#phase/${p.n}">
@@ -145,7 +188,7 @@ function catalog(view){
     ${phases.map(p=>groups(view,p)).join('')}</div>`;
 }
 function tutor(){
-  return `<div class="wrap compact">${intro('cat tutor_kit.md','Your AI tutor','Use the entire course in a chatbot you choose. The tutor asks one question at a time, challenges your reasoning and adapts to your answers.')}
+  const html=`<div class="wrap compact">${intro('cat tutor_kit.md','Your AI tutor','Use the entire course in a chatbot you choose. The tutor asks one question at a time, challenges your reasoning and adapts to your answers.')}
     <section class="kit tone-1"><div class="kit-top">${phaseArt(6)}<h2>1. Download the course</h2>
     <p>Attach this file to a new chat. It includes all 20 lessons, quizzes, projects and tutoring instructions.</p>
     <a class="btn primary" download href="downloads/AI-Engineering-Tutor.md">${icon('download')} Download Markdown</a></div>
@@ -157,6 +200,7 @@ function tutor(){
     <h2>Other ways to import</h2>
     ${[['ai-engineering-tutor.zip','Installable Agent Skill'],['phase-uploads.zip','Five smaller phase uploads'],['instructions.md','Custom instructions']].map(([f,t])=>`<a class="lesson-row" download href="downloads/${f}">${icon('file-text')}<strong>${t}</strong>${icon('download')}</a>`).join('')}
     <a class="lesson-row" href="#import">Read the import guide ${icon('arrow-right')}</a></div>`;
+  return html.replace('<div class="intro">','<div class="intro rv">').replace('<section class="kit tone-1">','<section class="kit tone-1 rv late">').replace(/<h2>(2\.|Other)/g,'<h2 class="rv late">$1').replace('<select ','<select class="rv late" ').replace('<div class="prompt">','<div class="prompt rv late">').replace(/<a class="lesson-row"/g,'<a class="lesson-row rv late"').replace(/<p>(Pick a starting|Ask for a checkpoint)/g,'<p class="rv late">$1');
 }
 function updatePrompt(){
   const n=Number($('#startTopic').value);
@@ -197,7 +241,7 @@ function displayMarkdown(doc,body) {
     const title=parts?parts[1].trim():raw;
     const channel=parts?parts[2].trim():'YouTube';
     const fig=document.createElement('figure');
-    fig.className='yt-card rv';
+    fig.className='yt-card';
     fig.innerHTML=`${termBar('video · '+esc(channel),`<a class="yt-ext" href="${esc(href)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`)}<a class="yt-stage" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: ${esc(title)}"><img class="yt-thumb" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="yt-scrim" aria-hidden="true"></span><span class="yt-play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="yt-meta"><strong>${esc(title)}</strong><small>${esc(channel)} · opens on YouTube ↗</small></span></a>`;
     p.replaceWith(fig);
   });
@@ -223,7 +267,7 @@ function displayMarkdown(doc,body) {
       const kind=raw.split(/\s+/)[0]||'diagram';
       const title=raw.match(/^\s*accTitle:\s*(.+)$/m)?.[1]?.trim();
       const fig=document.createElement('figure');
-      fig.className='diagram rv';
+      fig.className='diagram';
       fig.innerHTML=`${termBar('diagram · '+esc(kind))}<div class="diagram-graph" data-source="${esc(raw)}" aria-label="${esc(title||'Architecture diagram')}"></div>${title?`<figcaption>${esc(title)}</figcaption>`:''}`;
       pre.replaceWith(fig);
       return;
@@ -268,7 +312,7 @@ function reader(doc){
   const endBar=n
     ? `<div class="end"><button class="btn secondary" data-action="complete">${icon(state.done.includes(n)?'circle-check':'circle',17)} ${state.done.includes(n)?'Completed':'Mark complete'}</button>${btn(next.startsWith('lesson')?'Next lesson':'Try exercises',next)}</div>`
     : isRef ? `<div class="end"><span></span>${btn('Start Lesson 01','lesson/1')}</div>` : '';
-  return `<div class="reading wrap ${p?'tone-'+p.n:isRef?'tone-0':''}">${sidebar(doc)}
+  return `<div class="reading wrap ${p?'tone-'+p.n:isRef?'tone-0':''} ${doc.kind==='phase'?'phase-opening':''}">${sidebar(doc)}
     <div class="chapter"><div class="meta">${p?`<a href="#phase/${p.n}">${tag(p.n)}</a>`:isRef?`<span class="phase-label">Phase 00</span><span>Section 0 · ${doc.minutes} min read</span>`:'<span class="pr"><i>❯</i> cat notes.md</span>'}${n?`<span>Lesson ${pad(n)} · ${doc.minutes} min read</span><button class="tool save ${saved?'active':''}" data-action="bookmark" aria-label="${saved?'Remove bookmark':'Bookmark lesson'}" aria-pressed="${saved}">${icon(saved?'bookmark-check':'bookmark',21)}</button>`:''}</div>
     <h1>${n?`<span class="chapter-num">${pad(n)}</span>`:isRef?`<span class="chapter-num">00</span>`:''}${title}</h1><article>${body}</article>${endBar}</div>
     <aside class="toc"></aside></div>`;
@@ -412,15 +456,24 @@ async function renderDiagrams(){
 }
 function render(){
   const id=current(), doc=pages[id];
+  animSpeed=1;rvPending.forEach(r=>clearTimeout(r.id));rvPending=[];
   header(id); document.title=(doc?.title||navItems[id]||'CaptainAI')+' · CptAI';
   $('#content').innerHTML=doc?reader(doc):id==='tutor'?tutor():['lessons','projects','practice'].includes(id)?catalog(id):overview();
+
   if($('#quiz'))quiz(doc);
   if($('#startTopic'))updatePrompt();
   if(doc?.num){state.last=doc.num;save()}
   else if(doc?.kind==='reference'&&!state.seenIntro){state.seenIntro=true;save()}
   if($('.lab'))attachLab(doc.num);
   if($('.diagram-graph'))renderDiagrams();
-  initReveals();
+  if(!$('.home')||$('.home.intro-done'))initReveals();
+  $$('.hero-char').forEach(char=>char.addEventListener('animationend',()=>char.classList.add('is-typed'),{once:true}));
+  if($('.home.is-typing'))watchForScroll();
+  const finalChar=$('.hero-char-last');
+  if(finalChar)finalChar.addEventListener('animationend',()=>{
+    $('.home.is-typing')?.classList.replace('is-typing','is-ready');
+    $('#header').classList.remove('home-typing');initReveals();
+  },{once:true});
   if($('.toc')){
     const sections=$$('article>h2[id]');
     if(sections.length)$('.toc').innerHTML='<div class="eyebrow">On this page</div>'+sections.map(h=>`<a href="#${doc.id}~${h.id}">${h.textContent}</a>`).join('');
@@ -520,6 +573,7 @@ document.addEventListener('keydown',e=>{
   }
   if(e.key==='Escape'){$('#nav').classList.remove('open');$('[data-action=menu]').setAttribute('aria-expanded','false')}
   if(!$('#searchBox').open)return;
+  if(e.key==='Escape'){e.preventDefault();$('#searchBox').close();return}
   const list=$$('#results a');
   if(!list.length)return;
   if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();list[searchIndex].click()}

@@ -57,23 +57,29 @@ function header(id){
   $('footer').innerHTML=`<div class="wrap foot"><span><i class="prompt-glyph">❯</i> exit · © 2026 <a href="https://cptchangotra.github.io" target="_blank" rel="noopener noreferrer">Vaasu Changotra</a></span><a href="#reference">Course index</a><a href="#tutor">Tutor kit</a><button data-action="top">Back to top ↑</button></div>`;
 }
 const termBar=(title,end='')=>`<div class="tb"><i></i><i></i><i></i><span class="tb-title">${title}</span>${end?`<span class="tb-end">${end}</span>`:''}</div>`;
-let rvObserver,animSpeed=1,rvPending=[];
-function applySpeed(){if(animSpeed>1)document.getAnimations().forEach(a=>a.updatePlaybackRate(a.animationName==='blink-cur'?1:animSpeed))}
-function boostAnimations(){
-  if(animSpeed>1)return;
-  animSpeed=8;applySpeed();
-  const now=performance.now();
-  rvPending.splice(0).forEach(r=>{clearTimeout(r.id);r.id=setTimeout(r.fire,Math.max(0,r.due-now)/animSpeed);rvPending.push(r)});
+let rvObserver,rvPending=[],stopScrollWatch;
+function skipTyping(){
+  stopScrollWatch?.();
+  const home=$('.home.is-typing');
+  if(!home)return;
+  home.classList.remove('is-typing');
+  home.classList.add('is-ready','intro-done');
+  $('#header').classList.remove('home-typing');
+  initReveals();
 }
 function watchForScroll(){
   const events=['scroll','wheel','touchmove','keydown'];
-  const go=e=>{if(e.type==='scroll'&&window.scrollY<3)return;if(e.type==='keydown'&&!['ArrowDown','PageDown',' ','End'].includes(e.key))return;events.forEach(n=>window.removeEventListener(n,go));boostAnimations()};
+  const go=e=>{
+    if(e.type==='scroll'&&window.scrollY<3)return;
+    if(e.type==='keydown'&&!['ArrowDown','PageDown',' ','End'].includes(e.key))return;
+    skipTyping();
+  };
+  stopScrollWatch=()=>{events.forEach(n=>window.removeEventListener(n,go));stopScrollWatch=null};
   events.forEach(n=>window.addEventListener(n,go,{passive:true}));
 }
 function revealAt(target,delay){
-  const r={due:performance.now()+delay/animSpeed};
-  r.fire=()=>{target.classList.add('in');rvPending=rvPending.filter(x=>x!==r);requestAnimationFrame(applySpeed)};
-  r.id=setTimeout(r.fire,delay/animSpeed);rvPending.push(r);
+  const id=setTimeout(()=>{target.classList.add('in');rvPending=rvPending.filter(x=>x!==id)},delay);
+  rvPending.push(id);
 }
 function initReveals(){
   rvObserver?.disconnect();
@@ -81,7 +87,7 @@ function initReveals(){
   const items=$$('.rv:not(.late)');
   if(late.length&&items[0]){
     const first=items[0],open=()=>late.forEach(el=>el.classList.add('in'));
-    let done=false;const once=()=>{if(!done){done=true;requestAnimationFrame(()=>{open();applySpeed()})}};
+    let done=false;const once=()=>{if(!done){done=true;requestAnimationFrame(open)}};
     first.addEventListener('transitionend',once,{once:true});
   }
   if(!items.length)return;
@@ -100,8 +106,8 @@ function initReveals(){
     if(home){
       entries.filter(e=>e.isIntersecting).sort((a,b)=>a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1).forEach(({target})=>{
         rvObserver.unobserve(target);
-        const now=performance.now(),at=Math.max(now,nextAt);nextAt=at+step/animSpeed;
-        revealAt(target,(at-now)*animSpeed);
+        const now=performance.now(),at=Math.max(now,nextAt);nextAt=at+step;
+        revealAt(target,at-now);
       });
       return;
     }
@@ -456,7 +462,7 @@ async function renderDiagrams(){
 }
 function render(){
   const id=current(), doc=pages[id];
-  animSpeed=1;rvPending.forEach(r=>clearTimeout(r.id));rvPending=[];
+  stopScrollWatch?.();rvPending.forEach(clearTimeout);rvPending=[];
   header(id); document.title=(doc?.title||navItems[id]||'CaptainAI')+' · CptAI';
   $('#content').innerHTML=doc?reader(doc):id==='tutor'?tutor():['lessons','projects','practice'].includes(id)?catalog(id):overview();
 
@@ -471,6 +477,7 @@ function render(){
   if($('.home.is-typing'))watchForScroll();
   const finalChar=$('.hero-char-last');
   if(finalChar)finalChar.addEventListener('animationend',()=>{
+    stopScrollWatch?.();
     $('.home.is-typing')?.classList.replace('is-typing','is-ready');
     $('#header').classList.remove('home-typing');initReveals();
   },{once:true});

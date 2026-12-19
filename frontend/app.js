@@ -140,7 +140,7 @@ function overview(){
       <div class="pr"><i>❯</i> whoami</div>
       <h1 aria-label="CaptainAI"><span class="hero-word hero-word-first" aria-hidden="true">${letters('Captain')}</span><em class="hero-word hero-word-last" aria-hidden="true">${letters('AI',7)}</em><span class="cur" aria-hidden="true"></span></h1>
       <p class="hero-sub" aria-label="${subText}"><span aria-hidden="true">${subChars}</span></p>
-      <div class="hero-controls">${btn(!next?'Review lessons':state.last||state.done.length||state.seenIntro?'Continue learning':'Start learning',heroTarget,'primary'+rvc)}${btn('Browse lessons','lessons','secondary'+rvc,'book-open')}</div>
+      <div class="hero-controls">${btn(!next?'Review lessons':state.last||state.done.length||state.seenIntro?'Continue learning':'Start learning',heroTarget,'primary'+rvc)}${btn('Setup your tutor','tutor','gold'+rvc,'sparkles')}</div>
     </div>${heroArt()}</section>
     <section class="roadmap"><div class="roadmap-head pr rv"><i>❯</i> cat roadmap.md</div><div class="section-title rv"><h2><b>01</b>course_roadmap</h2>${progress()}</div>
     <div class="cards">${phases.map(p=>`<a class="phase-card rv tone-${p.n}" href="#phase/${p.n}">

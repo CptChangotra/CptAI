@@ -395,3 +395,11 @@ article .flow button:focus-visible{outline-offset:1px}
 .group.rv{transition:opacity .5s ease-out,transform .6s cubic-bezier(.34,1.45,.64,1)}
 .group.rv.in{transform:none}
 .phase-opening .sidebar,.phase-opening .chapter{animation:none!important}
+
+.hero-controls-2{margin-top:13px}
+.gold{color:#d4a937;background:transparent;border-color:#d4a937}
+.gold:hover{background:#d4a937;border-color:#d4a937;color:#0a0a0a;transform:translateY(-1px)}
+:root:not([data-theme=dark]) .gold{color:var(--gold);border-color:var(--gold)}
+:root:not([data-theme=dark]) .gold:hover{color:#fff}
+@media(max-width:560px){.hero-controls .btn{flex:1 1 100%}}
+.hero-controls-2 .btn.rv{transition-delay:0s}

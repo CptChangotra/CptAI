@@ -1,15 +1,15 @@
 // Each diagram models a decision from the lesson. Values are illustrative.
 const labs={
-  1:{title:'Explore temperature',kind:'temperature'},
-  2:{title:'Inspect a model response',cases:[
+  1:{title:'Explore temperature',after:'why-plausible-answers-vary',kind:'temperature'},
+  2:{title:'Inspect a model response',after:'get-data-instead-of-prose',cases:[
     ['Valid owner','{"owner":"Platform"}','Parsing and schema checks pass. Confirm the value against the service record before accepting it.'],
     ['Unknown','{"owner":null}','The key exists and null is allowed. Report an unknown owner without creating a team name.'],
     ['Missing key','{}','Parsing succeeds, but validation rejects the missing required owner key.'],
     ['Interrupted','{"owner":','Parsing fails before the schema check. Do not treat this as an unknown owner.']
   ]},
-  3:{title:'Fit the evidence to the context',kind:'budget'},
-  4:{title:'Change the query direction',kind:'vectors'},
-  5:{title:'Trace a retrieval request',steps:[
+  3:{title:'Fit the evidence to the context',after:'what-should-survive-into-the-next-call',kind:'budget'},
+  4:{title:'Change the query direction',after:'do-one-search-by-hand',kind:'vectors'},
+  5:{title:'Trace a retrieval request',after:'two-pipelines-two-places-to-debug',steps:[
     ['Question','Can a regular student enroll on Sunday? The index contains both current rules and an old policy.'],
     ['Retrieve','Text search finds the Monday exception and the old policy. The exception alone could lead to the wrong answer.'],
     ['Expand','Fetch the surrounding section. It limits the Monday extension to exchange students.'],
@@ -24,7 +24,7 @@ const labs={
     ['Server','The server checks permissions and queries the catalog. It finds D42 on token-store.'],
     ['Result','The result goes back to the host. It includes the source ID so the model can support its recommendation.']
   ]},
-  8:{title:'Step through the agentic loop',steps:[
+  8:{title:'Step through the agentic loop',after:'the-agentic-loop',steps:[
     ['Observe','The task is to identify who owns token-store. Two tool calls remain.'],
     ['Decide','The model selects lookup_owner. It has proposed a request. No tool has run yet.'],
     ['Check','The harness verifies that ownership queries are permitted and reserves one call.'],
@@ -32,7 +32,7 @@ const labs={
     ['Update','The next decision sees an unknown owner and a failed lookup. It can try the directory fallback.'],
     ['Finish','The directory confirms Platform. Report the owner with its source. Stop after the second call.']
   ]},
-  9:{title:'Follow a checkpoint through a crash',steps:[
+  9:{title:'Follow a checkpoint through a crash',after:'follow-a-crash',steps:[
     ['Save','Save the authorized ticket request and operation ID op-17 as pending.'],
     ['Send','The ticket service creates T91 and records the idempotency key op-17.'],
     ['Crash','The worker stops before saving the returned ticket ID. Local state still reads pending.'],
@@ -56,10 +56,10 @@ const labs={
     ['Fresh fact','Who owns token-store right now?','Query the catalog using a tool. An instruction file can go stale.'],
     ['Permission','Never restart a production service.','Enforce this in the tool permissions and deployment service. Written guidance alone cannot block a restart.']
   ]},
-  13:{title:'At least one versus every attempt',kind:'evals'},
+  13:{title:'At least one versus every attempt',after:'why-the-same-average-can-hide-a-regression',kind:'evals'},
   14:{title:'Find the critical path',kind:'latency'},
   15:{title:'Compare cost per successful task',kind:'cost'},
-  16:{title:'Replay a 10:00 incident',kind:'clock'},
+  16:{title:'Replay a 10:00 incident',after:'worked-example--the-clock-moved',kind:'clock'},
   17:{title:'Review a proposed fix',cases:[
     ['The change','Search the past 60 minutes from now.','At 10:45 this finds the 09:52 deployment. The example passes by accident. Try a boundary case.'],
     ['Earlier record','09:31 deployment · 10:45 investigation','A rolling 60-minute window starts at 09:45, dropping an eligible record. The patch fails.'],
@@ -71,7 +71,7 @@ const labs={
     ['History','A historical snapshot places Team A on call from 09:00 to 10:15.'],
     ['Resolve','The historical snapshot covers the incident. Return Team A at onset, then verify current routing separately.']
   ]},
-  19:{title:'Compare trainable parameters',kind:'rank'},
+  19:{title:'Compare trainable parameters',after:'lora-by-counting-parameters',kind:'rank'},
   20:{title:'Estimate raw weight storage',kind:'memory'}
 };
 function labMarkup(n){

@@ -1,0 +1,55 @@
+% Exercise Sheet 05. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{05}{RAG, chunking and reranking}
+
+\problem{1}{Find the stage}{4}
+A RAG system has these stages: parsing, indexing, retrieval, generation. Name the first stage that failed, and say how you know.
+\begin{enumerate}[label=(\alph*)]
+\item The stored text of a table has no column names.
+\item The right passage is at position 40. The system uses the first 10.
+\item The right passage was in the prompt, but the answer says the opposite.
+\item The answer quotes a policy that was replaced last month.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Score and merge}{6}
+A question needs the passages P1 and P4. The system returns P3, P1, P7, P4, P9 in this order.
+\begin{enumerate}[label=(\alph*)]
+\item Compute recall@3, recall@5, precision@5 and the reciprocal rank. \pts{4}
+\item In word search, P1 is at position 2 and P4 at position 4. In vector search, P1 is at position 3 and P4 at position 1. Merge with RRF and the constant 60. Which one comes first? \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Split a document}{5}
+A policy says:
+\begin{Verbatim}
+Refunds are possible within 14 days.
+This does not apply to digital goods.
+Digital goods can be returned if the file was never opened.
+\end{Verbatim}
+\begin{enumerate}[label=(\alph*)]
+\item Every sentence is its own chunk. Write a question that gets a wrong answer if only one chunk is found, and say what the wrong answer would be. \pts{2}
+\item Suggest a better way to split or fetch this text. \pts{2}
+\item What does your solution cost? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: measure retrieval}{5}
+Extend \texttt{starters/rag/mini\_rag.py}. Write \texttt{recall\_at\_k} and three questions, each with the chunk IDs it needs. Print a table with the recall before and after the section is expanded. Explain one row in a sentence.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

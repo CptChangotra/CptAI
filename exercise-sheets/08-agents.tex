@@ -1,0 +1,51 @@
+% Exercise Sheet 08. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{08}{Agents and the agentic loop}
+
+\problem{1}{Workflow or agent?}{4}
+Decide and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item A program always translates a text and then summarizes it.
+\item One model call sorts a request into three groups. Each group has its own fixed prompt.
+\item A model chooses between searching, reading and finishing until it has an answer.
+\item Code repeats a failed call up to three times.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Trace the loop}{6}
+Use the loop from the lesson with 4 turns and 2 tool calls allowed. On turn 1 the model asks for one tool, which times out. On turn 2 it asks for two tools in the same reply. On turn 3 it answers.
+\begin{enumerate}[label=(\alph*)]
+\item For each requested tool, say whether it is executed or rejected, and give \texttt{calls\_used} afterwards. \pts{3}
+\item How many messages are in the list at the end? The list starts with one system and one user message. \pts{2}
+\item Why does the loop also add the rejected result to the messages? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Improve a tool}{5}
+A model keeps using this tool wrongly.
+\begin{Verbatim}
+search(text, n, flag)    "Searches stuff."
+Returns up to 3,000 lines. On failure it returns "Error".
+\end{Verbatim}
+Rewrite the name, the parameters, the description, the result and the error message.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: add a deadline}{5}
+Add a time limit for the whole run to \texttt{starters/agent/mini\_agent.py}. Pass the clock in as a function so that tests do not have to wait. Write a test with a fake model that is slow. The outcome must show that the deadline stopped the run.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

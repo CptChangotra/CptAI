@@ -1,0 +1,48 @@
+% Exercise Sheet 12. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{12}{SKILL.md and CLAUDE.md}
+
+\problem{1}{Where does it belong?}{4}
+Choose \emph{project file} (\texttt{CLAUDE.md} or \texttt{AGENTS.md}), \emph{skill}, \emph{tool} or \emph{permission setting}. Use each one once and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item All times in this project are in UTC.
+\item How to write the release notes, in eight steps.
+\item The number of open tickets right now.
+\item The agent must never push to the main branch.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Write a skill}{6}
+Write a complete \texttt{SKILL.md} of at most 25 lines for writing release notes from a list of changes.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Clean up a project file}{5}
+Decide for each line of this \texttt{CLAUDE.md} whether you keep it, delete it or move it. Give a reason.
+\begin{Verbatim}
+1  Run the tests with "make check".
+2  This project is written in Python.
+3  Write clean code.
+4  IDs in the log start with "r-", in the database with "R".
+5  Release procedure: (30 steps follow)
+\end{Verbatim}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Test the description}{5}
+Write three requests that should load your skill from Problem 2 and three that should not. At least one of the second group must share a word with the description. Describe how you would run this test and what you would write down. If you have a coding agent, run it and hand in the result.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

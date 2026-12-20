@@ -1,0 +1,50 @@
+% Exercise Sheet 19. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{19}{Fine-tuning, LoRA and distillation}
+
+\problem{1}{Choose the remedy}{4}
+Choose \emph{better prompt}, \emph{search or lookup}, \emph{schema} or \emph{fine-tuning}. Use each one once and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item Prices change every week, and the model gives old ones.
+\item The output must always be valid JSON.
+\item The model does not know your categories. The prompt does not mention them.
+\item After good prompts and many examples, the model still misses a stable house style.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Count the parameters}{6}
+A weight matrix $W$ has 3,072 rows and 1,024 columns. You use LoRA with rank 16, so $W'=W+BA$.
+\begin{enumerate}[label=(\alph*)]
+\item Give the shapes of $B$ and $A$. \pts{2}
+\item How many numbers are trained? \pts{1}
+\item How many would be trained with full fine-tuning, and what is the factor? \pts{2}
+\item What happens to your result in (b) if the rank is doubled? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Check the data}{5}
+The model should choose between \texttt{timeout}, \texttt{no\_match} and \texttt{permission\_denied}.
+\begin{center}\begin{tabular}{lll}\toprule Set & Input & Label\\\midrule
+Training & 504 after 30 s & \texttt{timeout}\\ Training & 504 after 31 s & \texttt{no\_match}\\ Training & 200, zero rows & \texttt{no\_match}\\ Test & 504 after 30 s & \texttt{timeout}\\\bottomrule\end{tabular}\end{center}
+Find three problems and suggest fixes for two of them.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: split by group}{5}
+Write \texttt{split(records, test\_share, seed)}. Every record has an incident ID. All records of one incident must end up on the same side, and the same seed must always give the same split. Test both properties.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

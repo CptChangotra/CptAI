@@ -10,14 +10,24 @@
 
 | Requirement | Smallest design to try | What could justify more complexity? |
 | --- | --- | --- |
-| Identify a service owner | Catalog lookup | Ambiguous service aliases may need [entity resolution](https://en.wikipedia.org/wiki/Record_linkage). |
-| List deployments before an incident | [Parameterized query](https://en.wikipedia.org/wiki/Prepared_statement) with explicit time bounds | Different sources may require reconciliation. |
+| Identify a service owner | Catalog lookup | The same service may appear under several names that have to be [matched](https://en.wikipedia.org/wiki/Record_linkage). |
+| List deployments before an incident | [Parameterized query](https://en.wikipedia.org/wiki/Prepared_statement) with explicit time bounds | Different sources may disagree. |
 | Explain the returned records | One model call with a small evidence set | Missing evidence may require conditional lookups. |
 | Investigate an unfamiliar failure | Bounded [agentic loop](../../03-giving-models-capabilities/08-agents/README.md#the-agentic-loop) | Separate investigations may need different tools, permissions or context. |
 
 A second [agent](https://en.wikipedia.org/wiki/AI_agent) introduces another handoff. If two independent lookups are known in advance, ordinary [parallel](https://en.wikipedia.org/wiki/Parallel_computing) calls can do the job. Consider separate agents when each needs its own decisions and context. Compare their results against the single-agent baseline under the same total budget.
 
 [How We Build Effective Agents — Barry Zhang, Anthropic (AI Engineer)](https://www.youtube.com/watch?v=D7_ipDqhtwk)
+
+## Build in this order
+
+1. Solve the task once by hand with a single model call and all the right evidence pasted in. If that fails, tools and loops will not rescue it.
+2. Write ten cases and a way to grade them.
+3. Replace the pasted evidence with retrieval or a tool. Compare with step 1 to see what the automation lost.
+4. Add a loop only if the next step really depends on the last result.
+5. Add limits, traces and permission checks before anyone else uses it.
+
+Frameworks can save time on all of this. Write the loop yourself once first, as in [Topic 08](../../03-giving-models-capabilities/08-agents/README.md#the-agentic-loop), so that you can tell what a framework is doing when it goes wrong. Make sure it lets you see the exact prompt.
 
 ## Worked example — the clock moved
 
@@ -74,8 +84,9 @@ Discard information only when you can explain why a future decision will not nee
 
 1. **Replay a baseline.** Keep normal, empty, stale and unavailable cases. Record the model, tool versions, prompt, [fixture](https://en.wikipedia.org/wiki/Test_fixture) and budgets.
 2. **Inspect disagreements.** Compare per-case outcomes, unauthorized effects, cost per successful task and elapsed time. Include failed attempts in total cost.
-3. **Limit exposure.** For consequential changes, test on recorded inputs or in read-only mode first. Pick a condition for reverting before increasing traffic.
-4. **Keep the failure.** Add a sanitized [regression case](https://en.wikipedia.org/wiki/Regression_testing) whenever a real incident reveals a gap. Record only the trace fields needed for diagnosis.
+3. **Limit exposure.** For changes that could do damage, test on recorded inputs or in read-only mode first. Decide in advance what result would make you roll back.
+4. **Plan for the provider.** Models get retired, rate limits hit and outages happen. Decide whether to queue, fall back to another model or show an honest error. Run your evals on the fallback too.
+5. **Keep the failure.** Remove private data and add a [regression case](https://en.wikipedia.org/wiki/Regression_testing) whenever a real incident reveals a gap. Record only the trace fields needed for diagnosis.
 
 **System test** — Freeze the incident timestamp and catalog. Run the same request at 10:00 and 10:45. Both must return D42 and exclude a deployment at 10:01. Move D42 to exactly 10:00 and verify both runs exclude it. [More eval cases](../13-evals/README.md)
 
@@ -94,7 +105,14 @@ Discard information only when you can explain why a future decision will not nee
 
 </details>
 
-[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [Engineering with coding agents](../17-agentic-engineering/README.md) · [All notes](../../index.md)
+## In short
+
+- Try the smallest design first and add parts only for a failure you can name.
+- If a tool has no field for something, no prompt can fix it.
+- Find the first step that went wrong and change only that.
+- Before release, replay old cases and decide when you would roll back.
+
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [Engineering with coding agents](../17-agentic-engineering/README.md) · [All notes](../../index.md) · [Exercise sheet 16 (PDF)](../../frontend/downloads/sheets/16-agent-best-practices.pdf)
 
 ---
 

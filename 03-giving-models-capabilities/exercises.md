@@ -44,4 +44,15 @@ Use project guidance for UTC, a scoped skill for triage, a live lookup tool for 
 
 </details>
 
+## 5. Break the agent
+
+Open [`mini_agent.py`](../starters/agent/mini_agent.py). Add a check that stops the run when the same tool is called with the same arguments and returns the same result twice in a row. Write the test first, using `stubborn_model`. Then explain why comparing only the tool name would be wrong.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The stubborn model should now stop after two executed calls instead of three. Key the check on the tool name, the arguments in a canonical form such as sorted JSON, and the result. Looking up two different services is progress even though the tool name repeats. A retry that returns something new is progress too. Report why the run stopped, so the caller can tell a loop from an exhausted budget.
+
+</details>
+
 [Take the quiz](quiz.md) · [Phase 3](README.md) · [Roadmap](../index.md)

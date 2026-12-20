@@ -18,6 +18,23 @@ A hundred attempts with 90 successes cost €1.20, about €0.0133 per success. 
 
 Count all attempts used to solve each task. If you retry failures, include those costs and count the final solved tasks once.
 
+### Why agent loops get expensive
+
+Because the model is stateless, each turn resends everything so far. Suppose an agent starts with 2,000 tokens and every turn adds 500.
+
+| Turn | Input tokens on this call | Total input billed so far |
+| --- | --- | --- |
+| 1 | 2,000 | 2,000 |
+| 2 | 2,500 | 4,500 |
+| 5 | 4,000 | 15,000 |
+| 10 | 6,500 | 42,500 |
+
+The final context holds 6,500 tokens and you paid for 42,500. With a constant addition per turn, total input grows with the square of the number of turns. Doubling the turns costs far more than double.
+
+Two habits help. Return short tool results, because each one is paid for again on every later turn. And reuse the unchanged beginning of the prompt through caching.
+
+**Other levers** — Send easy requests to a smaller model and escalate the hard ones. Use a provider's batch option, usually cheaper, for work nobody is waiting on. Cap output length and reasoning effort. Output tokens normally cost several times as much as input tokens.
+
 ## What exactly are you caching?
 
 | Cached object | Work avoided | What can invalidate reuse? |
@@ -29,7 +46,22 @@ Count all attempts used to solve each task. If you retry failures, include those
 
 A model's **[KV cache](https://en.wikipedia.org/wiki/Attention_(machine_learning)#KV_cache)** holds attention keys and values for prior tokens so decoding can reuse work. Some serving systems reuse an identical prefix across requests. The model still generates a continuation. A cached final answer skips that step entirely.
 
-For a historical lookup, use the canonical service, incident time, search policy, catalog version and authorized scope to decide if retrieval can be reused. Two users typing identical questions may have different access. Revalidate permission before returning cached material. [Time-to-live](https://en.wikipedia.org/wiki/Time_to_live) limits age but does not detect an immediate permission change.
+### Make the prefix reusable
+
+Reuse works from the first token up to the first difference. One changed character near the top makes everything after it new.
+
+```text
+Breaks the cache                      Keeps the cache
+  Today is 2026-10-12 10:04:31          Instructions
+  Instructions                          Tool descriptions
+  Tool descriptions                     Reference document
+  Conversation                          Conversation
+                                        Today is 2026-10-12 10:04:31
+```
+
+In the ten-turn example, 36,000 of the 42,500 input tokens repeat a prefix the provider has already processed. If cached input costs a tenth of the normal price, the whole run costs as much as 10,100 ordinary input tokens. Real prices, minimum lengths, lifetimes and surcharges for writing to the cache vary. Compare [Anthropic's](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and [OpenAI's](https://developers.openai.com/api/docs/guides/prompt-caching) documentation, and check the cached token count in the response. A cache that silently stopped matching looks like nothing except a larger bill.
+
+For a historical lookup, reuse a result only if the service ID, incident time, search settings, catalog version and the user's access rights are all the same. Two users typing identical questions may have different access. Check permission again before returning cached material. [Time-to-live](https://en.wikipedia.org/wiki/Time_to_live) deletes entries after a set time but does not notice that a permission changed a minute ago.
 
 ```mermaid
 flowchart TD
@@ -47,6 +79,8 @@ flowchart TD
 [LLaMA explained: KV-Cache, RoPE, GQA (Umar Jamil)](https://www.youtube.com/watch?v=Mn_9W1nCFLo)
 
 ## Diagnose latency
+
+Generation has two phases. **Prefill** processes the whole input, mostly in parallel, and ends with the first token. **Decode** then produces one token at a time. Long inputs slow the first phase, long outputs the second. The usual measure for the first is **time to first token (TTFT)**.
 
 - **Slow first token** — Inspect queueing, cold model loading, retrieval and processing long inputs. Reduce irrelevant context or reuse eligible prefixes.
 - **Fast first token, long wait to finish** — Measure output length and decoding rate. Ask for the shortest answer that still satisfies the task.
@@ -71,7 +105,14 @@ flowchart TD
 
 </details>
 
-[KV cache strategies](https://huggingface.co/docs/transformers/en/kv_cache) · [Provider example of prefix caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) · [Tracing](../14-observability/README.md) · [DeepLearning.AI · Efficiently Serving LLMs](https://www.deeplearning.ai/short-courses/efficiently-serving-llms/)
+## In short
+
+- Compare cost per solved task, not per call.
+- Agents resend their history, so long runs get expensive quickly.
+- Put stable text first so the beginning of the prompt can be reused.
+- Before reusing an answer, check that the data and the user's access are the same.
+
+[KV cache strategies](https://huggingface.co/docs/transformers/en/kv_cache) · [Tracing](../14-observability/README.md) · [DeepLearning.AI · Efficiently Serving LLMs](https://www.deeplearning.ai/short-courses/efficiently-serving-llms/) · [Exercise sheet 15 (PDF)](../../frontend/downloads/sheets/15-performance-and-cost.pdf)
 
 ---
 

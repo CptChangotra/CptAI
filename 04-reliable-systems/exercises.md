@@ -44,4 +44,15 @@ A valid 09:31 deployment is wrongly excluded. A 10:20 deployment is wrongly incl
 
 </details>
 
+## 5. Decide whether 85% beats 80%
+
+Your old prompt passes 16 of 20 cases and the new one passes 17 of 20. A colleague wants to ship it. Then you compare case by case and find that the new prompt fixed four cases and broke three. What do you conclude, and what do you do next?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Seven of 20 cases changed and the split of four to three is what coin flips would produce. There is no evidence of an improvement. Read the three broken cases first. If one breaks a rule that must always hold, the change is blocked whatever the average says. Otherwise repeat the trials to see which changes are stable, and add cases of the kind that moved.
+
+</details>
+
 [Take the quiz](quiz.md) · [Phase 4](README.md) · [Roadmap](../index.md)

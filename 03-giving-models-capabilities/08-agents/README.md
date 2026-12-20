@@ -18,6 +18,18 @@ Suppose registration starts timing out. You want to identify the first team to c
 
 A workflow can branch, retry and use several models. The useful distinction is **who controls the next action**. If the branches are few and stable, encode them directly. A model decision adds [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) and another opportunity for error.
 
+### Workflows to try first
+
+Many products described as agents work better as one of these. The names follow Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).
+
+| Pattern | Shape | Example |
+| --- | --- | --- |
+| Prompt chaining | Output of one call feeds the next, with a check in between | Extract the incident time, validate it, then summarize |
+| Routing | Classify first, then use a specialized prompt | Billing question or outage report? |
+| Parallelization | Independent calls at once, then combine | Check five logs separately |
+| Orchestrator and workers | One call splits the task at runtime, others do the parts | Edit an unknown number of files |
+| Evaluator and optimizer | One call drafts, another critiques, repeat until it passes | Refine a report against a checklist |
+
 [How We Build Effective Agents — Barry Zhang, Anthropic (AI Engineer)](https://www.youtube.com/watch?v=D7_ipDqhtwk)
 
 [5 AI Agent Terms You Need to Know (IBM Technology)](https://www.youtube.com/watch?v=k5jYwyhDMxA)
@@ -40,26 +52,54 @@ flowchart TD
     O --> S
 ```
 
-Think of the model as a **[policy](https://en.wikipedia.org/wiki/Reinforcement_learning)** that maps visible [state](https://en.wikipedia.org/wiki/State_(computer_science)) to an action. The environment is only [partially observable](https://en.wikipedia.org/wiki/Partially_observable_Markov_decision_process). A tool call buys information at some cost.
+At each step the model sees only what is in its input and picks one action. Most of the real system stays hidden from it. A tool call reveals a little more and costs time and money.
+
+The term sounds bigger than the code. This is a complete agent, slightly shortened from [`mini_agent.py`](../../starters/agent/mini_agent.py).
 
 ```python
-# Pseudocode. The harness owns execution and limits.
-state = start(goal)
-for step in range(6):
-    action = model.choose(context(state), allowed_tools(state))
-    if action.kind == "finish":
-        return verify_or_report_gaps(action.answer, state.evidence)
-    observation = harness.validate_and_execute(action)
-    state.record(action, observation)
-return report_partial_result(state)
+def run(model, goal):
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": goal},
+    ]
+    calls_used = 0
+    for turn in range(MAX_TURNS):
+        # 1. The model proposes.
+        reply = model(messages)
+        messages.append(reply)
+
+        # 2. No proposal means it is done.
+        if not reply.get("tool_calls"):
+            return reply["content"]
+
+        for proposal in reply["tool_calls"]:
+            call = proposal["function"]
+            # 3. The harness decides. Errors come back as data.
+            if calls_used >= MAX_TOOL_CALLS:
+                observation = {"status": "rejected"}
+            else:
+                calls_used += 1
+                observation = execute(call["name"], call["arguments"])
+            # 4. The result goes back in.
+            messages.append({
+                "role": "tool",
+                "tool_name": call["name"],
+                "content": json.dumps(observation),
+            })
+    return None  # Out of turns. Report partial evidence.
 ```
+
+Everything here except `model(messages)` is called the **[harness](../10-harnesses/README.md)**. `model` is any function that takes messages and returns one, such as a wrapper around `chat` from Topic 02. The starter ships with a scripted stand-in, so it runs without a model.
+
+Three experiments teach more than another diagram. Predict each result first.
+
+1. Delete the line that appends the tool result. What does the model do on turn two?
+2. Let the `TimeoutError` escape from `execute` instead of returning it as data.
+3. Remove the tool budget and run the stubborn model. What stops it now?
 
 Between calls, the application must make prior observations available again. A model cannot use a result that never reaches its input. Keep exact identifiers and timestamps in structured state when summarizing older history.
 
-- **Goal** — Identify a team to contact and give supporting evidence.
-- **Actions** — Look up dependencies, deployments, latency or ownership. Finish with a supported answer or explain what is missing.
-- **Observation** — The actual tool result, including errors.
-- **Stop condition** — Enough evidence for the requested decision, no useful action left, or a hard limit imposed by the [harness](../10-harnesses/README.md).
+Say what counts as done. The loop should end when there is enough evidence for the decision, when no useful action is left, or when the harness stops it.
 
 ### Trace the feedback
 
@@ -75,7 +115,7 @@ Consider two runs that start with identical context. The agent knows D42 affecte
 
 **What closes the loop?** The first result changes the next decision. If the host logs the result but leaves it out of the model's next input, the [trace](https://en.wikipedia.org/wiki/Observability_(software)#Traces) can show success while the model asks the same question again. Inspect the actual context sent on turn two.
 
-**Count the right thing.** The [pseudocode](https://en.wikipedia.org/wiki/Pseudocode) allows six model decisions. A finish decision consumes one iteration without calling a tool. Other designs allow several tool calls per decision. Track model turns, tool executions and elapsed time separately. See [where limits are enforced](../10-harnesses/README.md#where-the-limit-actually-holds) and [guardrails](../11-guardrails/README.md).
+**Count the right thing.** The loop allows six model turns and three tool calls. Finishing uses a turn without calling a tool, and one turn can propose several calls. Track model turns, tool executions and elapsed time separately. See [where limits are enforced](../10-harnesses/README.md#where-the-limit-actually-holds) and [guardrails](../11-guardrails/README.md).
 
 ## Watch the decision change
 
@@ -86,30 +126,22 @@ Consider two runs that start with identical context. The agent knows D42 affecte
 | Only instances running D42 show a latency spike. | Look up token-store ownership. | There is enough evidence to route the investigation. |
 | Platform owns token-store. | Report the path, change and measurement. | The user asked whom to contact. A rollback exceeds the task. |
 
-**Counterfactual** — If token-store latency stayed flat, inspect traces for the first slow span along the registration path. If the metrics call timed out, latency is unknown. Those observations should lead to different decisions.
+## Tools are the agent's user interface
+
+The model knows a tool only by its name, description and parameters. Write them for a new colleague who cannot ask you questions.
+
+| Weak | Better |
+| --- | --- |
+| `query(q)` · “Runs a query.” | `lookup_owner(service_id)` · “Return the owning team for one service. Needs the exact catalog ID, for example token-store.” |
+| Returns 4,000 lines of raw logs | Returns the first failure, a count and an ID for fetching more |
+| `Error 500` | `Catalog unavailable. Retry once or use lookup_directory.` |
+| Three tools that overlap | One tool per decision the model has to make |
 
 ## When is more autonomy useful?
 
-Ask **“What result from this next call could change my answer?”** If every possible result leads to the same decision, skip the call. If you can specify every useful branch cheaply, prefer a workflow. An agent becomes attractive when there are many plausible investigative paths and evaluating a result is easier than prescribing each step.
+Ask **“What result from this next call could change my answer?”** If every possible result leads to the same decision, skip the call. If you can specify every useful branch cheaply, prefer a workflow. An agent becomes attractive when an investigation could go many ways and judging a result is easier than writing down every step in advance.
 
 **Failure pattern** — A model keeps collecting evidence because the goal says “investigate thoroughly.” Specify what qualifies as done. For this incident, a supported routing recommendation or an explicit evidence gap is a useful endpoint.
-
-## A small change that changes the design
-
-Consider two ways to react to a [timeout](https://en.wikipedia.org/wiki/Timeout_(computing)).
-
-```mermaid
-flowchart TD
-    accTitle: Who chooses the next action after a timeout?
-    T["Catalog timeout"] --> W["Workflow follows fixed retry rule"]
-    T --> A["Agent sees error and budget"]
-    W --> R["Retry once"]
-    A -->|One possible choice| L["Look up traces instead"]
-    A -->|Another choice| R
-    R -->|Still unavailable| U["Report the gap"]
-```
-
-Both designs could produce the same trace if the model chose to retry. To identify the architecture, inspect **where the branch was chosen**. In a hybrid system, code can own the retry policy while a model chooses the investigation strategy.
 
 **System test** — Give the agent a complete answer with a verified owner, path and change. Then remove only the owner and make an ownership tool available. Expect it to finish in the first case and seek the missing fact in the second, within budget. [How to grade it](../../04-reliable-systems/13-evals/README.md)
 
@@ -128,7 +160,14 @@ Both designs could produce the same trace if the model chose to retry. To identi
 
 </details>
 
-[Workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) · [MCP tool calls](../07-mcp/README.md) · [All notes](../../index.md) · [DeepLearning.AI · AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/)
+## In short
+
+- In a workflow, code picks the next step. In an agent, the model does.
+- The loop is propose, check, run, add the result, repeat.
+- A result that is not in the next input does not exist for the model.
+- Set limits, say what counts as done, and write tool descriptions with care.
+
+[Workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) · [Runnable starter (`mini_agent.py`)](../../starters/agent/mini_agent.py) · [MCP tool calls](../07-mcp/README.md) · [All notes](../../index.md) · [DeepLearning.AI · AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) · [Exercise sheet 08 (PDF)](../../frontend/downloads/sheets/08-agents.pdf)
 
 ---
 

@@ -1,0 +1,56 @@
+% Exercise Sheet 06. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{06}{GraphRAG with Neo4j}
+
+\problem{1}{Graph or not?}{4}
+Choose the simplest tool that fits: \emph{table lookup or SQL}, \emph{text search} or \emph{graph}. Give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item Who owns service X?
+\item Which past incidents sound like this one?
+\item Which services could break if Y fails, through any chain of calls?
+\item How many deployments happened last week?
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Follow the arrows}{6}
+An arrow means ``calls''.
+\begin{center}web $\to$ cart,\quad web $\to$ search,\quad cart $\to$ pricing,\\ search $\to$ pricing,\quad pricing $\to$ rates,\quad rates $\to$ cart\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item Which services can web reach within two calls? \pts{2}
+\item Which services can reach pricing within two calls? Leave out pricing itself. \pts{2}
+\item How many different paths of length two lead from web to pricing? How many different services do these paths end at? \pts{1}
+\item Which arrows form a cycle? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Repair the query}{5}
+This query should list deployments in the 30 minutes before an incident. It should also show a deployment when the owner is unknown.
+\begin{Verbatim}
+MATCH (s:Service {id: $service})-[:CALLS]->{1,2}(d:Service)
+MATCH (d)-[:OWNED_BY]->(t:Team)
+MATCH (d)-[:HAD_DEPLOY]->(x:Deployment)
+WHERE x.at < datetime($at)
+RETURN d.id, x.id, t.id
+\end{Verbatim}
+Find the two mistakes, say what each one does to the result, and write the corrected query.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: walk the graph}{5}
+In a language of your choice, write \texttt{reach(graph, start, max\_calls)}. It returns every service that can be reached, together with one shortest path. It must not run forever on a cycle. Test it with the graph from Problem 2.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

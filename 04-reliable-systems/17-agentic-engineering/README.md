@@ -46,7 +46,7 @@ Return the changed files, the failing and passing test results,
 and any behavior you could not verify.
 ```
 
-The brief defines the externally visible behavior and the adjacent feature at risk. It leaves the implementation open. Give the agent access to the relevant code and tests. A local query change needs no production deployment access.
+The brief says what users should see and which nearby feature could break. It leaves the implementation open. Give the agent access to the relevant code and tests. A local query change needs no production deployment access.
 
 ### 3. Check the failure before trusting the fix
 
@@ -91,6 +91,16 @@ flowchart TD
     V -->|Yes| D["Review diff and decide"]
 ```
 
+## Habits that pay off
+
+- **Ask for a plan first** on anything that touches several files. Correcting a paragraph is cheaper than correcting a patch.
+- **Give it a way to check itself.** A command that runs the tests, a type checker or a screenshot lets the agent find its own mistakes before you do.
+- **Keep changes small enough to review.** You are accountable for code you merge. If you cannot explain it, it is not ready.
+- **Commit before you start.** A clean working tree makes every change visible and easy to undo.
+- **Start a fresh session** when the topic changes or the agent has failed twice. A context full of wrong attempts tends to produce more of them.
+- **Watch new dependencies.** Models can suggest packages that do not exist, and attackers register such names. Check every package before installing it.
+- **Limit access.** Keep production credentials out of reach. Text in an issue or a web page can carry [injected instructions](../../03-giving-models-capabilities/11-guardrails/README.md#the-attack-you-have-to-plan-for).
+
 ## When to delegate, split or do it yourself
 
 | Situation | Sensible approach |
@@ -120,7 +130,14 @@ flowchart TD
 
 </details>
 
-[Agentic engineering patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) · [Verification and coding workflows](https://code.claude.com/docs/en/best-practices) · [Eval design](../13-evals/README.md) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/)
+## In short
+
+- Write down what correct means before the agent starts.
+- See the test fail for the right reason before you trust that it passes.
+- Use a check the agent did not write.
+- Review every change. You are responsible for what you merge.
+
+[Agentic engineering patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) · [Verification and coding workflows](https://code.claude.com/docs/en/best-practices) · [Eval design](../13-evals/README.md) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 17 (PDF)](../../frontend/downloads/sheets/17-agentic-engineering.pdf)
 
 ---
 

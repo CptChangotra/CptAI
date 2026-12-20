@@ -10,6 +10,8 @@
 
 Expose a read-only service catalog over MCP. Use a separate [client](https://en.wikipedia.org/wiki/Client-server_model) to discover and call its tools.
 
+**First step** — Run [`mini_mcp_server.py`](../starters/mcp/mini_mcp_server.py) and talk to it by hand. Then rebuild it with an official SDK and compare what the SDK does for you.
+
 **Acceptance checks**
 
 - [ ] List the tool and inspect the advertised argument schema.
@@ -22,6 +24,8 @@ Expose a read-only service catalog over MCP. Use a separate [client](https://en.
 
 Let an agent investigate a question using your Phase 2 [corpus](https://en.wikipedia.org/wiki/Text_corpus) and at most four read calls. Give it a search tool and a source reader.
 
+**First step** — Start from [`mini_agent.py`](../starters/agent/mini_agent.py). Replace its tools with your search function and a function that returns one passage by ID.
+
 **Acceptance checks**
 
 - [ ] Every factual conclusion has a source ID.
@@ -33,6 +37,8 @@ Let an agent investigate a question using your Phase 2 [corpus](https://en.wikip
 ## 3. Incident triage copilot
 
 Combine a triage skill with an ownership lookup and optional ticket drafting. Keep creation behind a simulated approval step.
+
+**First step** — Write a fake ticket service that stores tickets in a dictionary and counts calls. Every acceptance check below is a question about that count.
 
 **Acceptance checks**
 

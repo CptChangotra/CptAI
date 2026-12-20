@@ -1,0 +1,43 @@
+% Shared layout for all exercise sheets.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sheet}[2026/12/20 AI Engineering exercise sheets]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{textcomp}
+\RequirePackage{lmodern}
+\RequirePackage[a4paper,margin=2.4cm]{geometry}
+\RequirePackage{amsmath,amssymb,array,booktabs,enumitem,fancyvrb,xcolor,lastpage}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F5FA8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=3pt}
+\fvset{fontsize=\small,frame=leftline,framesep=8pt,rulecolor=\color{accent}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi % same input, same PDF
+
+\newcommand{\sheetnumber}{}
+\newcommand{\ps@sheet}{%
+  \def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\small\color{gray}AI Engineering \textperiodcentered\ Sheet \sheetnumber\hfill\thepage\ / \pageref*{LastPage}}%
+  \let\@evenfoot\@oddfoot}
+
+% \sheet{number}{title}
+\newcommand{\sheet}[2]{%
+  \renewcommand{\sheetnumber}{#1}\pagestyle{sheet}%
+  \hypersetup{pdftitle={Exercise Sheet #1: #2}}%
+  {\small\color{accent}\textbf{AI ENGINEERING \textperiodcentered\ EXERCISE SHEET #1}\hfill 20 points}\par
+  {\LARGE\bfseries #2\par}\vspace{2pt}{\color{accent}\hrule height 1pt}\vspace{8pt}%
+  Name \underline{\hspace{6cm}}\hfill Date \underline{\hspace{3.5cm}}\par
+  {\small Read Lesson #1 first, then work without it. Show how you reached each result, because the method earns points too.
+  To hand in, attach your answers and the course file to a chat and write \emph{``Grade my exercise sheet #1.''}\par}}
+
+% \problem{number}{title}{points}
+\newcommand{\problem}[3]{\par\vspace{12pt}\pagebreak[2]%
+  {\large\bfseries\color{accent}Problem #1\quad\color{black}#2}\hfill\textbf{#3 points}\par\nopagebreak}
+
+% \pts{n} puts the points of one part at the right margin, also after a full line.
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill(#1)\parfillskip=0pt\finalhyphendemerits=0\par}}
+
+% For typed answers. Remove the % in front of these lines in the sheet.
+\newenvironment{answer}{\par\vspace{4pt}\textbf{\color{accent}Answer.}\ }{\par}

@@ -1,0 +1,51 @@
+% Exercise Sheet 04. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{04}{Embeddings and vector search}
+
+\problem{1}{Pick the search}{4}
+Choose \emph{word search}, \emph{vector search}, \emph{both} or \emph{neither}, and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item ``error E-4012''
+\item ``I can't log in'', where the documents say ``authentication fails''
+\item ``E-4012 after changing my password''
+\item ``contracts signed after 1 March''
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Search by hand}{6}
+The query vector is $q=(3,4)$. The documents are $A=(4,3)$, $B=(6,8)$ and $C=(30,0)$.
+\begin{enumerate}[label=(\alph*)]
+\item Compute the three dot products. \pts{2}
+\item Compute the three cosine similarities. \pts{3}
+\item Rank the documents by both measures. Why do the rankings differ? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Estimate the size}{5}
+You have 2 million text chunks. Each embedding has 1,024 numbers of 4 bytes.
+\begin{enumerate}[label=(\alph*)]
+\item How much memory do the vectors need? \pts{2}
+\item How many multiplications does one exact search take? \pts{1}
+\item Name one way to save time or memory, and say what you may lose. \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: exact search}{5}
+Write \texttt{top\_k(query, documents, k)} using cosine similarity. Documents are a dictionary from ID to vector. Reject zero vectors. Hand in the code and three tests: the numbers from Problem 2, a zero vector, and proof that multiplying a document by 10 does not change the ranking.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

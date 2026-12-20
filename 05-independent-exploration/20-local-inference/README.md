@@ -8,6 +8,14 @@
 **Why it helps** — A local server lets you control the runtime and observe resource use directly.  
 **How it works** — A runtime loads compatible weights, [tokenizes](https://en.wikipedia.org/wiki/Large_language_model#Tokenization) inputs, processes the [prompt](https://en.wikipedia.org/wiki/Prompt_engineering), decodes output tokens and returns them through a local interface.
 
+A local model is a file of weights plus a program that runs them, the **runtime** or **inference server**. “Open-weight” means you may download the file. Read the license before using it commercially.
+
+| Runtime | Typical use |
+| --- | --- |
+| [Ollama](https://docs.ollama.com) | Easiest start on a laptop. Manages downloads and serves an API. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Fine control on CPUs and consumer GPUs. Uses model files in the GGUF format, which often hold quantized weights. |
+| [vLLM](https://docs.vllm.ai/en/latest/) | Serving many users on server GPUs |
+
 ## Estimate memory before downloading
 
 Four billion weights times four bits gives sixteen billion bits. Divide by eight to get two billion bytes, roughly 2 GB in decimal units. This is a raw weight estimate. [Quantization](https://en.wikipedia.org/wiki/Large_language_model#Quantization) metadata, higher-precision layers, temporary buffers, the runtime and the [attention cache](https://en.wikipedia.org/wiki/Attention_(machine_learning)#KV_cache) require additional memory.
@@ -15,6 +23,20 @@ Four billion weights times four bits gives sixteen billion bits. Divide by eight
 **Quantization** represents values with fewer bits, usually with scaling information. Two models with different quantization settings can behave differently even with the same original weights. Measure quality and speed on your tasks. Smaller storage does not guarantee faster decoding on every backend.
 
 For a conventional [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) with a full attention cache, memory for cached keys and values grows with the number of stored tokens and [concurrent](https://en.wikipedia.org/wiki/Concurrent_computing) sequences. A model that fits a short single-user request may struggle with several long conversations.
+
+You can estimate that cache from the model's configuration file. Recall from [Topic 01](../../01-understanding-llms/01-llm-fundamentals/README.md#look-inside-one-prediction) that attention uses a key and a value for every token. Each layer does this several times in parallel with smaller vectors. Each parallel copy is a **head**, and the length of its vectors is the **head dimension**.
+
+```text
+bytes per token = 2 × layers × key-value heads × head dimension × bytes per number
+
+Example           2 × 32 × 8 × 128 × 2 bytes = 131,072 bytes = 128 KiB per token
+8,192 tokens      128 KiB × 8,192 = 1 GiB for one conversation
+Four at once      4 GiB, on top of the weights
+```
+
+These are illustrative values. Many newer models shrink the cache, for example by looking back over fewer tokens or storing it with fewer bits, so measure as well.
+
+**Speed has a ceiling too.** To generate one token, the processor reads roughly all the weights once. **Memory bandwidth** is how many bytes it can read per second. Divided by the model size, it gives an upper limit for a single conversation. With 100 GB/s and 2 GB of weights, that is 50 tokens per second, however fast the chip computes. This is why a smaller quantization often runs faster, and why GPUs with fast memory do so well. **Mixture-of-experts** models are split into parts and use only a few of them for each token, so they can beat this estimate.
 
 [Reverse-engineering GGUF: Post-Training Quantization (Julia Turc)](https://www.youtube.com/watch?v=vW30o4U9BFE)
 
@@ -99,7 +121,14 @@ flowchart TD
 
 </details>
 
-[Quantization overview](https://huggingface.co/docs/transformers/en/quantization/overview) · [Context length](https://docs.ollama.com/context-length) · [Ollama configuration](https://docs.ollama.com/faq) · [DeepLearning.AI · Quantization Fundamentals](https://www.deeplearning.ai/short-courses/quantization-fundamentals/) · [DeepLearning.AI · Quantization in Depth](https://www.deeplearning.ai/short-courses/quantization-in-depth/)
+## In short
+
+- Weights take parameters × bits ÷ 8 bytes. Then add cache and overhead.
+- The cache grows with context length and number of conversations.
+- Measure loading, reading the input and generating separately.
+- A local model does not guarantee that all data stays local.
+
+[Quantization overview](https://huggingface.co/docs/transformers/en/quantization/overview) · [Context length](https://docs.ollama.com/context-length) · [Ollama configuration](https://docs.ollama.com/faq) · [DeepLearning.AI · Quantization Fundamentals](https://www.deeplearning.ai/short-courses/quantization-fundamentals/) · [DeepLearning.AI · Quantization in Depth](https://www.deeplearning.ai/short-courses/quantization-in-depth/) · [Exercise sheet 20 (PDF)](../../frontend/downloads/sheets/20-local-inference.pdf)
 
 ---
 

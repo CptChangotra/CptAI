@@ -44,4 +44,15 @@ A decodes at 40 tokens per second and B at 30. B finishes earlier for these requ
 
 </details>
 
+## 5. Size a server
+
+A model has 3 GB of quantized weights, 28 layers, 4 key-value heads, head dimension 128 and two-byte cache entries. Estimate the cache for one 16,384-token conversation. How many such conversations fit on a 16 GB GPU if you reserve 2 GB for the runtime?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Per token, 2 × 28 × 4 × 128 × 2 = 57,344 bytes, or 56 KiB. Times 16,384 tokens gives 896 MiB, about 0.94 GB. After weights and reserve, 16 − 3 − 2 = 11 GB remain, so about 11 conversations fit on paper. Plan for fewer and measure. If most conversations are short, a server that allocates cache as needed fits many more.
+
+</details>
+
 [Take the quiz](quiz.md) · [Phase 5](README.md) · [Roadmap](../index.md)

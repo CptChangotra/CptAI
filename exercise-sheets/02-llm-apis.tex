@@ -1,0 +1,53 @@
+% Exercise Sheet 02. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{02}{LLM APIs, structured outputs and tool calls}
+
+\problem{1}{Who does it?}{4}
+A user asks ``Who owns token-store?''. The model has a tool for looking up owners. For each step, write \emph{model} or \emph{your application}, and say why in a few words.
+\begin{enumerate}[label=(\alph*)]
+\item Writes down the tool name and its arguments.
+\item Runs the database query.
+\item Checks whether this user may see the record.
+\item Turns the query result into a sentence.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Count the tokens}{6}
+A chat has a system message of 200 tokens. Every user message has 100 tokens and every reply has 300. The full history is sent on every turn.
+\begin{enumerate}[label=(\alph*)]
+\item How many input tokens are sent on turns 1, 2 and 3? \pts{3}
+\item How many input tokens are sent in total over 5 turns? \pts{2}
+\item You now send only the system message, the previous question with its reply, and the new question. How many input tokens does each turn need from turn 2 on? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Handle the failure}{5}
+For each result, choose \emph{retry}, \emph{reject} or \emph{report to the user}, and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item HTTP status 429.
+\item HTTP status 401.
+\item The stop reason is the length limit and the JSON ends in the middle.
+\item Valid JSON, but the required key \texttt{owner} is missing.
+\item \texttt{\{"owner": null\}}, and the schema allows null.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: retry with care}{5}
+Write \texttt{call\_with\_retry(fn, attempts, sleep)}. It retries only errors that may go away by themselves, waits longer each time and gives up after the allowed number of attempts. Pass \texttt{sleep} in as a parameter so that tests do not wait. Hand in the code and three tests: success on the second attempt, a permanent error, and every attempt failing.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

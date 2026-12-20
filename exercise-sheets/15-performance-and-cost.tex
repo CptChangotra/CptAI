@@ -1,0 +1,51 @@
+% Exercise Sheet 15. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{15}{Caching, latency and cost}
+
+\problem{1}{May you reuse it?}{4}
+Decide whether the stored work may be reused, and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item A stored answer, when another user asks the same question.
+\item The processed beginning of a prompt, when only the last question is new.
+\item The embedding of a chunk that did not change, with the same embedding model.
+\item A stored answer about an owner, after the catalog was updated.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Work out the price}{6}
+Input costs 3 euros and output 15 euros per million tokens. An agent runs 4 turns. The first input has 3,000 tokens, and each turn adds 1,000. Every reply has 200 tokens.
+\begin{enumerate}[label=(\alph*)]
+\item How many input tokens are billed in total? \pts{2}
+\item What does the run cost? \pts{2}
+\item The repeated beginning of each input now costs one tenth. The first input is all new. What does the run cost? \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{The cheap model}{5}
+Model A costs 0.02 euros per attempt and solves 70\,\% of the tasks. Model B costs 0.05 euros and solves 95\,\%. Every task is tried once.
+\begin{enumerate}[label=(\alph*)]
+\item Compute the cost per solved task for both. \pts{2}
+\item A person has to solve every failed task, which costs 0.50 euros. Compute the expected cost per task for both. \pts{2}
+\item Which model do you choose now? \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: simulate an agent run}{5}
+Write a function that computes the cost of a run with $n$ turns, with and without reuse of the repeated beginning. Use the numbers from Problem 2. Print a table for 5, 10 and 20 turns and describe what you see in two sentences.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

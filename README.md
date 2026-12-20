@@ -4,7 +4,7 @@ A hands-on [AI](https://en.wikipedia.org/wiki/Artificial_intelligence) engineeri
 
 ![CptAI](frontend/assets/cptaib.png)
 
-**[Course index](index.md) · [First lesson](01-understanding-llms/01-llm-fundamentals/README.md) · [Runnable starters](starters/README.md) · [Tutor setup](tutor/README.md) · [Project challenges](01-understanding-llms/challenges.md)**
+**[Course index](index.md) · [First lesson](01-understanding-llms/01-llm-fundamentals/README.md) · [Glossary](glossary.md) · [Runnable starters](starters/README.md) · [Tutor setup](tutor/README.md) · [Project challenges](01-understanding-llms/challenges.md)**
 
 ## Study with a live AI tutor
 
@@ -20,7 +20,7 @@ If your chatbot supports Agent Skills, you can import the [AI Engineering Tutor 
 
 ## What you’ll build
 
-The [roadmap](index.md#roadmap) covers 20 lessons, 20 exercises, five quizzes, and 15 project challenges. Each project includes acceptance checks you can run against your own implementation.
+The [roadmap](index.md#roadmap) covers 20 lessons, 25 exercises, 20 [exercise sheets](exercise-sheets/README.md) that the tutor grades, five quizzes, and 15 project challenges. Each project includes acceptance checks you can run against your own implementation.
 
 | Phase | Engineering question | Example project |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ After editing the course [Markdown](https://en.wikipedia.org/wiki/Markdown), ref
 python3 frontend/sync.py
 ```
 
-This updates the site’s copy of the notes and copies the existing tutor downloads. The tutor bundles are separate snapshots.
+This updates the site’s copy of the notes, rebuilds the tutor bundles with [tutor/build.py](tutor/build.py) and copies them to the site’s downloads. After editing an exercise sheet, run `python3 exercise-sheets/build.py` first. That step needs LaTeX.
 
 ## License
 

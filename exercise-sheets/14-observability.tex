@@ -1,0 +1,54 @@
+% Exercise Sheet 14. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{14}{Observability and debugging}
+
+\problem{1}{Which signal?}{4}
+Choose \emph{metric}, \emph{log} or \emph{trace}, and give a reason.
+\begin{enumerate}[label=(\alph*)]
+\item How many requests failed today, in percent?
+\item Why did this one request take 12 seconds?
+\item What was the exact error message at 10:02?
+\item Did the model get the search result before it answered?
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Find the slow path}{6}
+Planning takes 0.5\,s. Then A (2\,s) and B (3\,s) start at the same time. C needs the result of A and takes 2\,s. Generation needs B and C and takes 1.5\,s.
+\begin{enumerate}[label=(\alph*)]
+\item How long does the whole request take? \pts{2}
+\item Which steps decide the total time? \pts{1}
+\item B becomes twice as fast. How much time do you save? \pts{1}
+\item A becomes twice as fast instead. How much time do you save? \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Find the first difference}{5}
+\begin{center}\begin{tabular}{lll}\toprule Step & Good run & Bad run\\\midrule
+Question & Who owns token-store? & Who owns token-store?\\ Service ID sent & \texttt{token-store} & \texttt{token\_store}\\ Rows found & 1 & 0\\ Answer & Platform & No owner exists\\\bottomrule\end{tabular}\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item Which step shows the first difference? \pts{1}
+\item Which part of the system do you look at? \pts{1}
+\item The final answer has a second fault. Which one? \pts{1}
+\item Suggest a fix and a regression test. \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: write spans}{5}
+Write a context manager or function \texttt{span(name)} that writes one JSON line for each operation, with a run ID, its own ID, the ID of its parent, the duration and a status. Use it for one request with two nested steps, one of which fails. Hand in the code and the lines.
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

@@ -10,6 +10,8 @@
 
 Automate the six cases from Topic 13 using [fixtures](https://en.wikipedia.org/wiki/Test_fixture). Store the baseline and candidate results in a comparison report.
 
+**First step** — Put the six inputs in one file and the scoring key in another. Grade two answers you wrote yourself, one good and one subtly wrong.
+
 **Acceptance checks**
 
 - [ ] Replay identical fixtures across both versions.
@@ -22,6 +24,8 @@ Automate the six cases from Topic 13 using [fixtures](https://en.wikipedia.org/w
 
 Instrument retrieval, [reranking](https://en.wikipedia.org/wiki/Learning_to_rank) and generation in the Phase 2 assistant. Compare uncached, cold and warm runs.
 
+**First step** — Write one JSON line per stage with a shared run ID and a duration. Look at a single request before you build any report.
+
 **Acceptance checks**
 
 - [ ] Trace IDs connect each answer to its stages.
@@ -33,6 +37,8 @@ Instrument retrieval, [reranking](https://en.wikipedia.org/wiki/Learning_to_rank
 ## 3. Build your own coding agent
 
 Use a disposable local repository with a small failing timestamp test. Give an agent a bounded edit-and-test loop. Keep an independent evaluator outside the editable area.
+
+**First step** — Give the agent three tools, read a file, replace text in a file and run the tests. Use a container or a throwaway copy with no credentials.
 
 **Acceptance checks**
 

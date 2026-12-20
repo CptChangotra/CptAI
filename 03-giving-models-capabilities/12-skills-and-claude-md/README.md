@@ -8,12 +8,14 @@
 **Why it helps** — Put frequently relevant context in the project briefing. Load specialized procedures only when they apply.  
 **How it works** — [Claude Code](https://en.wikipedia.org/wiki/Claude_Code) reads relevant `CLAUDE.md` files and can select a skill by its description or through an explicit slash command.
 
+**Background** — [Coding agents](https://en.wikipedia.org/wiki/AI_coding_agent) such as Claude Code read and edit files and run commands in your repository. Like any model, they start each session knowing nothing about your project. This lesson uses Claude Code for concrete file names. The idea of splitting standing context from on-demand procedures applies to any agent you build.
+
 ## Where does this instruction belong?
 
 | Information | Put it in | Reason |
 | --- | --- | --- |
 | “Service IDs come from the catalog. All incident times use [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).” | `CLAUDE.md` | Useful across many tasks in this project |
-| “When triaging an outage, compare latency across rollout cohorts.” | `SKILL.md` | Relevant to one repeatable procedure |
+| “When triaging an outage, compare latency between servers with and without the new version.” | `SKILL.md` | Relevant to one repeatable procedure |
 | “These are the 40 fields of the deployment event format.” | A reference file linked from the skill | Load only when parsing an event |
 | “Fetch the latest deployments.” | A function, [API](https://en.wikipedia.org/wiki/API) or [MCP tool](../07-mcp/README.md) | Live facts change after a file is written |
 | “This application must never restart production.” | Permissions and [harness](../10-harnesses/README.md) code | A written instruction alone cannot enforce a boundary |
@@ -22,7 +24,7 @@
 
 Imagine putting a 200-line incident [runbook](https://en.wikipedia.org/wiki/Runbook) in the project briefing. A session fixing a [CSS](https://en.wikipedia.org/wiki/CSS) typo would receive the same investigation instructions. Those lines cost context and introduce irrelevant choices. If the runbook lives only in a personal chat, the next engineer has to reconstruct it.
 
-A skill uses **[progressive disclosure](https://en.wikipedia.org/wiki/Progressive_disclosure)**. The host can advertise a short name and description, load the procedure when relevant, and open detailed references only when needed. The description therefore affects *whether* the skill gets selected. The body affects *what happens next*.
+A skill loads in stages, which is called **[progressive disclosure](https://en.wikipedia.org/wiki/Progressive_disclosure)**. The host can advertise a short name and description, load the procedure when relevant, and open detailed references only when needed. The description therefore affects *whether* the skill gets selected. The body affects *what happens next*.
 
 ```mermaid
 flowchart TD
@@ -64,7 +66,9 @@ campus-app/
 - The dependency graph points from caller to callee.
 ```
 
-Project-level instructions remain useful across sessions. Claude Code also supports nested `CLAUDE.md` files that load on demand when working with files in their subtree. Keep directory-specific guidance near the code it describes.
+Claude Code loads this file at the start of every session. Nested `CLAUDE.md` files load on demand when Claude works with files in their directory, so keep directory-specific guidance near the code it describes.
+
+**Keep it short.** Every line costs context in every session, and long files are followed less reliably. The [documentation](https://code.claude.com/docs/en/memory) suggests staying under 200 lines. For each line, ask whether removing it would cause a mistake. Commands to build and test, conventions that differ from the norm and known traps usually earn their place. Facts visible in the code do not.
 
 ### .claude/skills/triage-incident/SKILL.md
 
@@ -96,7 +100,9 @@ The [YAML](https://en.wikipedia.org/wiki/YAML) block between `---` lines is **fr
 - **Skill activates but invents results** — Check whether the required tools and evidence are available. Writing a procedure does not provide access to [telemetry](https://en.wikipedia.org/wiki/Telemetry).
 - **The agent repeats a calculation inconsistently** — Move the calculation into a tested function. Keep the decision about when to use it in the skill.
 
-**Portability** — The [Agent Skills specification](https://agentskills.io/specification) describes the skill format. Project paths, discovery and invocation depend on the host. `CLAUDE.md` is a Claude Code convention.
+**Portability** — The [Agent Skills specification](https://agentskills.io/specification) describes the skill format. Project paths, discovery and invocation depend on the host. `CLAUDE.md` is a Claude Code convention. [`AGENTS.md`](https://agents.md) is the equivalent shared by many other coding agents. Recent Claude Code versions read `AGENTS.md` when a project has no `CLAUDE.md`. If you keep both, a `CLAUDE.md` containing `@AGENTS.md` imports the shared file.
+
+**Instructions or enforcement?** Both file types only advise. To block an action every time, use permission settings or a hook, which is a script the host runs at a fixed point such as before a tool call. For a skill with side effects, such as a deployment, `disable-model-invocation: true` in the frontmatter means only a person can start it.
 
 ## See why the description matters
 
@@ -126,7 +132,14 @@ Compare the example with [dev_tutor.md](../../dev_tutor.md). The tutor's descrip
 
 </details>
 
-[Claude Code project memory](https://code.claude.com/docs/en/memory) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/)
+## In short
+
+- Put what every session needs in CLAUDE.md or AGENTS.md, and keep it short.
+- Put a procedure in a skill. Its description decides when it loads.
+- Fetch facts that change with a tool.
+- Files advise. Permissions and hooks enforce.
+
+[Claude Code project memory](https://code.claude.com/docs/en/memory) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 12 (PDF)](../../frontend/downloads/sheets/12-skills-and-claude-md.pdf)
 
 ---
 

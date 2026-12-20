@@ -10,6 +10,8 @@
 
 Compare fixed [parallel](https://en.wikipedia.org/wiki/Parallel_computing) reads, one agent and a coordinator with two workers on conflicting historical records.
 
+**First step** — Write the fixtures and the correct answers first. Get the fixed parallel reads working, since the agents have to beat them.
+
 **Acceptance checks**
 
 - [ ] Use a shared total budget for all designs.
@@ -22,6 +24,8 @@ Compare fixed [parallel](https://en.wikipedia.org/wiki/Parallel_computing) reads
 
 Prepare a labeled support-ticket [dataset](https://en.wikipedia.org/wiki/Data_set) with fictional services. Compare a prompt baseline against one adaptation strategy. A no-training version can audit teacher labels and estimate adapter size.
 
+**First step** — Label 50 tickets, then label them again a day later without looking. Where you disagree with yourself, the rule needs work.
+
 **Acceptance checks**
 
 - [ ] Keep related examples in the same split.
@@ -33,6 +37,8 @@ Prepare a labeled support-ticket [dataset](https://en.wikipedia.org/wiki/Data_se
 ## 3. Local assistant deployment
 
 Serve a model locally for the Phase 1 [CLI](https://en.wikipedia.org/wiki/Command-line_interface) and benchmark two context or quantization configurations. Use a small authorized corpus.
+
+**First step** — Estimate weights plus cache on paper. Then load the model and compare your estimate with the measured memory.
 
 **Acceptance checks**
 

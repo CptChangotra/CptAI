@@ -51,4 +51,17 @@ Dot product ranks A, B, C among nonzero documents. Cosine ranks B, A, C with sco
 
 </details>
 
+## 5. Build the memory yourself
+
+Write a command-line chat loop around `chat` from [Topic 02](02-llm-apis/README.md#make-one-call). Print the input token count each turn. Then keep only the last four messages plus the system message. Tell it your name, talk about something else for three turns and ask for your name. Predict the answer and the shape of the token counts first.
+
+<details>
+<summary>Check your reasoning</summary>
+
+Without trimming, the input count climbs every turn because the whole transcript is resent. With trimming it levels off, and the name is gone once its message falls outside the window. Nothing in the model changed. You could keep the name by storing it separately and adding it to the system message.
+
+If you have no model, write a fake `chat` that answers only from the messages it receives. The result is the same.
+
+</details>
+
 [Take the quiz](quiz.md) · [Phase 1](README.md) · [Roadmap](../index.md)

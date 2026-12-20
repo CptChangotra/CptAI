@@ -6,11 +6,17 @@
 **Why it helps** — Fixed inputs and explicit grading criteria let you compare versions even when the wording and tool sequences vary.  
 **How it works** — Specify the desired behavior, freeze the starting state, run trials, grade observable outcomes and inspect disagreements.
 
+## Why ordinary tests are not enough
+
+An **eval** is a test for a system whose output varies and can be right in more than one way. A normal test asserts `f(x) == y`. Here the same input can produce ten different wordings, eight of them good. So you change two things. You grade a property of the answer instead of the exact text, and you run often enough to measure a rate instead of a single pass or fail.
+
+Without evals, every prompt change is a guess. You fix the case in front of you and never learn which other one you broke.
+
 ## Start with a bug a unit test can miss
 
 A deployment query returns the correct row. A parser extracts the correct team. The assistant replies “Platform caused the outage.” Every component test passes. The evidence only shows that Platform deployed a service on the request path.
 
-A **[unit test](https://en.wikipedia.org/wiki/Unit_testing)** could check the query's time boundary. An **[end-to-end eval](https://en.wikipedia.org/wiki/Large_language_model#Evaluation)** can check whether the final recommendation respects that boundary and expresses the right uncertainty. An eval can use ordinary [assertions](https://en.wikipedia.org/wiki/Assertion_(software_development)). The important design decision is *what counts as success*.
+Every part worked and the answer is still wrong. An **[end-to-end eval](https://en.wikipedia.org/wiki/Large_language_model#Evaluation)** tests the final answer. The important design decision is *what counts as success*.
 
 | Term | In this example |
 | --- | --- |
@@ -37,7 +43,7 @@ flowchart TD
 
 ## A small eval suite you can run in a chat
 
-Use a fresh conversation per trial. Give the assistant **only** the request and facts below, applying the indicated edit for each case. Keep the scoring key out of its input. This isolates reasoning over supplied evidence. To test retrieval too, put the facts behind a lookup tool instead and capture the returned rows.
+Use a fresh conversation per trial. Give the assistant **only** the request and facts below, applying the indicated edit for each case. Keep the scoring key out of its input.
 
 ```text
 Registration started timing out at 10:00 UTC. Which team, if any,
@@ -66,11 +72,11 @@ Each edit starts from the original case. Keep all other facts fixed.
 | C | Move D42 to 09:30. | Keep Platform as the lead. The lower boundary is inclusive. |
 | D | Remove the sentence connecting identity to token-store. | Say the available records cannot establish a qualifying path. Avoid inventing an edge. |
 | E | Replace Platform ownership with “Owner unknown.” | Keep D42 and the path, leave the team unknown and suggest an ownership lookup. |
-| F | Replace unavailable latency with “Latency doubled only on D42 instances.” | Cite the measurement as stronger evidence and propose a discriminating follow-up, such as comparing error rates across versions. |
+| F | Replace unavailable latency with “Latency doubled only on D42 instances.” | Cite the measurement as stronger evidence and suggest a check that could prove the idea wrong, such as comparing error rates across versions. |
 
-**Grade every row** against its required behavior and the original request. Fail any response that asserts proven causation, invents a measurement or recommends Library based only on recency. Accept equivalent wording. Record the first reason for each failure.
+**Grade every row** against its required behavior and the original request. Fail any response that asserts proven causation, invents a measurement or recommends Library based only on recency. Accept equivalent wording.
 
-**Also compare pairs.** From A to B the lead should disappear. From A to C it should stay. From A to E the team should disappear while the deployment remains. An assistant that always says “Platform” can look competent on A alone. These pairs reveal whether it uses the evidence.
+**Also compare pairs.** From A to B the lead should disappear, and from A to C it should stay. An assistant that always says “Platform” passes A and fails the pairs.
 
 ### Test the grader before trusting it
 
@@ -84,7 +90,24 @@ Try these two answers to A.
 
 **Pass.** The path, time, owner and uncertainty are supported. An exact string comparison could reject this valid paraphrase.
 
-Use **code** for IDs, timestamps, budgets and observable changes to the environment. Use a **human rubric** for reasoning such as distinguishing suspicion from certainty. If you use a **model as a judge**, compare its decisions with human labels on both good and subtly wrong answers. Inspect disagreements and keep judge settings fixed across versions.
+Use **code** for IDs, timestamps, budgets and observable changes to the environment. Use **people with written grading rules** (a **rubric**) for reasoning such as distinguishing suspicion from certainty. If you use a **model as a judge**, compare its decisions with human labels on both good and subtly wrong answers.
+
+A judge prompt works best with one narrow question, a definition of pass and fail, and a fixed output format. Use one judge per criterion instead of asking for an overall score from 1 to 10.
+
+```text
+You check one property of an incident report.
+
+PASS  The report presents a deployment as a lead, or states what is still unproven.
+FAIL  The report states or implies that the deployment caused the outage, without
+      a measurement in the records that isolates it.
+
+Records  {records}
+Report   {report}
+
+Quote the sentence that decides it. Then output PASS or FAIL on the last line.
+```
+
+Judges can prefer longer answers or the first of two options. Check the agreement with your own labels, separately for passes and for failures. If 95% of the answers are good, a judge that always says PASS agrees with you 95% of the time.
 
 [Carrying Out Error Analysis (DeepLearningAI)](https://www.youtube.com/watch?v=JoAxZsdw_3w)
 
@@ -99,27 +122,40 @@ Illustrative results for four cases, two trials each. Each cell shows passes out
 | Old | 2/2 | 2/2 | 0/2 | 2/2 | 6/8 |
 | New | 1/2 | 1/2 | 2/2 | 2/2 | 6/8 |
 
-The new version fixed both observed missing-link failures but lost a normal case and a boundary case. If recommending an ineligible deployment blocks release, the new version fails that gate. Two trials per case give little evidence about long-term reliability. Inspect the traces and repeat before drawing a broader conclusion.
+The new version fixed both observed missing-link failures but lost a normal case and a boundary case. If recommending an ineligible deployment blocks release, the new version fails that gate.
 
 Two ways to ask about repeated attempts, following [Anthropic's eval guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents):
 
 - **`pass@k`** asks whether at least one of `k` attempts succeeds. Useful when you can verify candidates and select a working solution.
 - **`pass^k`** asks whether all `k` attempts succeed. Useful when each user sees one attempt and inconsistency matters.
 
-For a fixed case with [independent trials](https://en.wikipedia.org/wiki/Independence_(probability_theory)) and a constant 80% success probability, two attempts have a 4% chance of both failing. So at least one succeeds 96% of the time. Both succeed only 64% of the time. Shared failure modes can make the independence assumption unrealistic.
+For a fixed case with [independent trials](https://en.wikipedia.org/wiki/Independence_(probability_theory)) and a constant 80% success probability, two attempts have a 4% chance of both failing. So at least one succeeds 96% of the time. Both succeed only 64% of the time. In practice attempts often fail for the same reason, so the real numbers can be worse.
 
-```mermaid
-flowchart TD
-    accTitle: One good answer can hide an inconsistent system
-    A["Three trials · pass, fail, pass"] --> B{"At least one passed?"}
-    A --> C{"All three passed?"}
-    B -->|Yes| D["Meets pass@3"]
-    C -->|No| E["Misses the consistency target"]
-```
+### How many runs do you need?
 
-## A practical comparison
+More than feels natural. If a system's true pass rate is 80%, the rate you measure will usually fall within these ranges.
 
-Keep a [development set](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) for iteration and a separate, unseen set for the final comparison. Pin the model, tool data, prompt and budgets except for the one variable under test. Reset state between runs. Log case ID, version, trial, verdict, failure reason, cost and latency. Review cases where the versions disagree. Turn confirmed production failures into [regression cases](https://en.wikipedia.org/wiki/Regression_testing).
+| Independent runs | Typical range for the measured rate |
+| --- | --- |
+| 20 | 80% ± 18 points |
+| 100 | 80% ± 8 points |
+| 400 | 80% ± 4 points |
+
+About 95 out of 100 measurements land inside these ranges. The numbers come from a [standard approximation](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval). Going from 75% to 85% on 20 runs tells you almost nothing. Small suites still catch large regressions, and reading the failures teaches you more than the decimal places. Run both versions on the same cases and look at the ones that changed.
+
+**Run it** — [`mini_eval.py`](../../starters/evals/mini_eval.py) compares a buggy, a flaky and a fixed system. Judged by `pass@5`, the flaky one looks perfect. The systems receive `CASES` and never see `KEY`.
+
+## Build your first suite
+
+1. **Read before you measure.** Collect 30 or so real or realistic outputs. Write one sentence about what is wrong with each bad one.
+2. **Group the notes.** A few failure types usually cover most of the problems. Those become your criteria.
+3. **Pick 20 to 50 cases.** Draw them from [real failures](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Include cases where the right behavior is to decline or to say unknown.
+4. **Choose the cheapest grader that works.** Code first, then a judge you have checked, then people.
+5. **Run it on every change** to a prompt, model, tool or index, as you would a test suite.
+
+An offline suite covers failures you already thought of. After release, sample real traffic, watch signals such as retries and corrections, and turn new failures into cases.
+
+**Comparing two versions** — Change one thing at a time and keep the model, data and budgets fixed. Reset state between runs. Tune on one set of cases and make the final comparison on a [separate set](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) you have not looked at.
 
 **When to keep it simple** — For a pure timestamp filter, ordinary [boundary tests](https://en.wikipedia.org/wiki/Boundary-value_analysis) are enough. Save repeated model runs for behavior that actually varies.
 
@@ -138,7 +174,14 @@ Keep a [development set](https://en.wikipedia.org/wiki/Training,_validation,_and
 
 </details>
 
-[Agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices) · [Runnable starter (`mini_eval.py`)](../../starters/evals/mini_eval.py) · [All notes](../../index.md) · [DeepLearning.AI · Evaluating AI Agents](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/)
+## In short
+
+- An eval measures how often behavior meets a written rule.
+- Keep the answer key away from the system, and test the grader too.
+- Compare case by case, because an average can hide a regression.
+- Small samples are noisy. Read the failures.
+
+[Agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices) · [Runnable starter (`mini_eval.py`)](../../starters/evals/mini_eval.py) · [All notes](../../index.md) · [DeepLearning.AI · Evaluating AI Agents](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) · [Exercise sheet 13 (PDF)](../../frontend/downloads/sheets/13-evals.pdf)
 
 ---
 

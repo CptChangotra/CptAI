@@ -1,0 +1,53 @@
+% Exercise Sheet 01. Needs sheet.sty in the same folder.
+\documentclass[11pt]{article}
+\usepackage{sheet}
+\begin{document}
+\sheet{01}{LLM fundamentals}
+
+\problem{1}{True or false}{4}
+Decide whether each statement is true or false. Give a one-sentence reason. An answer without a reason earns no point.
+\begin{enumerate}[label=(\alph*)]
+\item With temperature zero, the model's answers are correct.
+\item If you correct a model during a chat, its weights are updated.
+\item A reasoning model no longer works by predicting one token after another.
+\item One token is always one word.
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{2}{Decode by hand}{6}
+A model gives these probabilities for the next token.
+\begin{center}\begin{tabular}{lcccc}\toprule Token & A & B & C & D\\\midrule Probability & 0.50 & 0.25 & 0.15 & 0.10\\\bottomrule\end{tabular}\end{center}
+\begin{enumerate}[label=(\alph*)]
+\item Use top-p with $p=0.7$. Which tokens stay, and what are their new probabilities? \pts{2}
+\item Use temperature $0.5$ on the original table. Compute all four new probabilities. Hint: dividing the logits by $T$ is the same as raising each probability to the power $1/T$ and rescaling so that they sum to 1. \pts{3}
+\item Does either setting change what the model knows? Explain in one sentence. \pts{1}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{3}{Plan a context window}{5}
+A model has a context window of 16,000 tokens, shared by input and reply. You reserve 2,000 for the reply. Instructions take 900, tool descriptions 1,600 and the conversation 3,500.
+\begin{enumerate}[label=(\alph*)]
+\item How many tokens are left for documents? \pts{1}
+\item Each document has 1,200 tokens. How many whole documents fit? \pts{1}
+\item A colleague fills the whole window with documents and reserves nothing. What goes wrong? \pts{1}
+\item Give two reasons not to fill the window even when everything fits. \pts{2}
+\end{enumerate}
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\problem{4}{Code: sample a token}{5}
+Write a function \texttt{sample(probs, top\_p, rng)} that applies top-p and then draws one token at random. Call it 10,000 times with the table from Problem 2 and $p=0.7$. Hand in the code, the measured frequencies and one sentence comparing them with your result from 2(a).
+
+% \begin{answer}
+% Write here.
+% \end{answer}
+
+\end{document}

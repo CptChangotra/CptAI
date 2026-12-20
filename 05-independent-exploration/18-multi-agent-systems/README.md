@@ -6,6 +6,8 @@
 **Why it helps** — Workers can explore independent branches in [parallel](https://en.wikipedia.org/wiki/Parallel_computing) and return compact findings.\
 **How it works** — A coordinator defines scoped tasks, allocates a shared budget, collects evidence and resolves disagreements.
 
+**In code**, a second agent is another call to `run` from [Topic 08](../../03-giving-models-capabilities/08-agents/README.md#the-agentic-loop) with its own messages, tools and budget. The lead agent often sees it as one more tool. It sends a task description and gets a short result back. The main benefit is separate context. A worker can read fifty files and return three sentences.
+
 ## When another agent earns its cost
 
 If you already know you need the catalog and deployment log, run two functions [concurrently](https://en.wikipedia.org/wiki/Concurrent_computing). A separate [agent](https://en.wikipedia.org/wiki/AI_agent) is useful when each branch must decide what to inspect next. For example, a metrics investigator chooses which spans to compare while a deployment investigator follows service aliases through historical records.
@@ -55,13 +57,24 @@ sequenceDiagram
     R-->>L: Team A at onset, Team B now
 ```
 
+A worker starts without the lead's context, so a vague brief is the most common cause of poor results. Compare “look into token-store” with this.
+
+```text
+Question   Which team owned token-store at 2026-10-12 10:00 UTC?
+Sources    Deployment snapshots only. Another worker has the live catalog.
+Budget     5 calls
+Return     Team, source ID, the period the record covers, anything unresolved
+```
+
 ## Count the coordination cost
 
-Suppose planning takes one second, branches take four and six seconds, and synthesis takes two. Sequential work takes thirteen seconds. With independent branches and available capacity, the ideal parallel time is nine. If both branches share a rate-limited service, the speedup can disappear.
+Tokens come first. Anthropic reports that in its own data, agents used about four times as many tokens as chat and [multi-agent systems about fifteen times as many](https://www.anthropic.com/engineering/multi-agent-research-system). The result has to be worth that. Research across many independent sources often is. Coding tasks, where every part depends on the others, often are not.
 
-Give the whole task a common deadline and budget. With twelve calls available, reserving two for the coordinator and five per worker accounts for all twelve. Retries consume those same allocations. If a branch fails, the lead should distinguish missing evidence from evidence of absence.
+Suppose planning takes one second, branches take four and six seconds, and combining the results takes two. Sequential work takes thirteen seconds. With independent branches and available capacity, the ideal parallel time is nine. If both branches share a rate-limited service, the speedup can disappear.
 
-**System test** — Compare a single agent, parallel fixed calls and two [investigative agents](https://en.wikipedia.org/wiki/Multi-agent_system) on the same [fixtures](https://en.wikipedia.org/wiki/Test_fixture), total call limit and scoring rubric. Include conflicting timestamps and an unavailable worker. Inspect duplicate calls, valid citations, end-to-end time and cost. Keep the simplest design that meets the goal.
+Give the whole task a common deadline and budget. With twelve calls available, reserving two for the coordinator and five per worker accounts for all twelve. Retries consume those same allocations. If a branch fails, the lead must not confuse “we could not check” with “we checked and found nothing”.
+
+**System test** — Compare a single agent, parallel fixed calls and two [investigative agents](https://en.wikipedia.org/wiki/Multi-agent_system) on the same [fixtures](https://en.wikipedia.org/wiki/Test_fixture), total call limit and grading rules. Include conflicting timestamps and an unavailable worker. Inspect duplicate calls, valid citations, end-to-end time and cost. Keep the simplest design that meets the goal.
 
 ## Check yourself
 
@@ -73,12 +86,19 @@ Give the whole task a common deadline and budget. With twelve calls available, r
 <summary>Worked answers</summary>
 
 1. No. They provide three readings of one source. Check whether C9 covers the requested time.
-2. The six-second branch determines when synthesis can start. Shortening the four-second branch alone does not help.
+2. The six-second branch determines when the results can be combined. Shortening the four-second branch alone does not help.
 3. When the requirement is mechanically decidable, such as checking timestamps or running an independent [regression test](https://en.wikipedia.org/wiki/Regression_testing).
 
 </details>
 
-[Multi-agent research architecture](https://www.anthropic.com/engineering/multi-agent-research-system) · [Agent patterns](https://www.anthropic.com/engineering/building-effective-agents) · [DeepLearning.AI · Multi AI Agent Systems with crewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/)
+## In short
+
+- Use a second agent when a branch needs its own decisions and its own context.
+- If the steps are known, parallel function calls are simpler.
+- Agreement means little when everybody read the same source.
+- Give each worker a question, its sources, a budget and a result format.
+
+[Multi-agent research architecture](https://www.anthropic.com/engineering/multi-agent-research-system) · [Agent patterns](https://www.anthropic.com/engineering/building-effective-agents) · [DeepLearning.AI · Multi AI Agent Systems with crewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/) · [Exercise sheet 18 (PDF)](../../frontend/downloads/sheets/18-multi-agent-systems.pdf)
 
 ---
 

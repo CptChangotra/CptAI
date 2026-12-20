@@ -10,6 +10,8 @@
 
 Build a command-line assistant that answers ownership questions from a three-service catalog. Start with a scripted response adapter, then connect a model if available.
 
+**First step** — Hard-code the catalog as a dictionary and write a fake model function that returns a fixed reply. Make the unknown-service test pass before connecting anything real.
+
 **Acceptance checks**
 
 - [ ] A known service returns the owner and record ID.
@@ -22,6 +24,8 @@ Build a command-line assistant that answers ownership questions from a three-ser
 
 Collect ten short issue reports including two ambiguous ones. Compare a vague [classification](https://en.wikipedia.org/wiki/Statistical_classification) prompt with a version defining each category.
 
+**First step** — Write the ten reports and their labels in a file. Do this before writing either prompt.
+
 **Acceptance checks**
 
 - [ ] Freeze expected labels before generating predictions.
@@ -33,6 +37,8 @@ Collect ten short issue reports including two ambiguous ones. Compare a vague [c
 ## 3. Search your lecture notes
 
 Index twenty short passages from one course or a fictional guide. Prepare exact-term, paraphrase and identifier queries.
+
+**First step** — Write five queries and note which passage should win for each. Then build keyword search alone as your baseline.
 
 **Acceptance checks**
 

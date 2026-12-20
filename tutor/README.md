@@ -13,7 +13,7 @@ You only need one of the following setups.
 | A host that imports Agent Skills | Import [ai-engineering-tutor.zip](ai-engineering-tutor.zip). For a folder-based host, extract the archive and place the entire `ai-engineering-tutor` folder in its skills directory. Keep `SKILL.md` together with `references/`. |
 | A chat that truncates long attachments | Extract [phase-uploads.zip](phase-uploads.zip). Attach only the current phase's Markdown file. Send “Follow the attached tutor instructions. Start this phase.” |
 
-The exports are snapshots. The single file includes the roadmap, all five phases, the worked solutions and the original general tutor as reference material. The smaller files include the live tutor and their own phase. A chatbot can access the answer keys, so this is for practice and self-assessment.
+The exports are snapshots. The single file includes the roadmap, the glossary, all five phases, the worked solutions, the 20 exercise sheets with marking keys, the starter code and the original general tutor as reference material. The smaller files include the live tutor, the grading rules and their own phase. A chatbot can access the answer keys, so this is for practice and self-assessment.
 
 ## Useful requests
 
@@ -21,6 +21,7 @@ The exports are snapshots. The single file includes the roadmap, all five phases
 - “Give me the Phase 2 quiz in exam mode. Score my first attempts and hold feedback until the end.”
 - “Guide me through the CLI project. Let me write the implementation. Give me a hint only if I ask.”
 - “Review this trace against the Phase 4 acceptance checks. Ask me to explain the first incorrect decision.”
+- “Grade my exercise sheet 04.” Attach a photo, a PDF or your LaTeX file.
 - “Retest my weakest topic with an unfamiliar example.”
 - “Pause and give me a checkpoint.”
 

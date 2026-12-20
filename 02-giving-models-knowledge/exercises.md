@@ -52,4 +52,17 @@ Success only with all three sentences points toward missing context. Failure wit
 
 </details>
 
+## 5. Fuse two rankings
+
+Keyword search returns A, B, C. Vector search returns C, D, A. Compute [RRF](05-rag/README.md#retrieve-broadly-read-narrowly) points with the constant 60 and give the final order. Then check it with `fuse` in [`mini_rag.py`](../starters/rag/mini_rag.py). What would change if a document had to appear in both lists?
+
+<details>
+<summary>Check your reasoning</summary>
+
+A and C both hold positions 1 and 3, so each gets 1/61 + 1/63 = 0.0323 and they tie. B and D each get 1/62 = 0.0161 and tie as well. Decide on a tie-break, such as source ID, so results stay stable between runs.
+
+Requiring both lists would drop B and D. That hurts exactly the queries where one method fails, which is the reason for combining them.
+
+</details>
+
 [Take the quiz](quiz.md) · [Phase 2](README.md) · [Roadmap](../index.md)

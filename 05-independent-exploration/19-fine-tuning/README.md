@@ -6,7 +6,11 @@
 
 **Need** — Change a repeated behavior that good instructions and examples still fail to produce reliably.  
 **Why it helps** — Training can transfer a consistent task pattern into model parameters.  
-**How it works** — Select examples of the desired behavior, optimize a training objective and evaluate on independent cases.
+**How it works** — Collect examples of the behavior you want, adjust the weights until the model reproduces them and test on cases it has never seen.
+
+**Fine-tuning** continues training an existing model on your own examples, which changes its weights. Newcomers often reach for it first, to teach a model their documents. It is a poor fit for that. Facts learned this way are hard to update, cannot be cited and may be recalled incorrectly. Use [RAG](../../02-giving-models-knowledge/05-rag/README.md) for what the model should **know** and consider fine-tuning for how it should **behave**.
+
+Try things in order of cost. Improve the prompt, add examples, add retrieval or tools, try a stronger model, and fine-tune only after that. You need the eval suite from [Topic 13](../../04-reliable-systems/13-evals/README.md) either way, because without it you cannot tell whether training helped.
 
 ## Choose the intervention from the failure
 
@@ -21,7 +25,17 @@
 
 ## Supervised fine-tuning
 
-Suppose your label set is `timeout`, `no_match` and `permission_denied`. For each training input, provide the desired assistant response. The model predicts target [tokens](https://en.wikipedia.org/wiki/Large_language_model#Tokenization), a [loss](https://en.wikipedia.org/wiki/Loss_function) penalizes low probability on the target, and [gradients](https://en.wikipedia.org/wiki/Gradient_descent) update trainable parameters. Over repeated examples, the model can learn the distinction.
+Suppose your label set is `timeout`, `no_match` and `permission_denied`. For each training input, provide the desired assistant response. The model predicts each [token](https://en.wikipedia.org/wiki/Large_language_model#Tokenization) of that response. The [loss](https://en.wikipedia.org/wiki/Loss_function) is a number that gets larger the less probability it gave to the right token. [Gradients](https://en.wikipedia.org/wiki/Gradient_descent) say in which direction to nudge each weight to make the loss smaller. Repeat over many examples and the model learns the distinction.
+
+Training data is usually a file with one conversation per line. Exact field names depend on the tool.
+
+```json
+{"messages": [{"role": "user", "content": "504 from catalog after 30 s"}, {"role": "assistant", "content": "timeout"}]}
+{"messages": [{"role": "user", "content": "200 from catalog, zero rows"}, {"role": "assistant", "content": "no_match"}]}
+{"messages": [{"role": "user", "content": "403 from catalog"}, {"role": "assistant", "content": "permission_denied"}]}
+```
+
+Quality beats quantity. A few hundred consistent, reviewed examples can shift a narrow behavior. The model learns your labeling mistakes just as faithfully. If two people label the same input differently, settle the rule before training on it.
 
 Split data by incident or source **before** generating paraphrases. If nearly identical reports appear in training and evaluation, a high score can reflect memorization. Reserve a [validation set](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) for choosing settings and an untouched test set for the final comparison. Check errors per class and whether general capabilities regressed.
 
@@ -56,7 +70,7 @@ For one 4,096 by 4,096 weight matrix W, choose [rank](https://en.wikipedia.org/w
 | Full matrix | 16,777,216 |
 | Two rank-8 factors | 32,768 + 32,768 = 65,536 |
 
-That is 256 times fewer trainable parameters **for this matrix**. The frozen base weights and intermediate activations still consume memory. A higher rank allows a wider range of updates and costs more.
+That is 256 times fewer trainable parameters **for this matrix**. The frozen weights still take up memory, and so do the intermediate results of the calculation. The rank sets how complex the change can be. A higher rank can learn more and costs more.
 
 ```mermaid
 flowchart LR
@@ -71,9 +85,21 @@ flowchart LR
 
 [Low-Rank Adaptation (LoRA) Explained (DataMListic)](https://www.youtube.com/watch?v=CNmsM6JGJz0)
 
+**[QLoRA](https://arxiv.org/abs/2305.14314)** goes a step further and stores the frozen base weights in four bits, so larger models fit on one GPU. After training you can merge the update into the weights or keep it as a small separate file, called an **adapter**, and swap adapters on a shared base.
+
+## Other ways to supply the signal
+
+| Method | Each training example is | Suits |
+| --- | --- | --- |
+| Supervised fine-tuning | An input and the ideal output | Formats, labels, tone |
+| Preference tuning, such as [DPO](https://arxiv.org/abs/2305.18290) | An input with a better and a worse output | Qualities that are easier to compare than to write |
+| Reinforcement learning, where the model tries, gets a score and is nudged toward what scored well | An input and a program or model that scores the output | Tasks with checkable results. The model will exploit any gap in the scoring. |
+
+LoRA can be combined with any of these.
+
 ## Distillation answers a different question
 
-A teacher model supplies training signals to a student. Classical distillation can use softened probabilities across alternatives. For example, a teacher assigning 0.51 to timeout and 0.49 to unavailable conveys ambiguity that one hard label hides. With text-only access, another approach is training on checked teacher-generated responses. Errors in those responses can transfer too.
+A large model, the **teacher**, produces training material for a smaller one, the **student**. In the classic form the student learns from the teacher's probabilities. A teacher that gives 0.51 to timeout and 0.49 to unavailable shows that the case is close, which the single label “timeout” would hide. If you can only see the teacher's text, train on its answers after checking them. Errors in those responses can transfer too.
 
 LoRA describes **which parameters change**. Distillation describes **where supervision comes from**. You can train a student's LoRA adapter on teacher examples.
 
@@ -106,7 +132,14 @@ flowchart TD
 
 </details>
 
-[Supervised fine-tuning](https://huggingface.co/docs/transformers/en/training) · [LoRA paper](https://arxiv.org/abs/2106.09685) · [Distillation paper](https://arxiv.org/abs/1503.02531) · [DeepLearning.AI · Finetuning Large Language Models](https://www.deeplearning.ai/short-courses/finetuning-large-language-models/)
+## In short
+
+- Use retrieval for what the model should know, fine-tuning for how it should behave.
+- Try prompts, examples, tools and a stronger model first.
+- Keep related examples on the same side of the split.
+- LoRA trains small added matrices. Distillation learns from a larger model.
+
+[Supervised fine-tuning](https://huggingface.co/docs/transformers/en/training) · [LoRA paper](https://arxiv.org/abs/2106.09685) · [Distillation paper](https://arxiv.org/abs/1503.02531) · [DeepLearning.AI · Finetuning Large Language Models](https://www.deeplearning.ai/short-courses/finetuning-large-language-models/) · [Exercise sheet 19 (PDF)](../../frontend/downloads/sheets/19-fine-tuning.pdf)
 
 ---
 

@@ -4,6 +4,45 @@
 
 Start with [01 · LLM fundamentals](01-understanding-llms/01-llm-fundamentals/README.md), then try the [CLI assistant](01-understanding-llms/challenges.md#1-cli-assistant) after Topic 02. If you already know the material, use the phase quiz to find the first decision you cannot explain.
 
+## What is AI engineering?
+
+AI engineering is building software on top of models that somebody else has already trained. Machine learning engineers and researchers make models. You take one that answers through an API and turn it into something people can depend on.
+
+Most of your existing skills carry over. Four things are new.
+
+| You are used to | With a model |
+| --- | --- |
+| The same input gives the same output | Output varies, so you measure rates instead of single passes |
+| Errors raise exceptions | Wrong answers look exactly like right ones |
+| Code and data are separate | Any text the model reads can influence what it does |
+| Compute is cheap per request | Every call has a visible price and takes seconds |
+
+The rest of this course is about handling those four rows.
+
+## Before you start
+
+**You need** solid programming experience, comfort with HTTP and JSON, and a terminal. Code samples use [Python 3.10 or later](https://en.wikipedia.org/wiki/Python_(programming_language)) with the standard library only. No machine learning background is assumed. For the maths, knowing what a vector and a probability are is enough.
+
+**Optional** — Install [Ollama](https://docs.ollama.com/quickstart) to run real models on your own computer. [Topic 02](01-understanding-llms/02-llm-apis/README.md#make-one-call) shows how. Every lesson can also be followed on paper, and the [starter scripts](starters/README.md) run without a model.
+
+**Unknown word?** Look it up in the [glossary](glossary.md).
+
+**Short on time?** Read 01, 02, 03, 05, 08 and 13 in that order. They cover the ideas everything else builds on.
+
+## The running example
+
+Most lessons use the same small, fictional system, so you can concentrate on the new idea. It is worth a minute now.
+
+A campus has an exam **registration** service. It calls **identity**, which calls **token-store**. At 09:52 [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time), deployment **D42** changed token-store, which the **Platform** team owns. At 10:00, registration started timing out. You are building an assistant that answers, **“Which team should we contact first, and why?”**
+
+```text
+registration  ── calls ──▶  identity  ── calls ──▶  token-store
+10:00 timeouts begin                                09:52 change D42
+                                                    owned by Platform
+```
+
+Notice what the facts do not say. D42 came shortly before the outage and sits on the path. That makes it a good lead and not a proven cause. Much of this course is about getting a model to respect that difference.
+
 ## Roadmap
 
 | Phase | Topics | Practice |
@@ -28,7 +67,7 @@ Phases 1–4 form the core sequence. Phase 5 is optional. Pick whichever topic a
 4. **Test a release.** Replay historical incidents, trace the first wrong decision and compare quality, cost and [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) before shipping changes.
 5. **Try one alternative.** Test local inference or parallel investigators on the same [fixtures](https://en.wikipedia.org/wiki/Test_fixture). Keep the simpler version if the extra work does not pay off.
 
-The project pages also offer independent challenges. The examples use fictional data. Paper exercises and quizzes need no [API key](https://en.wikipedia.org/wiki/API_key). Live projects may require a model, a database or a tool server. No service is installed by these notes.
+Every lesson ends with a link to a one-page [exercise sheet](exercise-sheets/README.md). Hand it in to your [tutor](tutor/README.md) and you get points out of 20. The project pages also offer independent challenges. The examples use fictional data. Paper exercises and quizzes need no [API key](https://en.wikipedia.org/wiki/API_key). Live projects may require a model, a database or a tool server. No service is installed by these notes.
 
 ## Look up a symptom
 
@@ -57,7 +96,9 @@ The project pages also offer independent challenges. The examples use fictional 
 
 ## How they fit together
 
-Imagine a fictional campus system. **Exam registration started timing out at 10:00 [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time). Which team should we contact first, and why?**
+*This map uses terms from later lessons. Skim it now and come back after Phase 3.*
+
+Take the question from the running example. **Registration started timing out at 10:00. Which team should we contact first, and why?**
 
 - **CLAUDE.md** says the project records incident times in UTC and names services by catalog ID.
 - **SKILL.md** describes how to investigate an outage and report uncertainty.
@@ -79,7 +120,8 @@ These pieces are independent. If the question is always “who owns service X?�
 1. **Predict.** Each note opens with a question. Commit to an answer before scrolling.
 2. **Trace.** Close the note and reconstruct one request from input to output. Name the first place it could fail.
 3. **Test.** Try the questions at the end before opening the worked answers. Each note also includes a test for the system itself.
-4. **Transfer.** Tomorrow, try the same reasoning on another system. For example, replace the outage with a coding assistant that claims it fixed a failing test.
+4. **Break it.** Run the matching [starter script](starters/README.md), delete one safeguard and predict what fails before you rerun it.
+5. **Transfer.** Tomorrow, try the same reasoning on another system. For example, replace the outage with a coding assistant that claims it fixed a failing test.
 
 For an oral review, give an assistant [dev_tutor.md](dev_tutor.md) and the relevant note. Try *“Grill me on why an agent needs a harness. One question at a time. Let me write the code.”* The tutor tracks which concepts you can defend and which need another attempt.
 

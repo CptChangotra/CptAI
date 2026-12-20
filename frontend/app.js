@@ -16,7 +16,7 @@ const pages={}, routes={};
 for(const [path,source] of Object.entries(course)) {
   const [folder,sub,file]=path.split('/');
   const phase=Number(folder.slice(0,2))||0, num=file?parseInt(sub):0;
-  let kind=phase?(num?'lesson':sub==='README.md'?'phase':sub.split('.')[0]):path==='index.md'?'reference':path.startsWith('tutor')?'import':'dev';
+  let kind=phase?(num?'lesson':sub==='README.md'?'phase':sub.split('.')[0]):path==='index.md'?'reference':path==='glossary.md'?'glossary':path.startsWith('tutor')?'import':'dev';
   const id=kind+(num||phase?'/'+(num||phase):'');
   let title=source.match(/^# (.+)/m)[1].replace('MCP · Model Context Protocol','Model Context Protocol').replace(/^Agents$/,'Agents and the agentic loop');
   // Keep the link text in search results without indexing Markdown destinations.
@@ -44,7 +44,7 @@ const GITHUB_URL='https://github.com/CptChangotra/CptAI';
 const githubIcon='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
 const vcBadge='<span class="vc-mark" aria-hidden="true">VC</span>';
 function header(id){
-  const active=({phase:'lessons',lesson:'lessons',exercises:'practice',quiz:'practice',challenges:'projects',import:'tutor',dev:'tutor',reference:'overview'})[id.split('/')[0]]||id;
+  const active=({phase:'lessons',lesson:'lessons',exercises:'practice',quiz:'practice',challenges:'projects',import:'tutor',dev:'tutor',reference:'overview',glossary:'overview'})[id.split('/')[0]]||id;
   const brand='<a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="33" height="33">CptAI</a>';
   const ghBtn=GITHUB_URL
     ? `<a class="tool" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub">${githubIcon}</a>`
@@ -173,7 +173,7 @@ function groups(view,p){
   let projectDoc=pages['challenges/'+p.n];
   const projects=[...projectDoc.source.matchAll(/^## (\d)\. (.+)$/gm)];
   let rows=p.lessons.map(lessonRow).join('');
-  if(view==='practice') rows=`<a class="lesson-row" href="#exercises/${p.n}">${icon('pen-line')}<strong>Exercises</strong><small>4 exercises</small>${icon('arrow-right')}</a>
+  if(view==='practice') rows=`<a class="lesson-row" href="#exercises/${p.n}">${icon('pen-line')}<strong>Exercises</strong><small>${(pages['exercises/'+p.n].source.match(/^## \d+\. /gm)||[]).length} exercises</small>${icon('arrow-right')}</a>
     <a class="lesson-row" href="#quiz/${p.n}">${icon('graduation-cap')}<strong>Phase quiz</strong><small>${result}</small>${icon('arrow-right')}</a>`;
   if(view==='projects')rows=projects.map(([,i,title])=>`<a class="lesson-row" href="#challenges/${p.n}~${slug(i+'. '+title)}">${icon('square-terminal')}<strong>${title}</strong><small>${[0,1,2].filter(j=>state.checks[projectDoc.id+'-'+((i-1)*3+j)]).length}/3 checks</small>${icon('arrow-right')}</a>`).join('');
   return `<section class="group rv tone-${p.n}"><div class="group-title">${tag(p.n)}<h2><a href="#phase/${p.n}">${p.title}</a></h2></div>${rows}</section>`;
@@ -198,7 +198,7 @@ function catalog(view){
 function tutor(){
   const html=`<div class="wrap compact">${intro('cat tutor_kit.md','Your AI tutor','Use the entire course in a chatbot you choose. The tutor asks one question at a time, challenges your reasoning and adapts to your answers.')}
     <section class="kit tone-1"><div class="kit-top">${phaseArt(6)}<h2>1. Download the course</h2>
-    <p>Attach this file to a new chat. It includes all 20 lessons, quizzes, projects and tutoring instructions.</p>
+    <p>Attach this file to a new chat. It includes all 20 lessons, quizzes, exercise sheets, projects and tutoring instructions.</p>
     <a class="btn primary" download href="downloads/AI-Engineering-Tutor.md">${icon('download')} Download Markdown</a></div>
     <h2>2. Start the conversation</h2>
     <p>Pick a starting point. Copy the prompt into your chatbot with the attachment.</p>
@@ -206,7 +206,7 @@ function tutor(){
     <div class="prompt"><p id="prompt"></p><button class="btn secondary" data-action="prompt">${icon('copy',16)} Copy prompt</button></div>
     <p>Ask for a checkpoint before ending the session. Paste it into a new chat to resume. Chatbot sessions and this site's local progress are separate.</p></section>
     <h2>Other ways to import</h2>
-    ${[['ai-engineering-tutor.zip','Installable Agent Skill'],['phase-uploads.zip','Five smaller phase uploads'],['instructions.md','Custom instructions']].map(([f,t])=>`<a class="lesson-row" download href="downloads/${f}">${icon('file-text')}<strong>${t}</strong>${icon('download')}</a>`).join('')}
+    ${[['ai-engineering-tutor.zip','Installable Agent Skill'],['phase-uploads.zip','Five smaller phase uploads'],['sheets/latex-sources.zip','Exercise sheets, LaTeX sources'],['instructions.md','Custom instructions']].map(([f,t])=>`<a class="lesson-row" download href="downloads/${f}">${icon('file-text')}<strong>${t}</strong>${icon('download')}</a>`).join('')}
     <a class="lesson-row" href="#import">Read the import guide ${icon('arrow-right')}</a></div>`;
   return html.replace('<div class="intro">','<div class="intro rv">').replace('<section class="kit tone-1">','<section class="kit tone-1 rv late">').replace(/<h2>(2\.|Other)/g,'<h2 class="rv late">$1').replace('<select ','<select class="rv late" ').replace('<div class="prompt">','<div class="prompt rv late">').replace(/<a class="lesson-row"/g,'<a class="lesson-row rv late"').replace(/<p>(Pick a starting|Ask for a checkpoint)/g,'<p class="rv late">$1');
 }
@@ -222,6 +222,8 @@ function convertLinks(container,doc){
     const path=decodeURI(url.pathname.slice(1));
     if(routes[path]) a.href='#'+routes[path]+(url.hash?'~'+url.hash.slice(1):'');
     else if(path.startsWith('tutor/')){a.href='downloads/'+path.slice(6);a.download=''}
+    else if(path.startsWith('frontend/downloads/')){a.href=path.slice(9);a.target='_blank';a.rel='noopener noreferrer'}
+    else if(path.startsWith('starters/')||path.startsWith('exercise-sheets')){a.href=GITHUB_URL+'/blob/main/'+path;a.target='_blank';a.rel='noopener noreferrer'}
   });
 }
 function displayMarkdown(doc,body) {
@@ -292,9 +294,12 @@ function displayMarkdown(doc,body) {
     if(d.querySelector('summary')?.textContent.includes('Worked answers')&&doc.num) d.className='answers';
   });
   if(doc.num){
-    const first=box.querySelector('p'); if(first) first.className='predict';
-    const target=box.querySelector('h2');
-    if(target&&labs[doc.num])target.insertAdjacentHTML('afterend',labMarkup(doc.num));
+    const first=[...box.querySelectorAll('p')].find(p=>p.textContent.startsWith('Predict first')); if(first) first.className='predict';
+    // With `after`, a lab closes the section that explains it. Otherwise it opens the lesson.
+    const after=labs[doc.num]?.after;
+    const heads=[...box.querySelectorAll('h2')],at=heads.findIndex(h=>h.id===after);
+    const target=heads[at<0?0:at+1];
+    if(target&&labs[doc.num])target.insertAdjacentHTML(at<0?'afterend':'beforebegin',labMarkup(doc.num));
   }
   return box.innerHTML;
 }
@@ -302,7 +307,8 @@ function sidebar(doc) {
   const isRef=doc.kind==='reference';
   return `<aside class="sidebar"><a class="back" href="#lessons">${icon('arrow-left',15)} All lessons</a>${progress()}
     <details ${isRef?'open':''}><summary><span>00</span>Start here${icon('chevron-down',14)}</summary>
-      <a href="#reference" ${isRef?'aria-current="page"':''}>${state.seenIntro?icon('circle-check',14):'<span>00</span>'}Overview &amp; tutor setup</a></details>
+      <a href="#reference" ${isRef?'aria-current="page"':''}>${state.seenIntro?icon('circle-check',14):'<span>00</span>'}Overview &amp; tutor setup</a>
+      <a href="#glossary" ${doc.kind==='glossary'?'aria-current="page"':''}><span>Az</span>Glossary</a></details>
     ${phases.map(p=>`<details ${p.n===doc.phase?'open':''}><summary><span>${pad(p.n)}</span>${p.title}${icon('chevron-down',14)}</summary>
       ${p.lessons.map(d=>`<a href="#${d.id}" ${d.id===doc.id?'aria-current="page"':''}>${state.done.includes(d.num)?icon('circle-check',14):'<span>'+pad(d.num)+'</span>'}${d.title}</a>`).join('')}
       <div class="side-links">${['exercises','quiz','challenges'].map((k,i)=>`<a class="${doc.kind===k&&doc.phase===p.n?'active':''}" href="#${k}/${p.n}">${['Exercises','Quiz','Projects'][i]}</a>`).join('')}</div></details>`).join('')}</aside>`;

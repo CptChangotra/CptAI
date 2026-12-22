@@ -140,7 +140,7 @@ Also run the full assistant on the same inputs. Count blocked proposals separate
 - Private data, untrusted content and a way to send data out are dangerous together.
 - Approval covers one exact action. Also test that allowed actions still work.
 
-[Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) · [Agentic loop](../08-agents/README.md#the-agentic-loop) · [All notes](../../index.md) · [DeepLearning.AI · Safe and Reliable AI via Guardrails](https://www.deeplearning.ai/short-courses/safe-and-reliable-ai-via-guardrails/) · [Exercise sheet 11 (PDF)](../../frontend/downloads/sheets/11-guardrails.pdf)
+[Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) · [Agentic loop](../08-agents/README.md#the-agentic-loop) · [All notes](../../index.md) · [DeepLearning.AI · Safe and Reliable AI via Guardrails](https://www.deeplearning.ai/short-courses/safe-and-reliable-ai-via-guardrails/) · [Exercise sheet 11](../../exercise-sheets/11-guardrails.md)
 
 ---
 

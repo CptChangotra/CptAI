@@ -21,7 +21,7 @@ The exports are snapshots. The single file includes the roadmap, the glossary, a
 - “Give me the Phase 2 quiz in exam mode. Score my first attempts and hold feedback until the end.”
 - “Guide me through the CLI project. Let me write the implementation. Give me a hint only if I ask.”
 - “Review this trace against the Phase 4 acceptance checks. Ask me to explain the first incorrect decision.”
-- “Grade my exercise sheet 04.” Attach a photo, a PDF or your LaTeX file.
+- “Grade my exercise sheet 04.” Attach your filled-in `.md` sheet, a photo or a PDF.
 - “Retest my weakest topic with an unfamiliar example.”
 - “Pause and give me a checkpoint.”
 

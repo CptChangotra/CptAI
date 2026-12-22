@@ -181,7 +181,7 @@ An offline suite covers failures you already thought of. After release, sample r
 - Compare case by case, because an average can hide a regression.
 - Small samples are noisy. Read the failures.
 
-[Agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices) · [Runnable starter (`mini_eval.py`)](../../starters/evals/mini_eval.py) · [All notes](../../index.md) · [DeepLearning.AI · Evaluating AI Agents](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) · [Exercise sheet 13 (PDF)](../../frontend/downloads/sheets/13-evals.pdf)
+[Agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices) · [Runnable starter (`mini_eval.py`)](../../starters/evals/mini_eval.py) · [All notes](../../index.md) · [DeepLearning.AI · Evaluating AI Agents](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) · [Exercise sheet 13](../../exercise-sheets/13-evals.md)
 
 ---
 

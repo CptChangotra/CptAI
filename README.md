@@ -42,7 +42,7 @@ After editing the course [Markdown](https://en.wikipedia.org/wiki/Markdown), ref
 python3 frontend/sync.py
 ```
 
-This updates the site’s copy of the notes, rebuilds the tutor bundles with [tutor/build.py](tutor/build.py) and copies them to the site’s downloads. After editing an exercise sheet, run `python3 exercise-sheets/build.py` first. That step needs LaTeX.
+This updates the site’s copy of the notes, rebuilds the tutor bundles with [tutor/build.py](tutor/build.py) and copies them to the site’s downloads. It also packs the exercise sheets into one download.
 
 ## License
 

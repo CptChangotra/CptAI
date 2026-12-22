@@ -128,7 +128,7 @@ flowchart TD
 - Measure loading, reading the input and generating separately.
 - A local model does not guarantee that all data stays local.
 
-[Quantization overview](https://huggingface.co/docs/transformers/en/quantization/overview) · [Context length](https://docs.ollama.com/context-length) · [Ollama configuration](https://docs.ollama.com/faq) · [DeepLearning.AI · Quantization Fundamentals](https://www.deeplearning.ai/short-courses/quantization-fundamentals/) · [DeepLearning.AI · Quantization in Depth](https://www.deeplearning.ai/short-courses/quantization-in-depth/) · [Exercise sheet 20 (PDF)](../../frontend/downloads/sheets/20-local-inference.pdf)
+[Quantization overview](https://huggingface.co/docs/transformers/en/quantization/overview) · [Context length](https://docs.ollama.com/context-length) · [Ollama configuration](https://docs.ollama.com/faq) · [DeepLearning.AI · Quantization Fundamentals](https://www.deeplearning.ai/short-courses/quantization-fundamentals/) · [DeepLearning.AI · Quantization in Depth](https://www.deeplearning.ai/short-courses/quantization-in-depth/) · [Exercise sheet 20](../../exercise-sheets/20-local-inference.md)
 
 ---
 

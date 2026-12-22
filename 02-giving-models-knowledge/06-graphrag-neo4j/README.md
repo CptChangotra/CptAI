@@ -150,7 +150,7 @@ flowchart TD
 - Keep a result visible even if part of its data is missing.
 - A connection is a lead, not proof of a cause.
 
-[Neo4j RAG guide](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html) · [Cypher path syntax](https://neo4j.com/docs/cypher-manual/current/patterns/variable-length-paths/) · [All notes](../../index.md) · [DeepLearning.AI × Neo4j · Knowledge Graphs for RAG](https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/) · [Exercise sheet 06 (PDF)](../../frontend/downloads/sheets/06-graphrag-neo4j.pdf)
+[Neo4j RAG guide](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html) · [Cypher path syntax](https://neo4j.com/docs/cypher-manual/current/patterns/variable-length-paths/) · [All notes](../../index.md) · [DeepLearning.AI × Neo4j · Knowledge Graphs for RAG](https://www.deeplearning.ai/short-courses/knowledge-graphs-rag/) · [Exercise sheet 06](../../exercise-sheets/06-graphrag-neo4j.md)
 
 ---
 

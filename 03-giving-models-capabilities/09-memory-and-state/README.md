@@ -103,7 +103,7 @@ On read, filter by the authorized user and project before selecting relevant mem
 - After a crash, ask what happened before you retry.
 - Old approval and old facts need a fresh check.
 
-[Memory concepts](https://docs.langchain.com/oss/python/concepts/memory) · [Checkpointing example](https://docs.langchain.com/oss/python/langgraph/persistence) · [Harnesses](../10-harnesses/README.md) · [DeepLearning.AI · Long-Term Agentic Memory](https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/) · [Exercise sheet 09 (PDF)](../../frontend/downloads/sheets/09-memory-and-state.pdf)
+[Memory concepts](https://docs.langchain.com/oss/python/concepts/memory) · [Checkpointing example](https://docs.langchain.com/oss/python/langgraph/persistence) · [Harnesses](../10-harnesses/README.md) · [DeepLearning.AI · Long-Term Agentic Memory](https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/) · [Exercise sheet 09](../../exercise-sheets/09-memory-and-state.md)
 
 ---
 

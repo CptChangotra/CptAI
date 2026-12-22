@@ -125,7 +125,7 @@ Change one thing, then rerun a handful of saved inputs, including some that alre
 - Choose what goes into each call. More context is not automatically better.
 - Change one thing at a time and rerun saved cases.
 
-[Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [DeepLearning.AI · Prompt Engineering for Developers](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) · [Exercise sheet 03 (PDF)](../../frontend/downloads/sheets/03-prompt-and-context-engineering.pdf)
+[Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [DeepLearning.AI · Prompt Engineering for Developers](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) · [Exercise sheet 03](../../exercise-sheets/03-prompt-and-context-engineering.md)
 
 ---
 

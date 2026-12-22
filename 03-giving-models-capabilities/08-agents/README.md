@@ -167,7 +167,7 @@ Ask **“What result from this next call could change my answer?”** If every p
 - A result that is not in the next input does not exist for the model.
 - Set limits, say what counts as done, and write tool descriptions with care.
 
-[Workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) · [Runnable starter (`mini_agent.py`)](../../starters/agent/mini_agent.py) · [MCP tool calls](../07-mcp/README.md) · [All notes](../../index.md) · [DeepLearning.AI · AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) · [Exercise sheet 08 (PDF)](../../frontend/downloads/sheets/08-agents.pdf)
+[Workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) · [Runnable starter (`mini_agent.py`)](../../starters/agent/mini_agent.py) · [MCP tool calls](../07-mcp/README.md) · [All notes](../../index.md) · [DeepLearning.AI · AI Agents in LangGraph](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) · [Exercise sheet 08](../../exercise-sheets/08-agents.md)
 
 ---
 

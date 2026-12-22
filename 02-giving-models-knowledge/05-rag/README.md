@@ -156,7 +156,7 @@ If relevance depends on joining paths across services, continue to [GraphRAG](..
 - Keep rules together with their exceptions, and remove outdated chunks.
 - Merge rankings by position, then rerank a short list.
 
-[Retrieve and rerank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) · [Contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval) · [RRF paper](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) · [Runnable starter (`mini_rag.py`)](../../starters/rag/mini_rag.py) · [DeepLearning.AI · Building & Evaluating Advanced RAG](https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/) · [Exercise sheet 05 (PDF)](../../frontend/downloads/sheets/05-rag.pdf)
+[Retrieve and rerank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) · [Contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval) · [RRF paper](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) · [Runnable starter (`mini_rag.py`)](../../starters/rag/mini_rag.py) · [DeepLearning.AI · Building & Evaluating Advanced RAG](https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/) · [Exercise sheet 05](../../exercise-sheets/05-rag.md)
 
 ---
 

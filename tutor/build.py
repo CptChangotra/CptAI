@@ -27,13 +27,13 @@ def clean(text: str) -> str:
 
 
 def sheet(slug: str) -> str:
-    """One exercise sheet with its marking key. The LaTeX stays as it is, minus the preamble."""
-    source = (root / f"exercise-sheets/{slug}.tex").read_text(encoding="utf-8")
-    body = source.split("\\begin{document}\n")[1].split("\n\\end{document}")[0]
-    body = re.sub(r"\n% \\begin\{answer\}\n.*\n% \\end\{answer\}\n", "", body)
+    """One exercise sheet with its marking key. Drops the sheet's header and empty answer lines."""
+    source = (root / f"exercise-sheets/{slug}.md").read_text(encoding="utf-8")
+    body = "## " + source.split("\n## ", 1)[1]
+    body = demote(re.sub(r"\n\*\*Your answer:\*\*\n", "", body))
     key = (root / f"exercise-sheets/solutions/{slug}.md").read_text(encoding="utf-8")
     title, rest = key.split("\n", 1)
-    return f"{title.replace('marking key', 'sheet and marking key')}\n{rest.rstrip()}\n\n## The sheet as handed out\n\n```latex\n{body.strip()}\n```"
+    return f"{title.replace('marking key', 'sheet and marking key')}\n{rest.rstrip()}\n\n## The sheet as handed out\n\n{body.strip()}"
 
 
 def starter(path: str) -> str:
@@ -41,13 +41,13 @@ def starter(path: str) -> str:
     return f"# Starter code · {Path(path).name}\n\n```python\n{code}\n```"
 
 
-def demote(text: str) -> str:
-    """Push headings down one level, leaving # comments inside code blocks alone."""
+def demote(text: str, levels: int = 1) -> str:
+    """Push headings down, leaving # comments inside code blocks alone."""
     lines, fenced = [], False
     for line in text.split("\n"):
         if line.startswith("```"):
             fenced = not fenced
-        lines.append("#" + line if not fenced and re.match(r"#{1,5} ", line) else line)
+        lines.append("#" * levels + line if not fenced and re.match(r"#{1,5} ", line) else line)
     return "\n".join(lines)
 
 

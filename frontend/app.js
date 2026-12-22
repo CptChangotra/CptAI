@@ -206,7 +206,7 @@ function tutor(){
     <div class="prompt"><p id="prompt"></p><button class="btn secondary" data-action="prompt">${icon('copy',16)} Copy prompt</button></div>
     <p>Ask for a checkpoint before ending the session. Paste it into a new chat to resume. Chatbot sessions and this site's local progress are separate.</p></section>
     <h2>Other ways to import</h2>
-    ${[['ai-engineering-tutor.zip','Installable Agent Skill'],['phase-uploads.zip','Five smaller phase uploads'],['sheets/latex-sources.zip','Exercise sheets, LaTeX sources'],['instructions.md','Custom instructions']].map(([f,t])=>`<a class="lesson-row" download href="downloads/${f}">${icon('file-text')}<strong>${t}</strong>${icon('download')}</a>`).join('')}
+    ${[['ai-engineering-tutor.zip','Installable Agent Skill'],['phase-uploads.zip','Five smaller phase uploads'],['exercise-sheets.zip','Exercise sheets, Markdown'],['instructions.md','Custom instructions']].map(([f,t])=>`<a class="lesson-row" download href="downloads/${f}">${icon('file-text')}<strong>${t}</strong>${icon('download')}</a>`).join('')}
     <a class="lesson-row" href="#import">Read the import guide ${icon('arrow-right')}</a></div>`;
   return html.replace('<div class="intro">','<div class="intro rv">').replace('<section class="kit tone-1">','<section class="kit tone-1 rv late">').replace(/<h2>(2\.|Other)/g,'<h2 class="rv late">$1').replace('<select ','<select class="rv late" ').replace('<div class="prompt">','<div class="prompt rv late">').replace(/<a class="lesson-row"/g,'<a class="lesson-row rv late"').replace(/<p>(Pick a starting|Ask for a checkpoint)/g,'<p class="rv late">$1');
 }

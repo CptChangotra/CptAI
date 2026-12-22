@@ -137,7 +137,7 @@ sequenceDiagram
 - Reserve a slot before running a call, and set a deadline for the whole run.
 - Run risky tools in a sandbox with few permissions.
 
-[Long-running agent harnesses](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [All notes](../../index.md) · [DeepLearning.AI · Agent Harness Engineering](https://www.deeplearning.ai/short-courses/agent-harness-engineering/) · [Exercise sheet 10 (PDF)](../../frontend/downloads/sheets/10-harnesses.pdf)
+[Long-running agent harnesses](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Agent evaluations](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) · [All notes](../../index.md) · [DeepLearning.AI · Agent Harness Engineering](https://www.deeplearning.ai/short-courses/agent-harness-engineering/) · [Exercise sheet 10](../../exercise-sheets/10-harnesses.md)
 
 ---
 

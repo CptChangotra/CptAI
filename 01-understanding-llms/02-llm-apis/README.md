@@ -225,7 +225,7 @@ flowchart TD
 - A tool call is a request. Your code decides whether to run it.
 - Keep failed, cut off, malformed and honestly unknown apart.
 
-[Ollama chat endpoint](https://docs.ollama.com/api/chat) · [Structured outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Tool calling](https://docs.ollama.com/capabilities/tool-calling) · [Local inference](../../05-independent-exploration/20-local-inference/README.md) · [DeepLearning.AI · Functions, Tools and Agents](https://www.deeplearning.ai/short-courses/functions-tools-agents-langchain/) · [Exercise sheet 02 (PDF)](../../frontend/downloads/sheets/02-llm-apis.pdf)
+[Ollama chat endpoint](https://docs.ollama.com/api/chat) · [Structured outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Tool calling](https://docs.ollama.com/capabilities/tool-calling) · [Local inference](../../05-independent-exploration/20-local-inference/README.md) · [DeepLearning.AI · Functions, Tools and Agents](https://www.deeplearning.ai/short-courses/functions-tools-agents-langchain/) · [Exercise sheet 02](../../exercise-sheets/02-llm-apis.md)
 
 ---
 

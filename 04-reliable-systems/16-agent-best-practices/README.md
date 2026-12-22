@@ -112,7 +112,7 @@ Discard information only when you can explain why a future decision will not nee
 - Find the first step that went wrong and change only that.
 - Before release, replay old cases and decide when you would roll back.
 
-[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [Engineering with coding agents](../17-agentic-engineering/README.md) · [All notes](../../index.md) · [Exercise sheet 16 (PDF)](../../frontend/downloads/sheets/16-agent-best-practices.pdf)
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [Guardrails](../../03-giving-models-capabilities/11-guardrails/README.md) · [Engineering with coding agents](../17-agentic-engineering/README.md) · [All notes](../../index.md) · [Exercise sheet 16](../../exercise-sheets/16-agent-best-practices.md)
 
 ---
 

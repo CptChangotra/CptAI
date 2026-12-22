@@ -116,7 +116,7 @@ Monitor completion rate alongside [latency](https://en.wikipedia.org/wiki/Latenc
 - To debug a wrong answer, find the first value that differs from a good run.
 - Record what the model saw, not only how long it took.
 
-[OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) · [Exercise sheet 14 (PDF)](../../frontend/downloads/sheets/14-observability.pdf)
+[OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) · [Exercise sheet 14](../../exercise-sheets/14-observability.md)
 
 ---
 

@@ -139,7 +139,7 @@ flowchart TD
 - Keep related examples on the same side of the split.
 - LoRA trains small added matrices. Distillation learns from a larger model.
 
-[Supervised fine-tuning](https://huggingface.co/docs/transformers/en/training) · [LoRA paper](https://arxiv.org/abs/2106.09685) · [Distillation paper](https://arxiv.org/abs/1503.02531) · [DeepLearning.AI · Finetuning Large Language Models](https://www.deeplearning.ai/short-courses/finetuning-large-language-models/) · [Exercise sheet 19 (PDF)](../../frontend/downloads/sheets/19-fine-tuning.pdf)
+[Supervised fine-tuning](https://huggingface.co/docs/transformers/en/training) · [LoRA paper](https://arxiv.org/abs/2106.09685) · [Distillation paper](https://arxiv.org/abs/1503.02531) · [DeepLearning.AI · Finetuning Large Language Models](https://www.deeplearning.ai/short-courses/finetuning-large-language-models/) · [Exercise sheet 19](../../exercise-sheets/19-fine-tuning.md)
 
 ---
 

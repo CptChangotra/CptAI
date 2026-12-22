@@ -137,7 +137,7 @@ flowchart TD
 - Use a check the agent did not write.
 - Review every change. You are responsible for what you merge.
 
-[Agentic engineering patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) · [Verification and coding workflows](https://code.claude.com/docs/en/best-practices) · [Eval design](../13-evals/README.md) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 17 (PDF)](../../frontend/downloads/sheets/17-agentic-engineering.pdf)
+[Agentic engineering patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) · [Verification and coding workflows](https://code.claude.com/docs/en/best-practices) · [Eval design](../13-evals/README.md) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 17](../../exercise-sheets/17-agentic-engineering.md)
 
 ---
 

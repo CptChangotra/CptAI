@@ -139,7 +139,7 @@ Compare the example with [dev_tutor.md](../../dev_tutor.md). The tutor's descrip
 - Fetch facts that change with a tool.
 - Files advise. Permissions and hooks enforce.
 
-[Claude Code project memory](https://code.claude.com/docs/en/memory) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 12 (PDF)](../../frontend/downloads/sheets/12-skills-and-claude-md.pdf)
+[Claude Code project memory](https://code.claude.com/docs/en/memory) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · Claude Code](https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/) · [Exercise sheet 12](../../exercise-sheets/12-skills-and-claude-md.md)
 
 ---
 

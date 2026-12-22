@@ -98,7 +98,7 @@ Give the whole task a common deadline and budget. With twelve calls available, r
 - Agreement means little when everybody read the same source.
 - Give each worker a question, its sources, a budget and a result format.
 
-[Multi-agent research architecture](https://www.anthropic.com/engineering/multi-agent-research-system) · [Agent patterns](https://www.anthropic.com/engineering/building-effective-agents) · [DeepLearning.AI · Multi AI Agent Systems with crewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/) · [Exercise sheet 18 (PDF)](../../frontend/downloads/sheets/18-multi-agent-systems.pdf)
+[Multi-agent research architecture](https://www.anthropic.com/engineering/multi-agent-research-system) · [Agent patterns](https://www.anthropic.com/engineering/building-effective-agents) · [DeepLearning.AI · Multi AI Agent Systems with crewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/) · [Exercise sheet 18](../../exercise-sheets/18-multi-agent-systems.md)
 
 ---
 

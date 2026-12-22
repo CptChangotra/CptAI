@@ -112,7 +112,7 @@ Generation has two phases. **Prefill** processes the whole input, mostly in para
 - Put stable text first so the beginning of the prompt can be reused.
 - Before reusing an answer, check that the data and the user's access are the same.
 
-[KV cache strategies](https://huggingface.co/docs/transformers/en/kv_cache) · [Tracing](../14-observability/README.md) · [DeepLearning.AI · Efficiently Serving LLMs](https://www.deeplearning.ai/short-courses/efficiently-serving-llms/) · [Exercise sheet 15 (PDF)](../../frontend/downloads/sheets/15-performance-and-cost.pdf)
+[KV cache strategies](https://huggingface.co/docs/transformers/en/kv_cache) · [Tracing](../14-observability/README.md) · [DeepLearning.AI · Efficiently Serving LLMs](https://www.deeplearning.ai/short-courses/efficiently-serving-llms/) · [Exercise sheet 15](../../exercise-sheets/15-performance-and-cost.md)
 
 ---
 

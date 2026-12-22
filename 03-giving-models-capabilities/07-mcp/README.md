@@ -152,7 +152,7 @@ Compare the server's advertised tools, the tools the host actually supplied to t
 - “Nothing found” and “could not check” must stay different results.
 - Connecting a server means trusting it. Skip MCP if one application calls one function.
 
-[MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [Tool errors](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling) · [How an agent chooses calls](../08-agents/README.md) · [Runnable starter (`mini_mcp_server.py`)](../../starters/mcp/mini_mcp_server.py) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · MCP](https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/) · [Exercise sheet 07 (PDF)](../../frontend/downloads/sheets/07-mcp.pdf)
+[MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [Tool errors](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling) · [How an agent chooses calls](../08-agents/README.md) · [Runnable starter (`mini_mcp_server.py`)](../../starters/mcp/mini_mcp_server.py) · [All notes](../../index.md) · [DeepLearning.AI × Anthropic · MCP](https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/) · [Exercise sheet 07](../../exercise-sheets/07-mcp.md)
 
 ---
 

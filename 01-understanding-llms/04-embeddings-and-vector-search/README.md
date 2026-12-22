@@ -135,7 +135,7 @@ flowchart TD
 - Use word search for exact IDs, vector search for paraphrases, and both for mixed questions.
 - Start with exact search. Add an approximate index when size demands it.
 
-[Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) · [Faiss similarity measures](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances) · [Embedding API](https://docs.ollama.com/api/embed) · [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) · [DeepLearning.AI · Vector Databases](https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/) · [Exercise sheet 04 (PDF)](../../frontend/downloads/sheets/04-embeddings-and-vector-search.pdf)
+[Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) · [Faiss similarity measures](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances) · [Embedding API](https://docs.ollama.com/api/embed) · [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) · [DeepLearning.AI · Vector Databases](https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/) · [Exercise sheet 04](../../exercise-sheets/04-embeddings-and-vector-search.md)
 
 ---
 

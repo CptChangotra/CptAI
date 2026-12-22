@@ -163,7 +163,7 @@ Many current models accept hundreds of thousands of tokens. Fitting is not the s
 - Temperature and top-p change how a token is chosen, not what the model knows.
 - Chatting does not change the weights. The context window limits what one call can see.
 
-[Transformer fundamentals](https://huggingface.co/learn/llm-course/en/chapter1/4) · [Tokenization](https://huggingface.co/docs/transformers/en/tokenizer_summary) · [Generation settings](https://huggingface.co/docs/transformers/en/main_classes/text_generation) · [Exercise sheet 01 (PDF)](../../frontend/downloads/sheets/01-llm-fundamentals.pdf)
+[Transformer fundamentals](https://huggingface.co/learn/llm-course/en/chapter1/4) · [Tokenization](https://huggingface.co/docs/transformers/en/tokenizer_summary) · [Generation settings](https://huggingface.co/docs/transformers/en/main_classes/text_generation) · [Exercise sheet 01](../../exercise-sheets/01-llm-fundamentals.md)
 
 ---
 

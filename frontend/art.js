@@ -14,7 +14,7 @@ function mesh(point,n,m,style) {
     return `<polyline points="${xy.join(' ')}" ${style}/>`;
   }).join(''));
 }
-const ha = (d, inner) => `<g class="ha" style="--d:${d.toFixed(3)}s">${inner}</g>`;
+const ha = (d, inner) => `<g class="ha" style="--d:${(d*1.47).toFixed(3)}s">${inner}</g>`;
 function heroArt() {
   const bg=project(310,222,38,19);
   const a=project(310,223,174,84);
